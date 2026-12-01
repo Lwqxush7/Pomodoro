@@ -919,7 +919,7 @@ body.zen-mode .zen-exit{display:inline-flex}
     <div class="side">
       <button class="small" id="reset">Sıfırla</button>
       <button class="small" id="skip">Atla</button>
-      <button class="small ext" id="add1Min" type="button">+1 dk</button>
+      <button class="small ext" id="add1Min" type="button">-5 dk</button>
       <button class="small ext" id="add5Min" type="button">+5 dk</button>
     </div>
     <div class="msg-wrap">
@@ -2273,11 +2273,23 @@ function completeCycle(){
 }
 function addExtraMinutes(mins){
   const addSec=mins*60;
-  S.t.left=Math.min(240*60, S.t.left+addSec);
-  const minRequired=Math.max(1, Math.min(240, Math.ceil(S.t.left/60)));
-  S.t.sessionMin=Math.min(240, Math.max(minRequired, (S.t.sessionMin||S.cfg[S.t.mode])+mins));
+  const currentLeft=S.t.running&&S.t.endAt?Math.max(0,Math.ceil((S.t.endAt-Date.now())/1000)):S.t.left;
+  if(mins<0&&currentLeft<=60){
+    showToast('Süre en az 1 dakika olabilir');
+    return;
+  }
+  if(mins>0&&currentLeft>=240*60){
+    showToast('Süre en fazla 240 dakika olabilir');
+    return;
+  }
+  const newLeft=mins<0?Math.max(60,currentLeft+addSec):Math.min(240*60,currentLeft+addSec);
+  const deltaSec=newLeft-currentLeft;
+  if(deltaSec===0) return;
+  S.t.left=newLeft;
+  const minRequired=Math.max(1,Math.min(240,Math.ceil(S.t.left/60)));
+  S.t.sessionMin=Math.min(240,Math.max(minRequired,Math.round((S.t.sessionMin||S.cfg[S.t.mode])+deltaSec/60)));
   if(S.t.running){
-    S.t.endAt=(S.t.endAt||Date.now())+addSec*1000;
+    S.t.endAt=Math.max(Date.now()+1000,(S.t.endAt||Date.now())+deltaSec*1000);
     const maxEndAt=Date.now()+240*60*1000;
     if(S.t.endAt>maxEndAt) S.t.endAt=maxEndAt;
     armEndTimer();
@@ -2286,7 +2298,11 @@ function addExtraMinutes(mins){
   S.t.lastUpdate=Date.now();
   S.save();
   render();
-  showToast(`+${mins} dk eklendi`);
+  const absSec=Math.abs(deltaSec);
+  const msg=absSec<60
+    ?(deltaSec<0?`-${absSec} sn azaltıldı`:`+${absSec} sn eklendi`)
+    :(deltaSec<0?`-${Math.round(absSec/60)} dk azaltıldı`:`+${Math.round(absSec/60)} dk eklendi`);
+  showToast(msg);
 }
 function start(){
   if(S.t.left<=0) S.t.left=dur(S.t.mode);
@@ -3310,7 +3326,7 @@ $('#skip').onclick=()=>{
   const next=S.t.mode==='pomo'?(S.t.total>0&&S.t.total%S.cfg.every===0?'long':'short'):'pomo';
   setMode(next,false);
 };
-$('#add1Min').onclick=()=>addExtraMinutes(1);
+$('#add1Min').onclick=()=>addExtraMinutes(-5);
 $('#add5Min').onclick=()=>addExtraMinutes(5);
 $('#incMin').onclick=()=>{
   if(S.t.running) return;
