@@ -20,34 +20,39 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-window.firebaseConfig = {
-  apiKey: "AIzaSyCwklq5EWcoW3AMLgtB0MzLDap6Ca21baI",
-  authDomain: "pomodoro-4d237.firebaseapp.com",
-  projectId: "pomodoro-4d237",
-  storageBucket: "pomodoro-4d237.appspot.com",
-  messagingSenderId: "160216497815",
-  appId: "1:160216497815:web:048f1a85e3835a8936f3d2"
-};
+try {
+  const res = await fetch('/api/firebase-config');
+  window.firebaseConfig = res.ok ? await res.json() : {};
+} catch (e) {
+  window.firebaseConfig = {};
+}
 
-const app = initializeApp(window.firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-const db = getFirestore(app);
+if (window.firebaseConfig && window.firebaseConfig.apiKey) {
+  try {
+    const app = initializeApp(window.firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const db = getFirestore(app);
 
-// Global expose - ana script erişebilsin
-window.firebaseAuth = auth;
-window.googleProvider = provider;
-window.firebaseSignInWithPopup = signInWithPopup;
-window.firebaseSignOut = signOut;
-window.firebaseOnAuthStateChanged = onAuthStateChanged;
-window.firebaseDb = db;
-window.firebaseDoc = doc;
-window.firebaseSetDoc = setDoc;
-window.firebaseGetDoc = getDoc;
-window.firebaseOnSnapshot = onSnapshot;
-window.firebaseServerTimestamp = serverTimestamp;
+    // Global expose - ana script erişebilsin
+    window.firebaseAuth = auth;
+    window.googleProvider = provider;
+    window.firebaseSignInWithPopup = signInWithPopup;
+    window.firebaseSignOut = signOut;
+    window.firebaseOnAuthStateChanged = onAuthStateChanged;
+    window.firebaseDb = db;
+    window.firebaseDoc = doc;
+    window.firebaseSetDoc = setDoc;
+    window.firebaseGetDoc = getDoc;
+    window.firebaseOnSnapshot = onSnapshot;
+    window.firebaseServerTimestamp = serverTimestamp;
+  } catch (e) {
+    console.warn('Firebase init error:', e);
+  }
+}
 
 // Firebase hazır olduğunda global event tetikle
+window.__firebaseReadyFired = true;
 window.dispatchEvent(new Event('firebase-ready'));
 </script>
 <!-- OneSignal SDK -->
@@ -1314,27 +1319,9 @@ function requestNotifPerm(){if('Notification'in window&&Notification.permission=
 
 // --- Firebase Auth ---
 function initFirebaseAuth(){
-  if(!window.firebaseAuth){
-    console.warn('Firebase auth not ready yet');
-    return;
-  }
-  
-  window.firebaseOnAuthStateChanged(window.firebaseAuth, async (user)=>{
-    if(user){
-      S.user={name:user.displayName,email:user.email,uid:user.uid,photo:user.photoURL};
-      osAuthLink(user); // OneSignal external user id = Firebase uid
-      initFirestoreSync(user.uid);
-    }else{
-      S.user=null;
-      osAuthLink(null);
-      initFirestoreSync(null); // clears listener
-    }
-    S.save();renderAuth();
-  });
-  
   $('#loginBtn').onclick=async()=>{
     if(!window.firebaseAuth){
-      alert('Firebase henüz yüklenmedi, lütfen bekleyip tekrar deneyin');
+      alert('Firebase yapılandırılmamış. Giriş için ortam değişkenlerini (FIREBASE_API_KEY vb.) tanımlayın.');
       return;
     }
     try{
@@ -1355,10 +1342,28 @@ function initFirebaseAuth(){
     }
   };
   $('#logoutBtn').onclick=async()=>{
+    if(!window.firebaseAuth) return;
     try{
       await window.firebaseSignOut(window.firebaseAuth);
     }catch(e){console.error('Logout error',e)}
   };
+
+  if(!window.firebaseAuth){
+    return;
+  }
+
+  window.firebaseOnAuthStateChanged(window.firebaseAuth, async (user)=>{
+    if(user){
+      S.user={name:user.displayName,email:user.email,uid:user.uid,photo:user.photoURL};
+      osAuthLink(user); // OneSignal external user id = Firebase uid
+      initFirestoreSync(user.uid);
+    }else{
+      S.user=null;
+      osAuthLink(null);
+      initFirestoreSync(null); // clears listener
+    }
+    S.save();renderAuth();
+  });
 }
 
 // --- Firestore Sync ---
@@ -1863,7 +1868,7 @@ $$('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.m,false));
 
 // --- Init: Firebase ready event'ini bekle ---
 function waitForFirebase(){
-  if(window.firebaseAuth){
+  if(window.firebaseAuth || window.__firebaseReadyFired){
     initFirebaseAuth();
   }else{
     window.addEventListener('firebase-ready', initFirebaseAuth, {once:true});
