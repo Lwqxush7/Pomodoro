@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" sizes="192x192" href="logo.png">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#061530">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2489,7 +2489,10 @@ function initFirebaseAuth(){
     }
   };
   $('#logoutBtn').onclick=async()=>{
-    if(!window.firebaseAuth) return;
+    if(!window.firebaseAuth){
+      S.user=null;S.save();renderAuth();
+      return;
+    }
     try{
       await window.firebaseSignOut(window.firebaseAuth);
     }catch(e){console.error('Logout error',e)}
@@ -2774,9 +2777,11 @@ completeCycle = function(){
 
 // --- OneSignal (v16 SDK) ---
 const OS_APP_ID="c56e2d53-32f3-4b3e-a4da-0f0c8f69ced9";
+const OS_PRIMARY_ORIGIN="https://pomodoro-teal-gamma.vercel.app";
 let osReady=false;
 let osInitStarted=false;
 let osInitError=null;
+let osDomainMismatch=false;
 const osOn=()=>window.OneSignal&&typeof window.OneSignal.init==='function';
 
 // v16 SDK: güvenli erişim for OneSignal v16 API
@@ -2817,7 +2822,14 @@ async function osUserId(){
 }
 
 async function initOneSignal(){
-  if(osReady||osInitStarted) return;
+  if(osReady||osInitStarted||osDomainMismatch) return;
+  const host=location.hostname;
+  if(host!=='pomodoro-teal-gamma.vercel.app'&&host!=='localhost'&&host!=='127.0.0.1'){
+    osDomainMismatch=true;
+    osInitError='domain-mismatch';
+    renderPushStatus();
+    return;
+  }
   if(!osOn()){
     // SDK 'async' yükleniyor — hazırlanana kadar bekle
     if(!window.__osTries) window.__osTries=0;
@@ -2830,7 +2842,7 @@ async function initOneSignal(){
     await OneSignal.init({
       appId:OS_APP_ID,
       name:"Odak",
-      allowLocalhostAsSecureOrigin: location.hostname === 'localhost' || location.hostname === '127.0.0.1',
+      allowLocalhostAsSecureOrigin: host === 'localhost' || host === '127.0.0.1',
       notifyButton:{enable:false},
       welcomeNotification:{disable:true},
       createNotification:{native:true,fallback:true}
@@ -2853,8 +2865,15 @@ async function initOneSignal(){
     renderPushStatus();
     if(S.t.running) scheduleEndPush(); // init gecikirse planlı push kaybolmasın
   }catch(e){
-    osInitError=e?.message||String(e);
-    console.warn('OneSignal init error',e);
+    const msg=e?.message||String(e);
+    if(/Can only be used on/i.test(msg)){
+      osDomainMismatch=true;
+      osInitError='domain-mismatch';
+    }else{
+      osInitError=msg;
+      console.warn('OneSignal init error',e);
+    }
+    renderPushStatus();
   }
 }
 
@@ -2871,18 +2890,22 @@ async function osAuthLink(user){
 
 // Kullanıcı push anahtarını açtığında çağrılır: izin + abonelik akışı
 async function enablePush(){
-  if(!osReady){
-    for(let i=0;i<12&&!osReady;i++) await new Promise(r=>setTimeout(r,250));
+  if(!osReady && !osDomainMismatch){
+    for(let i=0;i<12&&!osReady&&!osDomainMismatch;i++) await new Promise(r=>setTimeout(r,250));
   }
-  if(!osReady) await initOneSignal();
+  if(!osReady && !osDomainMismatch) await initOneSignal();
+  if(osDomainMismatch){
+    showToast(`Arka plan push bildirimleri yalnızca ${OS_PRIMARY_ORIGIN.replace('https://','')} adresinde çalışır. Sekme açıkken tarayıcı bildirimi kullanılır.`, 'err');
+    return false;
+  }
   if(!osReady){
-    showToast('OneSignal başlatılamadı: '+(osInitError||'bilinmeyen hata')+' — Site URL eşleşmiyor olabilir.', 'err');
-    return;
+    showToast('Push bildirimleri başlatılamadı. Sayfayı yenileyip tekrar deneyin.', 'err');
+    return false;
   }
   const perm=await osPermission();
   if(perm==='denied'||perm==='blocked'){
     showToast('Push bildirimleri tarayıcı ayarlarında engellenmiş. Site ayarlarından izin verin.', 'err');
-    return;
+    return false;
   }
   try{
     await OneSignal.Notifications?.requestPermission?.();
@@ -2891,13 +2914,16 @@ async function enablePush(){
     await OneSignal.User?.PushSubscription?.optIn?.();
   }catch(e){console.warn('optIn error',e)}
   renderPushStatus();
+  return true;
 }
 
 // Ayarlar penceresinde OneSignal durumunu gösterir
 async function renderPushStatus(){
   const el=$('#pushStatus');
   if(!el) return;
+  if(osDomainMismatch){el.textContent='Yalnızca ana sitede (Vercel)';return;}
   if(!S.cfg.push){el.textContent='Kapalı';return;}
+  if(osInitError){el.textContent='Başlatılamadı';return;}
   if(!osReady){el.textContent='Bağlanıyor…';return;}
   const perm=await osPermission();
   if(perm==='denied'||perm==='blocked'){el.textContent='İzin engellendi';return;}
@@ -2911,7 +2937,7 @@ async function renderPushStatus(){
 // oluşan bildirim hemen iptal edilir (başlat-durdur yarış durumunu önler).
 let pushSeq=0;
 async function scheduleEndPush(){
-  if(!S.cfg.push||!S.t.running||!osReady) return;
+  if(!S.cfg.push||!S.t.running||!osReady||osDomainMismatch) return;
   const seq=++pushSeq;
   const sub=await osSubscribed();
   if(seq!==pushSeq||!S.t.running||!sub) return;
@@ -2957,7 +2983,7 @@ async function scheduleEndPush(){
 }
 
 async function cancelPushById(id){
-  if(!id) return false;
+  if(!id||osDomainMismatch) return false;
   try{
     const r=await fetch('/api/schedule',{
       method:'PUT',headers:{'Content-Type':'application/json'},
@@ -3103,8 +3129,12 @@ function bindSettings(){
         S.save();
         if(t.cfg==='push'){
           if(newVal){
-            await enablePush();
-            if(S.t.running) scheduleEndPush();
+            const ok=await enablePush();
+            if(!ok){
+              S.cfg.push=false;updateSwitch('push',false);S.save();
+            }else if(S.t.running){
+              scheduleEndPush();
+            }
           }else{
             cancelScheduledPush();
           }
@@ -3152,8 +3182,12 @@ function bindSettings(){
         return;
       }
       if(!S.cfg.push){S.cfg.push=true;updateSwitch('push',true);S.save();}
-      await enablePush();
-      if(S.t.running) scheduleEndPush();
+      const ok=await enablePush();
+      if(!ok){
+        S.cfg.push=false;updateSwitch('push',false);S.save();
+      }else if(S.t.running){
+        scheduleEndPush();
+      }
       renderPushStatus();
     };
   }
@@ -3337,7 +3371,7 @@ function waitForFirebase(){
 waitForFirebase();
 initOneSignal().finally(()=>{
   if(!osReady && 'serviceWorker' in navigator){
-    navigator.serviceWorker.register('/OneSignalSDKWorker.js').catch(()=>{});
+    navigator.serviceWorker.register('./OneSignalSDKWorker.js').catch(()=>{});
   }
 });
 bindSettings();

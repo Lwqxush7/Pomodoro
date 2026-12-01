@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js api/schedule.js",
+    "build": "node --check server.js api/schedule.js api/firebase-config.js",
     "start": "node server.js",
-    "lint": "node --check server.js api/schedule.js"
+    "lint": "node --check server.js api/schedule.js api/firebase-config.js"
   },
   "dependencies": {
     "express": "^4.21.2"

@@ -1,12 +1,14 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "odak-shell-v2";
+const CACHE_NAME = "odak-shell-v3";
+const BASE_PATH = new URL("./", self.location).pathname;
+const INDEX_PATH = new URL("./index.html", self.location).pathname;
 const SHELL_ASSETS = [
-  "/",
-  "/index.html",
-  "/manifest.json",
-  "/logo.png",
-  "/icon-512.png"
+  BASE_PATH,
+  INDEX_PATH,
+  new URL("./manifest.json", self.location).pathname,
+  new URL("./logo.png", self.location).pathname,
+  new URL("./icon-512.png", self.location).pathname
 ];
 
 self.addEventListener("install", (event) => {
@@ -32,8 +34,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  // Network-first for HTML/navigation, with /index.html and / fallbacks
-  if (req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html") {
+  // Network-first for HTML/navigation, with index.html and base path fallbacks
+  if (req.mode === "navigate" || url.pathname === BASE_PATH || url.pathname === INDEX_PATH) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -44,7 +46,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() =>
-          caches.match(req).then((r) => r || caches.match("/index.html")).then((r) => r || caches.match("/"))
+          caches.match(req).then((r) => r || caches.match(INDEX_PATH)).then((r) => r || caches.match(BASE_PATH))
         )
     );
     return;
