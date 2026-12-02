@@ -28,7 +28,7 @@ const blockedFiles = new Set([
 ]);
 
 app.use((req, res, next) => {
-  if (blockedFiles.has(req.path) || req.path.startsWith('/api/') || req.path.startsWith('/.')) {
+  if (blockedFiles.has(req.path) || req.path.startsWith('/api/') || req.path.startsWith('/tests/') || req.path.startsWith('/.')) {
     return res.status(404).end();
   }
   next();

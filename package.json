@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js api/schedule.js api/firebase-config.js",
+    "build": "node --check server.js api/schedule.js api/firebase-config.js lib/odak-core.js",
     "start": "node server.js",
-    "lint": "node --check server.js api/schedule.js api/firebase-config.js"
+    "lint": "node --check server.js api/schedule.js api/firebase-config.js lib/odak-core.js",
+    "test": "node --test tests/odak.test.mjs"
   },
   "dependencies": {
     "express": "^4.21.2"

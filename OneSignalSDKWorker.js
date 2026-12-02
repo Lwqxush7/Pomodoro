@@ -1,11 +1,12 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "odak-shell-v3";
+const CACHE_NAME = "odak-shell-v4";
 const BASE_PATH = new URL("./", self.location).pathname;
 const INDEX_PATH = new URL("./index.html", self.location).pathname;
 const SHELL_ASSETS = [
   BASE_PATH,
   INDEX_PATH,
+  new URL("./lib/odak-core.js", self.location).pathname,
   new URL("./manifest.json", self.location).pathname,
   new URL("./logo.png", self.location).pathname,
   new URL("./icon-512.png", self.location).pathname
