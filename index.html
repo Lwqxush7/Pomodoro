@@ -1142,6 +1142,196 @@ body.zen-mode .preset-bar{display:none!important}
   .mini-float{width:220px;right:12px;bottom:calc(12px + var(--safe-bottom));padding:10px 12px}
   .mini-float-time{font-size:32px}
 }
+
+/* ===== YENİ ÖZELLİKLER & DÜZELTMELER ===== */
+.zen-focus-pill{
+  display:none;align-items:center;justify-content:center;gap:7px;max-width:min(420px,90%);
+  margin:0 auto 10px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);
+  color:var(--ink-soft);font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+body.zen-mode .zen-focus-pill{display:inline-flex}
+
+.timer-stage.ending .time{animation:endingPulse 1s ease-in-out infinite}
+.timer-stage.ending .timer-ring-fill{animation:ringEndingPulse 1s ease-in-out infinite}
+@keyframes endingPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.035);color:#ffe4b8}
+}
+@keyframes ringEndingPulse{
+  0%,100%{stroke-width:8}
+  50%{stroke-width:10.5}
+}
+
+.box-breath{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  max-width:340px;margin:6px auto 0;padding:10px 16px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);
+}
+.breath-orb{
+  width:28px;height:28px;border-radius:50%;flex:0 0 28px;
+  background:radial-gradient(circle at 35% 35%,#fff,var(--ring-color));
+  box-shadow:0 0 14px var(--ring-glow);
+  transition:transform .85s ease;
+}
+.breath-orb.inhale,.breath-orb.hold1{transform:scale(1.38)}
+.breath-orb.exhale,.breath-orb.hold2{transform:scale(0.82)}
+.breath-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.breath-text b{font-size:13px;font-weight:800;color:#fff}
+.breath-text span{font-size:11.5px;font-weight:600;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+
+.alarm-banner{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  max-width:460px;margin:12px auto 0;padding:10px 14px;border-radius:18px;
+  border:1px solid rgba(255,205,120,.55);background:rgba(28,36,72,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 28px -14px rgba(2,6,23,.85);
+}
+.alarm-banner-text{font-size:13px;font-weight:700;color:#ffe6bd}
+.alarm-banner-actions{display:flex;gap:6px;margin-left:auto}
+.alarm-btn{
+  min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+}
+.alarm-btn.main{background:#fff;color:#0d1b3a;border-color:#fff}
+
+.distract-btn{border-color:rgba(255,200,120,.32)}
+
+.reflect-card{
+  max-width:460px;margin:12px auto 0;padding:12px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(16,28,64,.82);
+  text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+.reflect-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px;font-weight:700;color:#fff}
+.reflect-skip{
+  width:24px;height:24px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.14);
+  color:#fff;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.reflect-stars{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.reflect-star{
+  width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.reflect-star.on{background:rgba(255,190,106,.28);border-color:rgba(255,190,106,.75);color:#ffd17a}
+.reflect-row{display:flex;gap:6px;align-items:center}
+.reflect-input{
+  flex:1;min-width:0;min-height:34px;padding:6px 10px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;font-size:12.5px;outline:none;
+}
+.reflect-input::placeholder{color:rgba(255,255,255,.52)}
+.reflect-save{
+  min-height:34px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.20);color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+
+.tag-dot{
+  width:8px;height:8px;border-radius:50%;flex:0 0 8px;display:inline-block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35);
+}
+.tag-item.on .tag-dot{box-shadow:0 0 0 1px rgba(13,27,58,.25)}
+.tag-item.has-edit .tag-pill{gap:6px}
+.tag-pill{gap:6px}
+.tag-edit-box{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.32);background:rgba(16,28,62,.85);
+}
+.tag-swatch-row{display:inline-flex;align-items:center;gap:4px}
+.tag-swatch{
+  width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+  padding:0;cursor:pointer;transition:transform .14s ease;
+}
+.tag-swatch.on{transform:scale(1.22);border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+
+.task-drag{
+  flex:0 0 18px;width:18px;height:24px;display:inline-flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.50);font-size:12px;cursor:grab;user-select:none;letter-spacing:-1px;
+}
+.task-drag:active{cursor:grabbing}
+.task-item.dragging{opacity:.42}
+.task-item.drag-over{border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.16)}
+
+.tpl-bar{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
+.tpl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tpl-label{font-size:11.5px;font-weight:700;color:var(--ink-dim)}
+.tpl-btn{
+  min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.08);color:var(--ink-soft);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.tpl-btn.on{background:rgba(255,255,255,.88);color:#0d1b3a;border-color:#fff}
+.tpl-save-form{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.tpl-name-input{
+  flex:1;min-width:0;min-height:32px;padding:4px 10px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;font-size:12px;outline:none;
+}
+.tpl-name-input::placeholder{color:rgba(255,255,255,.52)}
+.tpl-list{display:flex;flex-wrap:wrap;gap:6px}
+.tpl-chip{
+  display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);overflow:hidden;
+}
+.tpl-pill{
+  border:0;background:transparent;color:var(--ink-soft);padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.tpl-del{
+  border:0;background:rgba(255,255,255,.10);color:var(--ink-dim);width:22px;height:24px;
+  font-size:12px;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;
+}
+
+.today-log-item{flex-wrap:wrap;gap:4px 8px}
+.today-log-badges{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+.today-log-edit{
+  flex:0 0 22px;width:22px;height:22px;border:0;border-radius:50%;padding:0;
+  background:transparent;color:rgba(255,255,255,.72);font-size:12px;cursor:pointer;
+}
+.today-log-note{flex:1 0 100%;font-size:11.5px;color:var(--ink-dim);padding-left:2px;overflow-wrap:anywhere}
+.today-log-edit-row{display:flex;align-items:center;gap:5px;flex:1 0 100%;margin-top:4px}
+.today-log-edit-input{
+  flex:1;min-width:0;min-height:28px;padding:3px 8px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;font-size:11.5px;outline:none;
+}
+.today-log-edit-sel{
+  min-height:28px;padding:2px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.26);
+  background:rgba(16,28,62,.85);color:#fff;font-size:11px;font-weight:700;
+}
+
+.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.record-card{
+  padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);
+}
+.record-card b{display:block;font-size:14px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.record-card span{display:block;font-size:10.5px;color:var(--ink-dim);margin-top:2px}
+.share-actions{display:flex;flex-wrap:wrap;gap:6px}
+.share-btn{
+  flex:1 1 auto;min-height:32px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.10);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.trend-bars{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;gap:6px;
+  height:88px;padding-top:10px;
+}
+.trend-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;min-width:0}
+.trend-val{font-size:10px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.trend-fill{
+  width:100%;max-width:26px;min-height:4px;border-radius:5px 5px 2px 2px;
+  background:linear-gradient(180deg,#fff,var(--ring-color));opacity:.88;transition:height .3s var(--ease);
+}
+.trend-lbl{font-size:9.5px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.week-touch-hint{display:none;margin-top:10px;font-size:11.5px;color:var(--ink-dim);text-align:center}
+@media (hover:none){
+  .week-touch-hint{display:block}
+}
+@media (hover:hover){
+  .alarm-btn:hover,.reflect-save:hover,.tpl-btn:hover,.share-btn:hover,.today-log-edit:hover{background:rgba(255,255,255,.22);color:#fff}
+  .alarm-btn.main:hover{background:#fff;color:#0d1b3a}
+  .tpl-del:hover{background:rgba(255,255,255,.22);color:#fff}
+  .reflect-star:hover{border-color:rgba(255,255,255,.55)}
+}
+@media (max-width:560px){
+  .records-grid{grid-template-columns:minmax(0,1fr)}
+  .tpl-save-form{flex-wrap:wrap}
+  .tpl-name-input{flex:1 0 100%}
+}
 </style>
 </head>
 <body>
@@ -1172,6 +1362,7 @@ body.zen-mode .preset-bar{display:none!important}
       <button type="button" class="preset-btn" id="pipBtn" title="Kayan mini pencere (PiP)">Mini</button>
       <button type="button" class="preset-btn" id="fsBtn" title="Tam ekran (F)">Tam Ekran</button>
     </div>
+    <div class="zen-focus-pill" id="zenFocusPill"><span class="tag-dot" id="zenTagDot"></span><span id="zenFocusText">Genel</span></div>
     <div class="timer-stage" id="timerStage">
       <svg class="timer-ring" id="timerRing" viewBox="0 0 240 240" aria-hidden="true">
         <circle class="timer-ring-track" cx="120" cy="120" r="108"></circle>
@@ -1190,6 +1381,7 @@ body.zen-mode .preset-bar{display:none!important}
       <button class="small" id="skip">Atla</button>
       <button class="small ext" id="add1Min" type="button">-5 dk</button>
       <button class="small ext" id="add5Min" type="button">+5 dk</button>
+      <button class="small ext distract-btn" id="distractBtn" type="button" title="Odak kesintisi kaydet">⚡ Kesinti (0)</button>
     </div>
     <div class="msg-wrap">
       <div class="count-row">
@@ -1199,6 +1391,28 @@ body.zen-mode .preset-bar{display:none!important}
       </div>
       <div class="msg" id="msg">Odaklanma zamanı!</div>
       <div class="break-hint hidden" id="breakHint"></div>
+      <div class="box-breath hidden" id="boxBreathing" aria-live="polite">
+        <div class="breath-orb" id="breathOrb"></div>
+        <div class="breath-text"><b id="breathPhase">Nefes al</b><span id="breathSec">4 sn</span></div>
+      </div>
+    </div>
+    <div class="alarm-banner hidden" id="alarmBanner" role="alert">
+      <span class="alarm-banner-text" id="alarmBannerText">Süre doldu!</span>
+      <div class="alarm-banner-actions">
+        <button type="button" class="alarm-btn" id="alarmSnoozeBtn">+5 dk Uzat</button>
+        <button type="button" class="alarm-btn main" id="alarmStopBtn">Sustur</button>
+      </div>
+    </div>
+    <div class="reflect-card hidden" id="sessionReflect">
+      <div class="reflect-head">
+        <span id="reflectTitle">Oturum değerlendirmesi</span>
+        <button type="button" class="reflect-skip" id="reflectClose" aria-label="Kapat">×</button>
+      </div>
+      <div class="reflect-stars" id="reflectStars"></div>
+      <form class="reflect-row" id="reflectForm">
+        <input type="text" class="reflect-input" id="reflectNote" maxlength="120" placeholder="Kısa odak notu ekle (isteğe bağlı)...">
+        <button type="submit" class="reflect-save">Kaydet</button>
+      </form>
     </div>
     <div class="tag-bar" id="tagBar" aria-label="Odak etiketi"></div>
     <div class="goal-bar" id="goalBar">
@@ -1214,6 +1428,11 @@ body.zen-mode .preset-bar{display:none!important}
         <option value="hum">Derin Uğultu</option>
         <option value="fireplace">Şömine</option>
         <option value="white">Beyaz Gürültü</option>
+        <option value="ocean">Deniz Dalgası</option>
+        <option value="forest">Orman Rüzgarı</option>
+        <option value="cafe">Kafe / Kütüphane</option>
+        <option value="alpha">10 Hz Alpha Odak</option>
+        <option value="gamma">40 Hz Gamma Odak</option>
       </select>
       <button type="button" class="ambient-resume hidden" id="ambientResume" aria-label="Ortam sesini başlat" title="Ortam sesini çalmaya başla">▶ Çal</button>
       <input type="range" class="ambient-vol" id="ambientVol" min="0" max="1" step="0.05" aria-label="Ortam sesi seviyesi">
@@ -1227,6 +1446,11 @@ body.zen-mode .preset-bar{display:none!important}
           <option value="hum">Derin Uğultu</option>
           <option value="fireplace">Şömine</option>
           <option value="white">Beyaz Gürültü</option>
+          <option value="ocean">Deniz Dalgası</option>
+          <option value="forest">Orman Rüzgarı</option>
+          <option value="cafe">Kafe / Kütüphane</option>
+          <option value="alpha">10 Hz Alpha Odak</option>
+          <option value="gamma">40 Hz Gamma Odak</option>
         </select>
         <input type="range" class="ambient-vol" id="ambientVol2" min="0" max="1" step="0.05" aria-label="İkinci ortam sesi seviyesi">
       </div>
@@ -1242,6 +1466,18 @@ body.zen-mode .preset-bar{display:none!important}
         <button type="button" class="task-clear-btn hidden" id="clearDoneTasks">Tamamlananları temizle</button>
       </div>
       <div class="task-list" id="taskList"></div>
+      <div class="tpl-bar" id="tplBar">
+        <div class="tpl-head">
+          <span class="tpl-label">Rutin Şablonları</span>
+          <button type="button" class="tpl-btn" id="tplSaveToggle">+ Şablon Kaydet</button>
+        </div>
+        <form class="tpl-save-form hidden" id="tplSaveForm">
+          <input type="text" class="tpl-name-input" id="tplNameInput" maxlength="40" placeholder="Şablon adı (örn. Sabah Rutini)">
+          <button type="submit" class="tpl-btn on">Kaydet</button>
+          <button type="button" class="tpl-btn" id="tplCancelBtn">İptal</button>
+        </form>
+        <div class="tpl-list" id="tplList"></div>
+      </div>
     </div>
     <div class="today-log-box" id="todayLogBox">
       <div class="today-log-head">
@@ -1376,6 +1612,18 @@ body.zen-mode .preset-bar{display:none!important}
       <div class="setting-control"><label class="switch" id="sw_autoNextTask"><input type="checkbox" id="c_autoNextTask"></label></div>
     </div>
     <div class="setting-row">
+      <span class="setting-label">Tekrarlayan alarm ve erteleme (+5 dk)</span>
+      <div class="setting-control"><label class="switch" id="sw_repeatAlarm"><input type="checkbox" id="c_repeatAlarm"></label></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Son 10 saniyede görsel nabız</span>
+      <div class="setting-control"><label class="switch" id="sw_last10Pulse"><input type="checkbox" id="c_last10Pulse"></label></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Molada 4-4-4-4 kutu nefesi rehberi</span>
+      <div class="setting-control"><label class="switch" id="sw_boxBreathing"><input type="checkbox" id="c_boxBreathing"></label></div>
+    </div>
+    <div class="setting-row">
       <span class="setting-label">Görünüm teması</span>
       <div class="setting-control">
         <select id="c_theme" aria-label="Görünüm teması">
@@ -1407,6 +1655,7 @@ body.zen-mode .preset-bar{display:none!important}
       <div class="setting-control backup-btns">
         <button class="btn-ghost" id="exportJson" type="button">JSON</button>
         <button class="btn-ghost" id="exportCsv" type="button">CSV</button>
+        <button class="btn-ghost" id="exportIcs" type="button">Takvim (.ics)</button>
         <button class="btn-ghost" id="importJsonBtn" type="button">Yükle</button>
         <input type="file" id="importFile" accept=".json,application/json" class="hidden">
       </div>
@@ -1415,17 +1664,65 @@ body.zen-mode .preset-bar{display:none!important}
   </div>
 </dialog>
 
-<script src="lib/odak-core.js"></script>
+<script src="lib/odak-core.js?v=20261202c"></script>
 <script>
+const _core = window.OdakCore || {};
 const {
   DEF, DEFAULT_TAGS, DAYS, DAYSF, MONTHS,
   escHtml, localKey, parseLocal, startOfWeek, addDays,
   validMode, sanitizeCfg, normalizeLog, normalizeTasks,
   fmt, fmtMin, computeStreak: coreComputeStreak, getMonthWeeks,
-  computeExtraMinutesUpdate, computeNextModeOnSkip,
-  resolveDayRolloverState, computeQueueEstimate,
-  computeFlowBreakMinutes, csvSafe, buildSessionsCsv
-} = window.OdakCore;
+  computeExtraMinutesUpdate
+} = _core;
+const TAG_PALETTE = Array.isArray(_core.TAG_PALETTE) ? _core.TAG_PALETTE : ['#ffbe6a','#64d2ff','#5ee6a8','#c09cff','#ff8aa8','#ffd166','#4ce3d4','#ff9e82'];
+const AMBIENT_MODES = Array.isArray(_core.AMBIENT_MODES) ? _core.AMBIENT_MODES : ['off','rain','brown','hum','fireplace','white','ocean','forest','cafe','alpha','gamma'];
+const normalizeTagColors = typeof _core.normalizeTagColors === 'function'
+  ? _core.normalizeTagColors
+  : (raw, tags = DEFAULT_TAGS) => {
+      const out = {};
+      (tags || []).forEach((tg, i) => { out[tg] = (raw && /^#[0-9a-fA-F]{6}$/.test(raw[tg])) ? raw[tg].toLowerCase() : TAG_PALETTE[i % TAG_PALETTE.length]; });
+      return out;
+    };
+const normalizeTemplates = typeof _core.normalizeTemplates === 'function'
+  ? _core.normalizeTemplates
+  : (list) => Array.isArray(list) ? list : [];
+const computeFocusRecords = typeof _core.computeFocusRecords === 'function'
+  ? _core.computeFocusRecords
+  : () => ({ bestDay:null, bestStreak:0, totalPomos:0, totalMinutes:0, avgSessionMin:0, avgRating:0, totalDistractions:0, weeklyTrend:[] });
+const buildIcsExport = typeof _core.buildIcsExport === 'function'
+  ? _core.buildIcsExport
+  : () => 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR';
+const computeNextModeOnSkip = typeof _core.computeNextModeOnSkip === 'function'
+  ? _core.computeNextModeOnSkip
+  : ({ mode }) => (mode === 'pomo' ? 'short' : 'pomo');
+const resolveDayRolloverState = typeof _core.resolveDayRolloverState === 'function'
+  ? _core.resolveDayRolloverState
+  : ({ lastUpdate, log, todayStr, currentTotal }) => {
+      const todayCount = (log && log[todayStr] && log[todayStr].n) || 0;
+      if (lastUpdate && localKey(new Date(lastUpdate)) !== todayStr) return todayCount;
+      return Math.max(0, Number(currentTotal) || 0);
+    };
+const computeQueueEstimate = typeof _core.computeQueueEstimate === 'function'
+  ? _core.computeQueueEstimate
+  : () => ({ openCount: 0, remainingPomos: 0, totalMinutes: 0, etaStr: '--:--' });
+const computeFlowBreakMinutes = typeof _core.computeFlowBreakMinutes === 'function'
+  ? _core.computeFlowBreakMinutes
+  : (sec) => Math.max(1, Math.min(30, Math.round(Math.max(1, Math.round((Number(sec) || 0) / 60)) / 5)));
+const computeTimerRingOffset = typeof _core.computeTimerRingOffset === 'function'
+  ? _core.computeTimerRingOffset
+  : ({ ratio, flowMode, circumference = 678.584 }) => {
+      const r = Math.max(0, Math.min(1, Number(ratio) || 0));
+      const c = Math.max(1, Number(circumference) || 678.584);
+      if (flowMode) return Number((c * (1 - r)).toFixed(2));
+      const raw = -c * (1 - r);
+      return Math.abs(raw) < 0.005 ? 0 : Number(raw.toFixed(2));
+    };
+const csvSafe = typeof _core.csvSafe === 'function'
+  ? _core.csvSafe
+  : (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const buildSessionsCsv = typeof _core.buildSessionsCsv === 'function'
+  ? _core.buildSessionsCsv
+  : () => 'tarih,oturum_no,saat,sure_dk,etiket,gorev';
 
 const $=s=>document.querySelector(s);
 const $$=s=>document.querySelectorAll(s);
@@ -1452,6 +1749,16 @@ let _editingTaskId = null;
 let _todayLogOpen = false;
 let _manualFormOpen = false;
 let _mixPanelOpen = false;
+let _tplSaveOpen = false;
+let _editingLogKey = null;
+let _editingLogIdx = null;
+let _reflectTarget = null;
+let _reflectRating = 0;
+let _dragTaskId = null;
+let _alarmTimer = null;
+let _alarmLastPrevMode = 'pomo';
+let _breathStartedAt = Date.now();
+let _logRev = 0;
 let _lastFavKey = '';
 let _lastTickSec = null;
 let _breakHintIdx = 0;
@@ -1460,6 +1767,14 @@ let _lastSeenDayKey = todayKey();
 let _heatmapScrolledYear = null;
 let _lastYearSig = '';
 let _lastRemoteLogKeys = new Set();
+
+function bumpLogRev(){ _logRev++; }
+function getTagColor(tag){
+  const t=tag||'Genel';
+  if(S.tagColors && S.tagColors[t]) return S.tagColors[t];
+  const idx=Math.max(0, S.tags.indexOf(t));
+  return TAG_PALETTE[idx % TAG_PALETTE.length];
+}
 
 const THEME_BASE_COLORS={
   default:{pomo:'#061530',short:'#03242c',long:'#120d33'},
@@ -1478,11 +1793,13 @@ const BREAK_HINTS=[
 // --- Storage ---
 const S={
   cfg:{...DEF},
-  t:{mode:'pomo',left:DEF.pomo*60,running:false,total:0,lastUpdate:0,endAt:null,sessionMin:null,flowMode:false,flowElapsed:0,flowStartedAt:null},
+  t:{mode:'pomo',left:DEF.pomo*60,running:false,total:0,lastUpdate:0,endAt:null,sessionMin:null,flowMode:false,flowElapsed:0,flowStartedAt:null,distractions:0},
   log:{},
   tags:[...DEFAULT_TAGS],
+  tagColors:normalizeTagColors({}, DEFAULT_TAGS),
   activeTag:'Genel',
   tasks:[],
+  templates:[],
   activeTaskId:null,
   user:null,
   onesignalId:null,
@@ -1501,9 +1818,11 @@ const S={
         if(!clean.includes('Genel')) clean.unshift('Genel');
         this.tags=clean;
       }
+      this.tagColors=normalizeTagColors(d.tagColors, this.tags);
       if(typeof d.activeTag==='string'&&this.tags.includes(d.activeTag)) this.activeTag=d.activeTag;
       else this.activeTag=this.tags[0]||'Genel';
       if(Array.isArray(d.tasks)) this.tasks=this.normalizeTasks(d.tasks);
+      if(Array.isArray(d.templates)) this.templates=normalizeTemplates(d.templates);
       if(typeof d.activeTaskId==='string' && this.tasks.some(t=>t.id===d.activeTaskId && !t.done)){
         this.activeTaskId=d.activeTaskId;
       }else{
@@ -1515,6 +1834,7 @@ const S={
     this.t.mode=validMode(this.t.mode);
     this.t.flowMode=!!this.t.flowMode && this.t.mode==='pomo';
     this.t.flowElapsed=Math.max(0,Number(this.t.flowElapsed)||0);
+    this.t.distractions=Math.max(0,parseInt(this.t.distractions,10)||0);
     if(this.t.flowMode && this.t.running){
       this.t.flowStartedAt=Number(this.t.flowStartedAt)||(Date.now()-this.t.flowElapsed*1000);
     }else{
@@ -1541,7 +1861,7 @@ const S={
   save(){
     try{
       localStorage.setItem('pomo_v2',JSON.stringify({
-        cfg:this.cfg,t:this.t,log:this.log,tags:this.tags,activeTag:this.activeTag,tasks:this.tasks,activeTaskId:this.activeTaskId,user:this.user,onesignalId:this.onesignalId
+        cfg:this.cfg,t:this.t,log:this.log,tags:this.tags,tagColors:this.tagColors,activeTag:this.activeTag,tasks:this.tasks,templates:this.templates,activeTaskId:this.activeTaskId,user:this.user,onesignalId:this.onesignalId
       }));
     }catch(e){console.warn('Save error',e)}
   }
@@ -1596,7 +1916,22 @@ function renderTimerProgress(){
   if(fill) fill.style.width=(ratio*100)+'%';
   if(ringFill){
     const circ=678.584;
-    ringFill.style.strokeDashoffset=(circ*(1-ratio)).toFixed(2);
+    const flowFlag=!!S.t.flowMode;
+    const prevFlow=ringFill.dataset.flowMode;
+    const prevOffset=parseFloat(ringFill.style.strokeDashoffset||'0');
+    const nextOffset=computeTimerRingOffset({ ratio, flowMode: flowFlag, circumference: circ });
+    const modeChanged=prevFlow!==undefined && prevFlow!==String(flowFlag);
+    const flowWrapped=flowFlag && Number.isFinite(prevOffset) && prevOffset<circ*0.18 && nextOffset>circ*0.75;
+    if(modeChanged || flowWrapped){
+      ringFill.style.transition='stroke .4s ease, filter .4s ease';
+    }
+    ringFill.dataset.flowMode=String(flowFlag);
+    ringFill.style.strokeDashoffset=String(nextOffset);
+    ringFill.style.opacity=ratio<=0.0005?'0':'1';
+    if(modeChanged || flowWrapped){
+      void ringFill.getBoundingClientRect();
+      requestAnimationFrame(()=>{ ringFill.style.transition=''; });
+    }
   }
 }
 function renderPresets(){
@@ -1652,15 +1987,15 @@ function renderCycleMeta(){
   }
 }
 function updateFavicon(){
-  const totalSec=Math.max(1, (S.t.sessionMin||S.cfg[S.t.mode]||25)*60, S.t.left);
-  const pct=Math.max(0, Math.min(1, S.t.left/totalSec));
+  const pct=getTimerProgressRatio();
   const step=Math.round(pct*40);
-  const key=`${S.t.mode}|${S.t.running?1:0}|${step}`;
+  const themeKey=S.cfg.theme||'default';
+  const key=`${themeKey}|${S.t.mode}|${S.t.flowMode?1:0}|${S.t.running?1:0}|${step}`;
   if(key===_lastFavKey) return;
   _lastFavKey=key;
   const link=document.querySelector('link[rel="icon"]');
   if(!link) return;
-  if(!S.t.running && S.t.left===dur(S.t.mode) && S.t.mode==='pomo'){
+  if(!S.t.running && !S.t.flowMode && S.t.left===dur(S.t.mode) && S.t.mode==='pomo'){
     link.href='logo.png';
     return;
   }
@@ -1669,18 +2004,26 @@ function updateFavicon(){
     c.width=64;c.height=64;
     const ctx=c.getContext('2d');
     if(!ctx) return;
-    const bg={pomo:'#102a5c',short:'#0b4249',long:'#261b5e'}[S.t.mode]||'#102a5c';
-    const fg={pomo:'#ffbe6a',short:'#4ce3d4',long:'#b49cff'}[S.t.mode]||'#ffbe6a';
+    const th=THEME_BASE_COLORS[themeKey]||THEME_BASE_COLORS.default;
+    const bg=th[S.t.mode]||th.pomo;
+    const ringCss=getComputedStyle(document.documentElement).getPropertyValue('--ring-color').trim();
+    const fg=ringCss||({pomo:'#ffbe6a',short:'#4ce3d4',long:'#b49cff'}[S.t.mode]||'#ffbe6a');
     ctx.fillStyle=bg;
     ctx.beginPath();ctx.arc(32,32,30,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,0.22)';
     ctx.lineWidth=7;
     ctx.beginPath();ctx.arc(32,32,22,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle=fg;
-    ctx.lineCap='round';
-    ctx.beginPath();
-    ctx.arc(32,32,22,-Math.PI/2,-Math.PI/2 + Math.PI*2*pct);
-    ctx.stroke();
+    if(pct>0.002){
+      ctx.strokeStyle=fg;
+      ctx.lineCap='round';
+      ctx.beginPath();
+      if(S.t.flowMode){
+        ctx.arc(32,32,22,-Math.PI/2,-Math.PI/2 + Math.PI*2*pct);
+      }else{
+        ctx.arc(32,32,22,-Math.PI/2 + Math.PI*2*(1-pct),-Math.PI/2 + Math.PI*2);
+      }
+      ctx.stroke();
+    }
     ctx.fillStyle='#ffffff';
     if(S.t.running){
       ctx.beginPath();ctx.arc(32,32,6,0,Math.PI*2);ctx.fill();
@@ -1694,8 +2037,8 @@ function computeStreak(){return coreComputeStreak(S.log, new Date());}
 function getActiveTask(){
   return S.tasks.find(t=>t.id===S.activeTaskId && !t.done) || null;
 }
-function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=true, atDate=null){
-  const curr=S.log[key]||{n:0,sessions:[],tags:[],hours:[],tasks:[],times:[],date:key};
+function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=true, atDate=null, extras={}){
+  const curr=S.log[key]||{n:0,sessions:[],tags:[],hours:[],tasks:[],taskIds:[],times:[],notes:[],ratings:[],distractions:[],date:key};
   if(!Array.isArray(curr.sessions)){
     const pLen=typeof curr.pomo==='number'&&curr.pomo>0?curr.pomo:25;
     curr.sessions=Array(curr.n||0).fill(pLen);
@@ -1703,12 +2046,26 @@ function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=
   if(!Array.isArray(curr.tags)) curr.tags=[];
   if(!Array.isArray(curr.hours)) curr.hours=[];
   if(!Array.isArray(curr.tasks)) curr.tasks=[];
+  if(!Array.isArray(curr.taskIds)) curr.taskIds=[];
   if(!Array.isArray(curr.times)) curr.times=[];
+  if(!Array.isArray(curr.notes)) curr.notes=[];
+  if(!Array.isArray(curr.ratings)) curr.ratings=[];
+  if(!Array.isArray(curr.distractions)) curr.distractions=[];
   while(curr.tags.length<curr.sessions.length) curr.tags.push('Genel');
   while(curr.hours.length<curr.sessions.length) curr.hours.push(null);
   while(curr.tasks.length<curr.sessions.length) curr.tasks.push('');
+  while(curr.taskIds.length<curr.sessions.length) curr.taskIds.push('');
   while(curr.times.length<curr.sessions.length) curr.times.push('');
-  const activeTask = taskTitle!==null ? taskTitle : (linkTask ? (getActiveTask()?.title || '') : '');
+  while(curr.notes.length<curr.sessions.length) curr.notes.push('');
+  while(curr.ratings.length<curr.sessions.length) curr.ratings.push(null);
+  while(curr.distractions.length<curr.sessions.length) curr.distractions.push(0);
+  const tObj = (taskTitle===null && linkTask) ? getActiveTask() : null;
+  const activeTask = taskTitle!==null ? taskTitle : (tObj ? tObj.title : '');
+  const activeTaskId = typeof extras.taskId==='string' ? extras.taskId : (tObj ? tObj.id : '');
+  const noteVal = typeof extras.note==='string' ? extras.note.trim().slice(0,120) : '';
+  const ratingRaw = parseInt(extras.rating,10);
+  const ratingVal = (ratingRaw>=1 && ratingRaw<=5) ? ratingRaw : null;
+  const distVal = Math.max(0, Math.min(99, parseInt(extras.distractions,10)||0));
   const refDate = atDate instanceof Date ? atDate : new Date();
   const h = (typeof hour==='number'&&hour>=0&&hour<=23) ? hour : (hour===-1 ? null : refDate.getHours());
   const timeStr = hour===-1 ? '' : `${String(refDate.getHours()).padStart(2,'0')}:${String(refDate.getMinutes()).padStart(2,'0')}`;
@@ -1716,18 +2073,24 @@ function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=
   curr.tags.push(tag||'Genel');
   curr.hours.push(h);
   curr.tasks.push(activeTask);
+  curr.taskIds.push(activeTaskId);
   curr.times.push(timeStr);
+  curr.notes.push(noteVal);
+  curr.ratings.push(ratingVal);
+  curr.distractions.push(distVal);
   curr.n=curr.sessions.length;
   curr.date=key;
   delete curr.pomo;
   S.log[key]=curr;
-  if(linkTask && taskTitle===null){
-    const tObj=getActiveTask();
-    if(tObj) tObj.pomos=(tObj.pomos||0)+1;
-  }
+  if(tObj) tObj.pomos=(tObj.pomos||0)+1;
+  bumpLogRev();
   return curr;
 }
-function decrementTaskPomoByTitle(title){
+function decrementTaskPomo(taskId, title){
+  if(taskId){
+    const byId=S.tasks.find(t=>t.id===taskId && (t.pomos||0)>0);
+    if(byId){ byId.pomos--; return; }
+  }
   if(!title) return;
   const active=getActiveTask();
   if(active && active.title===title && (active.pomos||0)>0){
@@ -1740,7 +2103,23 @@ function decrementTaskPomoByTitle(title){
 function reconcileRemovedDayTasks(key){
   const entry=S.log[key];
   if(!entry || !Array.isArray(entry.tasks)) return;
-  entry.tasks.forEach(title=>decrementTaskPomoByTitle(title));
+  entry.tasks.forEach((title,i)=>decrementTaskPomo(entry.taskIds?.[i]||'', title));
+  bumpLogRev();
+}
+function editSessionAt(key, idx, { note, rating }={}){
+  const curr=S.log[key];
+  if(!curr || !Array.isArray(curr.sessions) || idx<0 || idx>=curr.sessions.length) return false;
+  if(!Array.isArray(curr.notes)) curr.notes=Array(curr.sessions.length).fill('');
+  if(!Array.isArray(curr.ratings)) curr.ratings=Array(curr.sessions.length).fill(null);
+  while(curr.notes.length<curr.sessions.length) curr.notes.push('');
+  while(curr.ratings.length<curr.sessions.length) curr.ratings.push(null);
+  if(typeof note==='string') curr.notes[idx]=note.trim().slice(0,120);
+  if(rating!==undefined){
+    const r=parseInt(rating,10);
+    curr.ratings[idx]=(r>=1&&r<=5)?r:null;
+  }
+  bumpLogRev();
+  return true;
 }
 function removeSessionAt(key, idx){
   const curr=S.log[key];
@@ -1749,14 +2128,22 @@ function removeSessionAt(key, idx){
   if(Array.isArray(curr.tags)) curr.tags.splice(idx,1);
   if(Array.isArray(curr.hours)) curr.hours.splice(idx,1);
   if(Array.isArray(curr.times)) curr.times.splice(idx,1);
+  if(Array.isArray(curr.notes)) curr.notes.splice(idx,1);
+  if(Array.isArray(curr.ratings)) curr.ratings.splice(idx,1);
+  if(Array.isArray(curr.distractions)) curr.distractions.splice(idx,1);
+  const removedId=Array.isArray(curr.taskIds) ? curr.taskIds.splice(idx,1)[0] : '';
   if(Array.isArray(curr.tasks)){
     const [removedTask]=curr.tasks.splice(idx,1);
-    decrementTaskPomoByTitle(removedTask);
+    decrementTaskPomo(removedId, removedTask);
   }
   curr.n=curr.sessions.length;
   curr.date=key;
   if(curr.n===0) delete S.log[key];
   else S.log[key]=curr;
+  if(_reflectTarget && _reflectTarget.key===key && _reflectTarget.idx>=idx){
+    _reflectTarget=null;
+  }
+  bumpLogRev();
   return true;
 }
 function removeLastSessionFromDay(key){
@@ -1769,16 +2156,24 @@ function removeLastSessionFromDay(key){
   if(!Array.isArray(curr.tags)) curr.tags=[];
   if(!Array.isArray(curr.hours)) curr.hours=[];
   if(!Array.isArray(curr.tasks)) curr.tasks=[];
+  if(!Array.isArray(curr.taskIds)) curr.taskIds=[];
   if(!Array.isArray(curr.times)) curr.times=[];
+  if(!Array.isArray(curr.notes)) curr.notes=[];
+  if(!Array.isArray(curr.ratings)) curr.ratings=[];
+  if(!Array.isArray(curr.distractions)) curr.distractions=[];
   const prev=curr.sessions.length;
   if(prev>0){
     curr.sessions.pop();
     if(curr.tags.length>=prev) curr.tags.pop();
     if(curr.hours.length>=prev) curr.hours.pop();
     if(curr.times.length>=prev) curr.times.pop();
+    if(curr.notes.length>=prev) curr.notes.pop();
+    if(curr.ratings.length>=prev) curr.ratings.pop();
+    if(curr.distractions.length>=prev) curr.distractions.pop();
+    const removedId=curr.taskIds.length>=prev ? curr.taskIds.pop() : '';
     if(curr.tasks.length>=prev){
       const removedTask=curr.tasks.pop();
-      decrementTaskPomoByTitle(removedTask);
+      decrementTaskPomo(removedId, removedTask);
     }
   }
   curr.n=curr.sessions.length;
@@ -1789,6 +2184,7 @@ function removeLastSessionFromDay(key){
   }else{
     S.log[key]=curr;
   }
+  bumpLogRev();
   return {curr, prev};
 }
 
@@ -1801,14 +2197,20 @@ function renderTags(){
   }
   let html='';
   S.tags.forEach(t=>{
+    const col=getTagColor(t);
     if(_editingTag===t){
-      html+=`<input type="text" class="tag-input" id="editTagInput" maxlength="20" value="${escHtml(t)}">`;
+      const curCol=getTagColor(t);
+      const swHtml=TAG_PALETTE.map(c=>`<button type="button" class="tag-swatch${c===curCol?' on':''}" data-swatch="${c}" style="background:${c}" aria-label="Renk ${c}"></button>`).join('');
+      const nameHtml=t==='Genel'
+        ? `<span class="tag-pill" style="padding:4px 8px;min-height:28px"><span class="tag-dot" style="background:${curCol}"></span>Genel</span>`
+        : `<input type="text" class="tag-input" id="editTagInput" maxlength="20" value="${escHtml(t)}" aria-label="Etiket adı">`;
+      html+=`<span class="tag-edit-box" id="editTagBox">${nameHtml}<span class="tag-swatch-row">${swHtml}</span><button type="button" class="tag-edit" id="doneTagEdit" aria-label="Tamam" title="Kaydet">✓</button></span>`;
       return;
     }
     const active=t===S.activeTag;
     const canDel=t!=='Genel'&&S.tags.length>1;
-    const showEdit=active&&t!=='Genel';
-    html+=`<span class="tag-item${active?' on':''}${canDel?' has-del':''}${showEdit?' has-edit':''}"><button type="button" class="tag-pill${active?' on':''}" data-tag="${escHtml(t)}" title="${t!=='Genel'?'Seç / Çift tıkla düzenle':''}">${escHtml(t)}</button>${showEdit?`<button type="button" class="tag-edit" data-edit-tag="${escHtml(t)}" aria-label="${escHtml(t)} etiketini düzenle" title="Etiketi yeniden adlandır">✎</button>`:''}${canDel?`<button type="button" class="tag-del" data-del-tag="${escHtml(t)}" aria-label="${escHtml(t)} etiketini sil">×</button>`:''}</span>`;
+    const showEdit=active;
+    html+=`<span class="tag-item${active?' on':''}${canDel?' has-del':''}${showEdit?' has-edit':''}"><button type="button" class="tag-pill${active?' on':''}" data-tag="${escHtml(t)}" title="${t!=='Genel'?'Seç / Çift tıkla düzenle':'Seç / Renk düzenle'}"><span class="tag-dot" style="background:${col}"></span>${escHtml(t)}</button>${showEdit?`<button type="button" class="tag-edit" data-edit-tag="${escHtml(t)}" aria-label="${escHtml(t)} etiketini düzenle" title="Adı veya rengi düzenle">✎</button>`:''}${canDel?`<button type="button" class="tag-del" data-del-tag="${escHtml(t)}" aria-label="${escHtml(t)} etiketini sil">×</button>`:''}</span>`;
   });
   if(_addingTag){
     html+=`<input type="text" class="tag-input" id="newTagInput" maxlength="20" placeholder="Etiket adı...">`;
@@ -1821,10 +2223,12 @@ function renderTags(){
       S.activeTag=btn.dataset.tag;
       S.save();
       renderTags();
+      renderZenFocusPill();
+      updatePipWindow();
+      updateMediaSession();
     };
     btn.ondblclick=()=>{
       const name=btn.dataset.tag;
-      if(name==='Genel') return;
       _editingTag=name;
       renderTags();
       const einp=$('#editTagInput');
@@ -1843,48 +2247,82 @@ function renderTags(){
     delBtn.onclick=()=>{
       const name=delBtn.dataset.delTag;
       S.tags=S.tags.filter(x=>x!==name);
+      if(S.tagColors) delete S.tagColors[name];
       if(S.activeTag===name) S.activeTag=S.tags[0]||'Genel';
       S.save();
       renderTags();
+      renderZenFocusPill();
     };
   });
-  const einp=$('#editTagInput');
-  if(einp){
+  const editBox=$('#editTagBox');
+  if(editBox){
     const oldName=_editingTag;
+    const einp=$('#editTagInput');
     let blurTimer=null;
     const commitEdit=()=>{
       if(!_editingTag) return;
       clearTimeout(blurTimer);
       _editingTag=null;
-      einp.onblur=null;
-      const val=einp.value.trim().slice(0,20);
-      if(val && val!==oldName){
-        const idx=S.tags.indexOf(oldName);
-        if(idx>=0){
-          if(S.tags.includes(val)){
-            S.tags.splice(idx,1);
-          }else{
-            S.tags[idx]=val;
-          }
-          if(S.activeTag===oldName) S.activeTag=val;
-          Object.values(S.log).forEach(entry=>{
-            if(Array.isArray(entry.tags)){
-              entry.tags=entry.tags.map(tg=>tg===oldName?val:tg);
+      if(einp) einp.onblur=null;
+      if(einp && oldName!=='Genel'){
+        const val=einp.value.trim().slice(0,20);
+        if(val && val!==oldName){
+          const idx=S.tags.indexOf(oldName);
+          if(idx>=0){
+            if(S.tags.includes(val)){
+              S.tags.splice(idx,1);
+            }else{
+              S.tags[idx]=val;
             }
-          });
-          S.save();
+            if(S.tagColors && S.tagColors[oldName]){
+              S.tagColors[val]=S.tagColors[oldName];
+              delete S.tagColors[oldName];
+            }
+            if(S.activeTag===oldName) S.activeTag=val;
+            Object.values(S.log).forEach(entry=>{
+              if(Array.isArray(entry.tags)){
+                entry.tags=entry.tags.map(tg=>tg===oldName?val:tg);
+              }
+            });
+            bumpLogRev();
+            S.save();
+          }
         }
       }
       render();
     };
-    einp.onkeydown=e=>{
-      if(e.key==='Enter'){e.preventDefault();commitEdit();}
-      else if(e.key==='Escape'){clearTimeout(blurTimer);_editingTag=null;einp.onblur=null;renderTags();}
-    };
-    einp.onblur=()=>{
-      clearTimeout(blurTimer);
-      blurTimer=setTimeout(commitEdit, 120);
-    };
+    editBox.querySelectorAll('.tag-swatch').forEach(sw=>{
+      sw.onmousedown=e=>e.preventDefault();
+      sw.onclick=e=>{
+        e.stopPropagation();
+        const c=sw.dataset.swatch;
+        if(!S.tagColors) S.tagColors={};
+        S.tagColors[oldName]=c;
+        S.save();
+        editBox.querySelectorAll('.tag-swatch').forEach(x=>x.classList.toggle('on', x===sw));
+        const dot=editBox.querySelector('.tag-dot');
+        if(dot) dot.style.background=c;
+        renderZenFocusPill();
+      };
+    });
+    const doneBtn=$('#doneTagEdit');
+    if(doneBtn){
+      doneBtn.onmousedown=e=>e.preventDefault();
+      doneBtn.onclick=()=>commitEdit();
+    }
+    if(einp){
+      einp.onkeydown=e=>{
+        if(e.key==='Enter'){e.preventDefault();commitEdit();}
+        else if(e.key==='Escape'){clearTimeout(blurTimer);_editingTag=null;einp.onblur=null;renderTags();}
+      };
+      einp.onblur=()=>{
+        clearTimeout(blurTimer);
+        blurTimer=setTimeout(()=>{
+          if(editBox.contains(document.activeElement)) return;
+          commitEdit();
+        }, 160);
+      };
+    }
   }
   const addBtn=$('#addTagBtn');
   if(addBtn){
@@ -1906,11 +2344,16 @@ function renderTags(){
       inp.onblur=null;
       const val=inp.value.trim().slice(0,20);
       if(val){
-        if(!S.tags.includes(val)) S.tags.push(val);
+        if(!S.tags.includes(val)){
+          S.tags.push(val);
+          if(!S.tagColors) S.tagColors={};
+          if(!S.tagColors[val]) S.tagColors[val]=TAG_PALETTE[(S.tags.length-1)%TAG_PALETTE.length];
+        }
         if(!fromBlur || S.activeTag===prevActive) S.activeTag=val;
         S.save();
       }
       renderTags();
+      renderZenFocusPill();
     };
     inp.onkeydown=e=>{
       if(e.key==='Enter'){e.preventDefault();commit(false);}
@@ -1921,6 +2364,47 @@ function renderTags(){
       blurTimer=setTimeout(()=>commit(true), 120);
     };
   }
+}
+
+function renderTemplates(){
+  const form=$('#tplSaveForm'), list=$('#tplList'), toggle=$('#tplSaveToggle');
+  if(!list) return;
+  if(form) form.classList.toggle('hidden', !_tplSaveOpen);
+  if(toggle) toggle.textContent=_tplSaveOpen?'İptal':'+ Şablon Kaydet';
+  if(!S.templates.length){
+    list.innerHTML='';
+    return;
+  }
+  list.innerHTML=S.templates.map(tpl=>{
+    const totalEst=tpl.tasks.reduce((a,t)=>a+(t.est||1),0);
+    return `<span class="tpl-chip"><button type="button" class="tpl-pill" data-tpl-apply="${escHtml(tpl.id)}" title="${tpl.tasks.length} görev · ${totalEst} 🍅 yükle">${escHtml(tpl.name)} (${tpl.tasks.length})</button><button type="button" class="tpl-del" data-tpl-del="${escHtml(tpl.id)}" aria-label="${escHtml(tpl.name)} şablonunu sil">×</button></span>`;
+  }).join('');
+  list.querySelectorAll('.tpl-pill').forEach(btn=>{
+    btn.onclick=()=>{
+      const tpl=S.templates.find(x=>x.id===btn.dataset.tplApply);
+      if(!tpl) return;
+      const created=tpl.tasks.map((t,idx)=>({
+        id:'t_'+Date.now().toString(36)+'_'+idx+Math.random().toString(36).slice(2,4),
+        title:t.title,
+        done:false,
+        pomos:0,
+        est:Math.max(1,Math.min(12,t.est||1))
+      }));
+      S.tasks=[...created, ...S.tasks].slice(0,30);
+      if(!S.activeTaskId && created[0]) S.activeTaskId=created[0].id;
+      S.save();
+      renderTasks();
+      showToast(`"${tpl.name}" şablonu eklendi (${created.length} görev)`, 'ok');
+    };
+  });
+  list.querySelectorAll('.tpl-del').forEach(btn=>{
+    btn.onclick=()=>{
+      const id=btn.dataset.tplDel;
+      S.templates=S.templates.filter(x=>x.id!==id);
+      S.save();
+      renderTemplates();
+    };
+  });
 }
 
 function renderTasks(){
@@ -1934,6 +2418,7 @@ function renderTasks(){
   if(!S.tasks.length){
     list.innerHTML='';
     if(head) head.classList.add('hidden');
+    renderTemplates();
     return;
   }
   const doneCount=S.tasks.filter(t=>t.done).length;
@@ -1972,7 +2457,8 @@ function renderTasks(){
         </div>
       </div>`;
     }
-    return `<div class="task-item${isActive?' active':''}${t.done?' done':''}" data-tid="${escHtml(t.id)}">
+    return `<div class="task-item${isActive?' active':''}${t.done?' done':''}" data-tid="${escHtml(t.id)}" draggable="true">
+      <span class="task-drag" title="Sürükleyip sırala" aria-hidden="true">⋮⋮</span>
       <button type="button" class="task-check" data-tact="toggle" aria-label="${escHtml(t.title)} görevini tamamla">${t.done?'✓':''}</button>
       <span class="task-title">${escHtml(t.title)}</span>
       <span class="task-pomo${hit?' goal-hit':''}">${pomos}/${est} 🍅</span>
@@ -2010,6 +2496,8 @@ function renderTasks(){
         if(changed) S.save();
       }
       renderTasks();
+      renderZenFocusPill();
+      updatePipWindow();
     };
     if(saveEditBtn) saveEditBtn.onclick=e=>{e.stopPropagation();commitTaskEdit();};
     if(cancelEditBtn) cancelEditBtn.onclick=e=>{e.stopPropagation();cancelTaskEdit();};
@@ -2031,6 +2519,42 @@ function renderTasks(){
     editInp.select();
   }
   list.querySelectorAll('.task-item').forEach(row=>{
+    row.addEventListener('dragstart', e=>{
+      if(_editingTaskId){e.preventDefault();return;}
+      _dragTaskId=row.dataset.tid;
+      row.classList.add('dragging');
+      if(e.dataTransfer){
+        e.dataTransfer.effectAllowed='move';
+        e.dataTransfer.setData('text/plain', _dragTaskId);
+      }
+    });
+    row.addEventListener('dragover', e=>{
+      if(!_dragTaskId || _dragTaskId===row.dataset.tid) return;
+      e.preventDefault();
+      row.classList.add('drag-over');
+    });
+    row.addEventListener('dragleave', ()=>{
+      row.classList.remove('drag-over');
+    });
+    row.addEventListener('drop', e=>{
+      e.preventDefault();
+      row.classList.remove('drag-over');
+      const fromId=_dragTaskId || e.dataTransfer?.getData('text/plain');
+      const toId=row.dataset.tid;
+      _dragTaskId=null;
+      if(!fromId || !toId || fromId===toId) return;
+      const fromIdx=S.tasks.findIndex(x=>x.id===fromId);
+      const toIdx=S.tasks.findIndex(x=>x.id===toId);
+      if(fromIdx<0 || toIdx<0) return;
+      const [moved]=S.tasks.splice(fromIdx,1);
+      S.tasks.splice(toIdx,0,moved);
+      S.save();
+      renderTasks();
+    });
+    row.addEventListener('dragend', ()=>{
+      _dragTaskId=null;
+      list.querySelectorAll('.task-item').forEach(el=>el.classList.remove('dragging','drag-over'));
+    });
     row.onclick=e=>{
       const id=row.dataset.tid;
       if(_editingTaskId===id) return;
@@ -2063,6 +2587,9 @@ function renderTasks(){
           }
           S.save();
           renderTasks();
+          renderZenFocusPill();
+          updatePipWindow();
+          updateMediaSession();
         }
         return;
       }
@@ -2076,6 +2603,9 @@ function renderTasks(){
         if(S.activeTaskId===id) S.activeTaskId=null;
         S.save();
         renderTasks();
+        renderZenFocusPill();
+        updatePipWindow();
+        updateMediaSession();
         return;
       }
       const item=S.tasks.find(x=>x.id===id);
@@ -2083,9 +2613,13 @@ function renderTasks(){
         S.activeTaskId=(S.activeTaskId===id)?null:id;
         S.save();
         renderTasks();
+        renderZenFocusPill();
+        updatePipWindow();
+        updateMediaSession();
       }
     };
   });
+  renderTemplates();
 }
 
 function renderTodayLog(){
@@ -2124,15 +2658,53 @@ function renderTodayLog(){
     const mins=entry.sessions[i]||S.cfg.pomo;
     const tag=(entry.tags&&entry.tags[i])||'Genel';
     const task=(entry.tasks&&entry.tasks[i])||'';
+    const note=(entry.notes&&entry.notes[i])||'';
+    const rating=(entry.ratings&&entry.ratings[i]>=1&&entry.ratings[i]<=5)?entry.ratings[i]:0;
+    const dist=(entry.distractions&&Number(entry.distractions[i])>0)?Number(entry.distractions[i]):0;
     const tm=(entry.times&&entry.times[i])||(Number.isInteger(entry.hours?.[i])?`${String(entry.hours[i]).padStart(2,'0')}:00`:'—');
     const meta=[`${mins} dk`, tag, task].filter(Boolean).join(' · ');
-    items.push(`<div class="today-log-item"><span class="today-log-time">${escHtml(tm)}</span><span class="today-log-meta" title="${escHtml(meta)}">${escHtml(meta)}</span><button type="button" class="today-log-del" data-sidx="${i}" aria-label="Oturumu sil">×</button></div>`);
+    const badges=[];
+    if(rating) badges.push(`★${rating}`);
+    if(dist) badges.push(`⚡${dist}`);
+    const badgeHtml=badges.length?`<span class="today-log-badges">${badges.join(' ')}</span>`:'';
+    const isEditing=(_editingLogKey===tk && _editingLogIdx===i);
+    const noteHtml=!isEditing&&note?`<div class="today-log-note">📝 ${escHtml(note)}</div>`:'';
+    const editRowHtml=isEditing?`<div class="today-log-edit-row"><select class="today-log-edit-sel" id="editLogRating" aria-label="Verim puanı"><option value="">Puan</option>${[5,4,3,2,1].map(v=>`<option value="${v}"${rating===v?' selected':''}>${v} ★</option>`).join('')}</select><input type="text" class="today-log-edit-input" id="editLogNote" maxlength="120" value="${escHtml(note)}" placeholder="Oturum notu..."><button type="button" class="tpl-btn on" id="saveLogEditBtn">Kaydet</button><button type="button" class="tpl-btn" id="cancelLogEditBtn">×</button></div>`:'';
+    items.push(`<div class="today-log-item"><span class="today-log-time">${escHtml(tm)}</span><span class="today-log-meta" title="${escHtml(meta)}">${escHtml(meta)}</span>${badgeHtml}<button type="button" class="today-log-edit" data-eidx="${i}" aria-label="Not veya puan düzenle" title="Not / verim puanı ekle">✎</button><button type="button" class="today-log-del" data-sidx="${i}" aria-label="Oturumu sil">×</button>${noteHtml}${editRowHtml}</div>`);
   }
   list.innerHTML=items.join('');
+  list.querySelectorAll('.today-log-edit').forEach(btn=>{
+    btn.onclick=()=>{
+      const idx=parseInt(btn.dataset.eidx,10);
+      _editingLogKey=tk;
+      _editingLogIdx=idx;
+      renderTodayLog();
+      $('#editLogNote')?.focus();
+    };
+  });
+  const saveLogBtn=$('#saveLogEditBtn'), cancelLogBtn=$('#cancelLogEditBtn');
+  if(saveLogBtn){
+    saveLogBtn.onclick=()=>{
+      const nVal=$('#editLogNote')?.value||'';
+      const rVal=$('#editLogRating')?.value||'';
+      editSessionAt(_editingLogKey, _editingLogIdx, { note: nVal, rating: rVal?Number(rVal):null });
+      _editingLogKey=null;_editingLogIdx=null;
+      S.save();
+      render();
+      showToast('Oturum notu güncellendi', 'ok');
+    };
+  }
+  if(cancelLogBtn){
+    cancelLogBtn.onclick=()=>{
+      _editingLogKey=null;_editingLogIdx=null;
+      renderTodayLog();
+    };
+  }
   list.querySelectorAll('.today-log-del').forEach(btn=>{
     btn.onclick=()=>{
       const idx=parseInt(btn.dataset.sidx,10);
       if(removeSessionAt(tk, idx)){
+        if(_editingLogIdx===idx){_editingLogKey=null;_editingLogIdx=null;}
         S.t.total=S.log[tk]?.n||0;
         S.save();
         render();
@@ -2172,9 +2744,99 @@ function renderAmbientUI(){
     const ctxSuspended=!!(audioCtx && audioCtx.state==='suspended');
     const missing1=want1 && !ambientLayers.primary;
     const missing2=want2 && !ambientLayers.secondary;
-    const paused=!breakHold && (want1 || want2) && (missing1 || missing2 || ctxSuspended);
+    const wantTick=S.t.running && S.cfg.tickSound && S.cfg.tickSound!=='off' && ctxSuspended;
+    const paused=(!breakHold && (want1 || want2) && (missing1 || missing2 || ctxSuspended)) || wantTick;
     btn.classList.toggle('hidden', !paused);
   }
+}
+
+function renderZenFocusPill(){
+  const dot=$('#zenTagDot'), txt=$('#zenFocusText');
+  if(!dot || !txt) return;
+  const tg=S.activeTag||'Genel';
+  dot.style.background=getTagColor(tg);
+  const tObj=getActiveTask();
+  txt.textContent=tObj?`${tg} · ${tObj.title}`:tg;
+}
+
+function renderDistractBtn(){
+  const btn=$('#distractBtn');
+  if(!btn) return;
+  const isFocus=S.t.flowMode || S.t.mode==='pomo';
+  btn.classList.toggle('hidden', !isFocus);
+  btn.textContent=`⚡ Kesinti (${S.t.distractions||0})`;
+}
+
+function renderEndingPulse(){
+  const stage=$('#timerStage');
+  if(!stage) return;
+  const on=!!(S.t.running && !S.t.flowMode && S.cfg.last10Pulse!==false && S.t.left>0 && S.t.left<=10);
+  stage.classList.toggle('ending', on);
+}
+
+function renderBoxBreathing(){
+  const box=$('#boxBreathing'), orb=$('#breathOrb'), ph=$('#breathPhase'), secEl=$('#breathSec');
+  if(!box || !orb || !ph || !secEl) return;
+  const show=!!(S.cfg.boxBreathing && !S.t.flowMode && S.t.mode!=='pomo');
+  box.classList.toggle('hidden', !show);
+  if(!show) return;
+  const elapsedSec=Math.floor((Date.now()-_breathStartedAt)/1000);
+  const cycle=elapsedSec%16;
+  const step=Math.floor(cycle/4);
+  const rem=4-(cycle%4);
+  const phases=[
+    {cls:'inhale',label:'Nefes al'},
+    {cls:'hold1',label:'Nefesi tut'},
+    {cls:'exhale',label:'Yavaşça ver'},
+    {cls:'hold2',label:'Bekle'}
+  ];
+  const cur=phases[step]||phases[0];
+  orb.className='breath-orb '+cur.cls;
+  ph.textContent=cur.label;
+  secEl.textContent=`${rem} sn`;
+}
+
+function renderSessionReflect(){
+  const card=$('#sessionReflect'), stars=$('#reflectStars'), title=$('#reflectTitle');
+  if(!card || !stars) return;
+  const valid=!!(_reflectTarget && S.log[_reflectTarget.key] && Array.isArray(S.log[_reflectTarget.key].sessions) && _reflectTarget.idx>=0 && _reflectTarget.idx<S.log[_reflectTarget.key].sessions.length);
+  card.classList.toggle('hidden', !valid);
+  if(!valid){
+    _reflectTarget=null;
+    return;
+  }
+  const mins=S.log[_reflectTarget.key].sessions[_reflectTarget.idx]||S.cfg.pomo;
+  if(title) title.textContent=`${mins} dk oturum tamamlandı · Nasıldı?`;
+  stars.innerHTML=[1,2,3,4,5].map(v=>`<button type="button" class="reflect-star${_reflectRating>=v?' on':''}" data-rstar="${v}" aria-label="${v} yıldız">★</button>`).join('');
+  stars.querySelectorAll('.reflect-star').forEach(btn=>{
+    btn.onclick=()=>{
+      _reflectRating=parseInt(btn.dataset.rstar,10)||0;
+      stars.querySelectorAll('.reflect-star').forEach(x=>{
+        x.classList.toggle('on', parseInt(x.dataset.rstar,10)<=_reflectRating);
+      });
+    };
+  });
+}
+
+function updateMediaSession(){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    const modeTitle=S.t.flowMode?'Akış Modu':({pomo:'Odaklanma',short:'Kısa Mola',long:'Uzun Mola'}[S.t.mode]||'Odak');
+    const artist=getActiveTask()?.title || S.activeTag || 'Odak';
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:`${fmt(getDisplaySeconds())} · ${modeTitle}`,
+      artist,
+      album:'Odak Pomodoro',
+      artwork:[{src:'logo.png',sizes:'192x192',type:'image/png'}]
+    });
+    navigator.mediaSession.playbackState=S.t.running?'playing':'paused';
+    if(!window.__odakMediaBound){
+      window.__odakMediaBound=true;
+      navigator.mediaSession.setActionHandler('play',()=>{if(!S.t.running) start();});
+      navigator.mediaSession.setActionHandler('pause',()=>{if(S.t.running) pause();});
+      navigator.mediaSession.setActionHandler('nexttrack',()=>$('#skip')?.click());
+    }
+  }catch{}
 }
 
 function render(){
@@ -2207,8 +2869,13 @@ function render(){
   updateTitle();
   renderPresets();
   renderTimerProgress();
+  renderEndingPulse();
   renderCycleMeta();
   renderBreakHint();
+  renderBoxBreathing();
+  renderDistractBtn();
+  renderZenFocusPill();
+  renderSessionReflect();
   updateFavicon();
   renderAmbientUI();
   renderTags();
@@ -2230,6 +2897,7 @@ function render(){
     renderSettingsUI();
   }
   updatePipWindow();
+  updateMediaSession();
 }
 
 function renderAuth(){
@@ -2274,6 +2942,9 @@ function renderSettingsUI(){
   updateSwitch('pauseAmbientOnBreak', S.cfg.pauseAmbientOnBreak);
   updateSwitch('ringMode', S.cfg.ringMode!==false);
   updateSwitch('autoNextTask', S.cfg.autoNextTask!==false);
+  updateSwitch('repeatAlarm', !!S.cfg.repeatAlarm);
+  updateSwitch('last10Pulse', S.cfg.last10Pulse!==false);
+  updateSwitch('boxBreathing', !!S.cfg.boxBreathing);
   const pushLbl=$('#pushLabel');
   if(pushLbl){
     pushLbl.textContent=osDomainMismatch?'Tarayıcı bildirimi (Sekme açıkken)':'Kapalıyken bildirim (OneSignal)';
@@ -2375,6 +3046,99 @@ function renderYearHeatmap(today){
   });
 }
 
+async function copyFocusSummary(){
+  const tk=todayKey();
+  const todayE=S.log[tk];
+  const tCount=todayE?.n||0;
+  const tMin=dayPomodoroDuration(tCount, todayDate());
+  const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date());
+  const streak=computeStreak();
+  const txt=[
+    `🍅 Odak Raporum (${tk})`,
+    `• Bugün: ${tCount} oturum (${fmtMin(tMin)})`,
+    `• Aktif Seri: ${streak} gün (En uzun: ${rec.bestStreak} gün)`,
+    `• Toplam Odak: ${rec.totalPomos} 🍅 (${fmtMin(rec.totalMinutes)})`,
+    rec.avgRating?`• Ortalama Verim: ★ ${rec.avgRating}/5`:''
+  ].filter(Boolean).join('\n');
+  try{
+    await navigator.clipboard.writeText(txt);
+    showToast('Odak özeti panoya kopyalandı', 'ok');
+  }catch{
+    showToast('Pano izni alınamadı', 'err');
+  }
+}
+
+function downloadSummaryCard(){
+  try{
+    const c=document.createElement('canvas');
+    c.width=920;c.height=520;
+    const ctx=c.getContext('2d');
+    if(!ctx) return;
+    const th=THEME_BASE_COLORS[S.cfg.theme||'default']||THEME_BASE_COLORS.default;
+    const grad=ctx.createLinearGradient(0,0,920,520);
+    grad.addColorStop(0, th.pomo);
+    grad.addColorStop(1, '#10295c');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,920,520);
+
+    ctx.fillStyle='rgba(255,255,255,0.10)';
+    ctx.strokeStyle='rgba(255,255,255,0.28)';
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.roundRect(36,36,848,448,30);
+    ctx.fill();
+    ctx.stroke();
+
+    const tk=todayKey();
+    const todayE=S.log[tk];
+    const tCount=todayE?.n||0;
+    const tMin=dayPomodoroDuration(tCount, todayDate());
+    const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date());
+    const streak=computeStreak();
+
+    ctx.fillStyle='#ffffff';
+    ctx.font='800 34px system-ui, sans-serif';
+    ctx.fillText('Odak · İstatistik Özeti', 72, 102);
+    ctx.fillStyle='rgba(255,255,255,0.68)';
+    ctx.font='600 20px system-ui, sans-serif';
+    ctx.fillText(tk, 72, 136);
+
+    const cards=[
+      ['Bugün', `${tCount} 🍅 (${fmtMin(tMin)})`],
+      ['Aktif Seri', `${streak} gün`],
+      ['En Uzun Seri', `${rec.bestStreak} gün`],
+      ['Toplam Odak', `${rec.totalPomos} 🍅 (${fmtMin(rec.totalMinutes)})`]
+    ];
+    cards.forEach(([lbl,val], i)=>{
+      const col=i%2, row=Math.floor(i/2);
+      const x=72+col*396, y=172+row*126;
+      ctx.fillStyle='rgba(255,255,255,0.09)';
+      ctx.beginPath();ctx.roundRect(x,y,372,106,18);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.68)';
+      ctx.font='600 18px system-ui, sans-serif';
+      ctx.fillText(lbl, x+24, y+38);
+      ctx.fillStyle='#ffbe6a';
+      ctx.font='800 30px system-ui, sans-serif';
+      ctx.fillText(val, x+24, y+80);
+    });
+
+    ctx.fillStyle='rgba(255,255,255,0.65)';
+    ctx.font='600 17px system-ui, sans-serif';
+    ctx.fillText(
+      rec.bestDay ? `Rekor Gün: ${rec.bestDay.date} (${rec.bestDay.pomos} 🍅 · ${fmtMin(rec.bestDay.minutes)})` : 'Odak — Pomodoro',
+      72, 452
+    );
+
+    const a=document.createElement('a');
+    a.href=c.toDataURL('image/png');
+    a.download=`odak-ozet-${tk}.png`;
+    a.click();
+    showToast('Özet kartı PNG olarak indirildi', 'ok');
+  }catch{
+    showToast('Özet kartı oluşturulamadı', 'err');
+  }
+}
+
 function renderYearAnalytics(today){
   const el=$('#yearAnalytics');
   if(!el) return;
@@ -2395,7 +3159,10 @@ function renderYearAnalytics(today){
   const tagEntries=Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const maxTag=tagEntries.length?tagEntries[0][1]:1;
   const tagHtml=tagEntries.length
-    ? `<div class="tag-bars">${tagEntries.map(([tg,cnt])=>`<div class="tag-bar-row"><span class="tag-bar-name" title="${escHtml(tg)}">${escHtml(tg)}</span><div class="tag-bar-track"><div class="tag-bar-fill" style="width:${Math.round((cnt/maxTag)*100)}%"></div></div><span class="tag-bar-val">${cnt} 🍅 · ${fmtMin(tagMins[tg])}</span></div>`).join('')}</div>`
+    ? `<div class="tag-bars">${tagEntries.map(([tg,cnt])=>{
+        const col=getTagColor(tg);
+        return `<div class="tag-bar-row"><span class="tag-bar-name" title="${escHtml(tg)}"><span class="tag-dot" style="background:${col};margin-right:6px"></span>${escHtml(tg)}</span><div class="tag-bar-track"><div class="tag-bar-fill" style="width:${Math.round((cnt/maxTag)*100)}%;background:linear-gradient(90deg,rgba(255,255,255,.78),${col})"></div></div><span class="tag-bar-val">${cnt} 🍅 · ${fmtMin(tagMins[tg])}</span></div>`;
+      }).join('')}</div>`
     : `<div class="analytics-empty">Henüz etiket verisi yok</div>`;
 
   const maxHour=Math.max(0,...hourCounts);
@@ -2408,10 +3175,42 @@ function renderYearAnalytics(today){
       }).join('')}</div><div class="hour-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23 · En yoğun: ${String(peakHour).padStart(2,'0')}:00</span></div>`
     : `<div class="analytics-empty">Yeni oturumlar tamamlandıkça verimli saatlerin burada görünür</div>`;
 
+  const rec=computeFocusRecords(S.log, S.cfg.pomo, today);
+  const trendMax=Math.max(1, ...(rec.weeklyTrend||[]).map(w=>w.minutes||0));
+  const hasTrend=(rec.weeklyTrend||[]).some(w=>w.minutes>0);
+  const trendHtml=hasTrend
+    ? `<div class="trend-bars">${rec.weeklyTrend.map(w=>{
+        const pct=w.minutes?Math.max(8,Math.round((w.minutes/trendMax)*100)):6;
+        return `<div class="trend-col" title="${escHtml(w.label)}: ${w.pomos} 🍅 (${fmtMin(w.minutes)})"><span class="trend-val">${w.pomos||''}</span><div class="trend-fill" style="height:${pct}%"></div><span class="trend-lbl">${escHtml(w.label)}</span></div>`;
+      }).join('')}</div>`
+    : `<div class="analytics-empty">Haftalık ilerlemen son 8 hafta için burada toplanır</div>`;
+
+  const bestDayText=rec.bestDay?`${rec.bestDay.pomos} 🍅 · ${fmtMin(rec.bestDay.minutes)}`:'—';
+  const bestDaySub=rec.bestDay?`En Verimli Gün (${rec.bestDay.date})`:'En Verimli Gün';
+  const avgText=rec.avgSessionMin?`${rec.avgSessionMin} dk`+(rec.avgRating?` · ★${rec.avgRating}`:''):'—';
+  const distText=String(rec.totalDistractions||0);
+
   el.innerHTML=`
     <div class="analytics-card"><div class="analytics-title">Etiket Dağılımı (${currentYear})</div>${tagHtml}</div>
     <div class="analytics-card"><div class="analytics-title">En Verimli Saatler</div>${hourHtml}</div>
+    <div class="analytics-card"><div class="analytics-title">Son 8 Hafta Trendi</div>${trendHtml}</div>
+    <div class="analytics-card">
+      <div class="analytics-title">Odak Rekorları & Özet</div>
+      <div class="records-grid">
+        <div class="record-card"><b>${bestDayText}</b><span>${bestDaySub}</span></div>
+        <div class="record-card"><b>${rec.bestStreak} gün</b><span>En Uzun Seri</span></div>
+        <div class="record-card"><b>${avgText}</b><span>Ort. Oturum / Verim</span></div>
+        <div class="record-card"><b>${distText}</b><span>Toplam Kesinti</span></div>
+      </div>
+      <div class="share-actions">
+        <button type="button" class="share-btn" id="copySummaryBtn">📋 Özeti Kopyala</button>
+        <button type="button" class="share-btn" id="downloadCardBtn">🖼 Kart İndir</button>
+      </div>
+    </div>
   `;
+  const cpBtn=$('#copySummaryBtn'), dlBtn=$('#downloadCardBtn');
+  if(cpBtn) cpBtn.onclick=copyFocusSummary;
+  if(dlBtn) dlBtn.onclick=downloadSummaryCard;
 
   // Bu hafta vs geçen hafta farkı
   const deltaEl=$('#sWeekDelta');
@@ -2434,7 +3233,7 @@ function renderYearAnalytics(today){
 
 function renderYearView(){
   const grid=$('#monthsGrid');
-  const sig=JSON.stringify([currentYear, todayKey(), S.cfg.goal, S.cfg.pomo, S.cfg.weekMode, S.log]);
+  const sig=JSON.stringify([currentYear, todayKey(), S.cfg.goal, S.cfg.pomo, S.cfg.weekMode, _logRev, S.tagColors]);
   if(sig===_lastYearSig && grid && grid.children.length>0) return;
   _lastYearSig=sig;
 
@@ -2569,9 +3368,9 @@ function renderWeekDetail(wStart,wEnd,year,month,weekIdx){
   });
 
   const tagEntries=Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]);
-  const tagsHtml=tagEntries.length?`<div class="tag-summary">${tagEntries.map(([tg,c])=>`<span class="tag-chip">${escHtml(tg)}: <b>${c}</b> 🍅</span>`).join('')}</div>`:'';
+  const tagsHtml=tagEntries.length?`<div class="tag-summary">${tagEntries.map(([tg,c])=>`<span class="tag-chip"><span class="tag-dot" style="background:${getTagColor(tg)}"></span>${escHtml(tg)}: <b>${c}</b> 🍅</span>`).join('')}</div>`:'';
   
-  detail.innerHTML=`<header class="week-detail-header"><span class="week-detail-title">Hafta ${weekIdx+1} · ${wStart.getDate()}-${wEnd.getDate()} ${MONTHS[month]} ${year}</span><button class="week-detail-close" id="closeWeekDetail">×</button></header><div class="week-detail-stats"><div class="week-detail-stat"><b>${totalPomo}</b><span>Pomodoro</span></div><div class="week-detail-stat"><b>${fmtMin(totalMin)}</b><span>Odak Süresi</span></div><div class="week-detail-stat"><b>${fmtMin(avg)}</b><span>Günlük Ort.</span></div></div><div class="day-bars">${barsHtml}</div>${tagsHtml}`;
+  detail.innerHTML=`<header class="week-detail-header"><span class="week-detail-title">Hafta ${weekIdx+1} · ${wStart.getDate()}-${wEnd.getDate()} ${MONTHS[month]} ${year}</span><button class="week-detail-close" id="closeWeekDetail">×</button></header><div class="week-detail-stats"><div class="week-detail-stat"><b>${totalPomo}</b><span>Pomodoro</span></div><div class="week-detail-stat"><b>${fmtMin(totalMin)}</b><span>Odak Süresi</span></div><div class="week-detail-stat"><b>${fmtMin(avg)}</b><span>Günlük Ort.</span></div></div><div class="day-bars">${barsHtml}</div>${tagsHtml}<div class="week-touch-hint">Düzenlemek için gün çubuğuna basılı tutun</div>`;
   $('#closeWeekDetail').onclick=closeWeekDetail;
 
   bindDayBars(detail.querySelector('.day-bars'));
@@ -2788,7 +3587,35 @@ async function releaseWakeLock(){
   wakeLock=null;
 }
 
+function stopAlarmRepeat(){
+  if(_alarmTimer){
+    clearInterval(_alarmTimer);
+    _alarmTimer=null;
+  }
+  const banner=$('#alarmBanner');
+  if(banner) banner.classList.add('hidden');
+}
+function triggerAlarmRepeat(msg, prevMode='pomo'){
+  stopAlarmRepeat();
+  _alarmLastPrevMode=prevMode||'pomo';
+  const banner=$('#alarmBanner'), txt=$('#alarmBannerText');
+  if(txt) txt.textContent=msg||'Süre doldu!';
+  if(banner) banner.classList.remove('hidden');
+  let count=0;
+  _alarmTimer=setInterval(()=>{
+    count++;
+    if(count>=5){
+      clearInterval(_alarmTimer);
+      _alarmTimer=null;
+      return;
+    }
+    try{beep();}catch{}
+  }, 6000);
+}
+
+let _lastUiSec=null;
 function setMode(m,reset=true){
+  stopAlarmRepeat();
   pushSeq++;
   cancelScheduledPush();
   S.t.flowMode=false;
@@ -2803,7 +3630,11 @@ function setMode(m,reset=true){
   S.t.sessionMin=S.cfg[m];
   S.t.lastUpdate=Date.now();
   _lastTickSec=null;
-  if(m!=='pomo') _breakHintIdx++;
+  _lastUiSec=null;
+  if(m!=='pomo'){
+    _breakHintIdx++;
+    _breathStartedAt=Date.now();
+  }
   clearTimeout(endTimer);endTimer=null;
   releaseWakeLock();
   if(S.cfg.pauseAmbientOnBreak && m!=='pomo') stopAmbient();
@@ -2818,9 +3649,19 @@ function checkMidnightRollover(){
     render();
   }
 }
+let _lastBreathTick=-1;
 function tick(){
   checkMidnightRollover();
-  if(!S.t.running) return;
+  if(!S.t.running){
+    if(S.cfg.boxBreathing && !S.t.flowMode && S.t.mode!=='pomo'){
+      const secNow=Math.floor(Date.now()/1000);
+      if(_lastBreathTick!==secNow){
+        _lastBreathTick=secNow;
+        renderBoxBreathing();
+      }
+    }
+    return;
+  }
   const now=Date.now();
   if(S.t.flowMode){
     if(!S.t.flowStartedAt) S.t.flowStartedAt=now-(S.t.flowElapsed||0)*1000;
@@ -2837,6 +3678,11 @@ function tick(){
     renderCycleMeta();
     updateFavicon();
     updatePipWindow();
+    if(_lastUiSec!==elapsed){
+      _lastUiSec=elapsed;
+      renderEndingPulse();
+      updateMediaSession();
+    }
     return;
   }
   if(!S.t.endAt) S.t.endAt=now+S.t.left*1000;
@@ -2845,6 +3691,7 @@ function tick(){
   S.t.lastUpdate=now;
   if(remaining<=0){
     _lastTickSec=null;
+    _lastUiSec=null;
     try{completeCycle();}catch(e){console.error('completeCycle error',e);}
     render();
     return;
@@ -2860,6 +3707,12 @@ function tick(){
   renderCycleMeta();
   updateFavicon();
   updatePipWindow();
+  if(_lastUiSec!==remaining){
+    _lastUiSec=remaining;
+    renderEndingPulse();
+    renderBoxBreathing();
+    updateMediaSession();
+  }
   if(!endTimer) armEndTimer();
 }
 function completeCycle(){
@@ -2873,15 +3726,19 @@ function completeCycle(){
   const hadScheduledPush=!!S.t.osNotifId;
   const expiredAgoMs=endedAt?(Date.now()-endedAt):0;
   const isStale=expiredAgoMs > 2 * 3600 * 1000;
-  const isPomo = S.t.mode==='pomo';
+  const prevMode=S.t.mode;
+  const isPomo = prevMode==='pomo';
+  const sessionDist=S.t.distractions||0;
   S.t.running=false;
   S.t.endAt=null;
   _lastTickSec=null;
+  _lastUiSec=null;
   clearTimeout(endTimer);endTimer=null;
   if(isStale){
     S.t.left=dur(S.t.mode);
     S.t.sessionMin=S.cfg[S.t.mode];
     S.t.total=S.log[todayKey()]?.n||0;
+    S.t.distractions=0;
     S.t.osNotifId=null;
     S.t.lastUpdate=Date.now();
     releaseWakeLock();
@@ -2895,12 +3752,16 @@ function completeCycle(){
   let reachedGoal=false;
   let taskTargetHit=null;
   if(isPomo){
-    const currDay=addSessionToDay(targetKey, S.t.sessionMin||S.cfg.pomo, S.activeTag, targetDate.getHours(), null, true, targetDate);
+    const currDay=addSessionToDay(targetKey, S.t.sessionMin||S.cfg.pomo, S.activeTag, targetDate.getHours(), null, true, targetDate, { distractions: sessionDist });
+    S.t.distractions=0;
     const activeT=getActiveTask();
     if(activeT && activeT.pomos===activeT.est) taskTargetHit=activeT.title;
     const tk=todayKey();
     if(targetKey===tk){
       S.t.total=currDay.n;
+      _reflectTarget={key:targetKey, idx:currDay.sessions.length-1};
+      _reflectRating=0;
+      if($('#reflectNote')) $('#reflectNote').value='';
     }else{
       S.t.total=S.log[tk]?.n||0;
     }
@@ -2909,7 +3770,10 @@ function completeCycle(){
   }
   const isDelayed=expiredAgoMs > 60 * 1000;
   const next=isPomo?(S.t.total>0&&S.t.total%S.cfg.every===0?'long':'short'):'pomo';
-  if(next!=='pomo') _breakHintIdx++;
+  if(next!=='pomo'){
+    _breakHintIdx++;
+    _breathStartedAt=Date.now();
+  }
   const autoContinue=!isDelayed && ((isPomo&&S.cfg.autoB)||(!isPomo&&S.cfg.autoP));
   S.t.mode=next;
   S.t.left=dur(next);
@@ -2950,6 +3814,7 @@ function completeCycle(){
     scheduleEndPush();
   }else{
     releaseWakeLock();
+    if(S.cfg.repeatAlarm) triggerAlarmRepeat(doneMsg, prevMode);
   }
 }
 function addExtraMinutes(mins){
@@ -2983,12 +3848,14 @@ function addExtraMinutes(mins){
   showToast(res.message);
 }
 function start(){
+  stopAlarmRepeat();
   if(S.t.flowMode){
     S.t.running=true;
     S.t.flowStartedAt=Date.now()-(S.t.flowElapsed||0)*1000;
     S.t.endAt=null;
     S.t.lastUpdate=Date.now();
     _lastTickSec=S.t.flowElapsed||0;
+    _lastUiSec=_lastTickSec;
     unlockAudio();
     if(hasWantAmbient()) applyAmbient();
     S.save();render();
@@ -3002,6 +3869,7 @@ function start(){
   S.t.lastCompletedEndAt=null;
   S.t.lastUpdate=Date.now();
   _lastTickSec=S.t.left;
+  _lastUiSec=S.t.left;
   unlockAudio();
   if(!(S.cfg.pauseAmbientOnBreak&&S.t.mode!=='pomo') && hasWantAmbient()){
     applyAmbient();
@@ -3020,6 +3888,7 @@ function pause(){
     S.t.running=false;
     S.t.flowStartedAt=null;
     _lastTickSec=null;
+    _lastUiSec=null;
     releaseWakeLock();
     S.save();render();
     return;
@@ -3030,6 +3899,7 @@ function pause(){
   S.t.running=false;
   S.t.endAt=null;
   _lastTickSec=null;
+  _lastUiSec=null;
   cancelScheduledPush();
   clearTimeout(endTimer);endTimer=null;
   releaseWakeLock();
@@ -3237,7 +4107,8 @@ function createStereoNoiseBuffer(ctx, kind, seconds=6){
   }
   return buf;
 }
-function buildAmbientLayer(ctx, mode, vol){
+function buildAmbientLayer(ctx, mode, vol, opts={}){
+  const isSec=!!opts.secondary;
   const bus=getMasterBus(ctx);
   const t=ctx.currentTime;
   const targetGain=ambientLayerGain(vol);
@@ -3254,14 +4125,14 @@ function buildAmbientLayer(ctx, mode, vol){
     lp.connect(gain);
 
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=0.065; lfoG.gain.value=38;
+    lfo.frequency.value=isSec?0.058:0.065; lfoG.gain.value=38;
     lfo.connect(lfoG); lfoG.connect(lp.frequency);
     lfo.start(t); stopList.push(lfo);
 
     const voices=[[55,'sine',0.28,0],[110,'sine',0.32,-0.25],[110.32,'sine',0.30,0.25],[164.81,'triangle',0.16,0.1]];
     voices.forEach(([freq, type, amp, panVal])=>{
       const o=ctx.createOscillator(), og=ctx.createGain();
-      o.type=type; o.frequency.value=freq; og.gain.value=amp;
+      o.type=type; o.frequency.value=isSec?freq*1.003:freq; og.gain.value=amp;
       o.connect(og);
       if(ctx.createStereoPanner){
         const p=ctx.createStereoPanner(); p.pan.value=panVal;
@@ -3289,7 +4160,7 @@ function buildAmbientLayer(ctx, mode, vol){
     const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=230;
     const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400; lp.Q.value=0.5;
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=0.075; lfoG.gain.value=380;
+    lfo.frequency.value=isSec?0.068:0.075; lfoG.gain.value=380;
     lfo.connect(lfoG); lfoG.connect(lp.frequency);
     lfo.start(t); stopList.push(lfo);
     src.connect(hp); hp.connect(lp); lp.connect(gain);
@@ -3328,7 +4199,7 @@ function buildAmbientLayer(ctx, mode, vol){
     const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=215; lp.Q.value=0.6;
     const flickerGain=ctx.createGain(); flickerGain.gain.value=0.95;
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=0.16; lfoG.gain.value=0.08;
+    lfo.frequency.value=isSec?0.14:0.16; lfoG.gain.value=0.08;
     lfo.connect(lfoG); lfoG.connect(flickerGain.gain);
     lfo.start(t); stopList.push(lfo);
     src.connect(hp); hp.connect(lp); lp.connect(flickerGain); flickerGain.connect(gain);
@@ -3373,6 +4244,155 @@ function buildAmbientLayer(ctx, mode, vol){
     return {mode, ctx, gain, stopList};
   }
 
+  if(mode==='ocean'){
+    // Deniz dalgası: ritmik sahil dalgası sörfü + derin okyanus tabanı
+    const surfSrc=ctx.createBufferSource();
+    surfSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    surfSrc.loop=true;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=65;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=0.55;
+    const surgeGain=ctx.createGain(); surgeGain.gain.value=0.68;
+
+    const lfo1=ctx.createOscillator(), lfo1F=ctx.createGain(), lfo1A=ctx.createGain();
+    lfo1.frequency.value=isSec?0.098:0.11;
+    lfo1F.gain.value=360;
+    lfo1A.gain.value=0.24;
+    lfo1.connect(lfo1F); lfo1F.connect(lp.frequency);
+    lfo1.connect(lfo1A); lfo1A.connect(surgeGain.gain);
+    lfo1.start(t); stopList.push(lfo1);
+
+    const lfo2=ctx.createOscillator(), lfo2F=ctx.createGain();
+    lfo2.frequency.value=isSec?0.039:0.043;
+    lfo2F.gain.value=120;
+    lfo2.connect(lfo2F); lfo2F.connect(lp.frequency);
+    lfo2.start(t); stopList.push(lfo2);
+
+    surfSrc.connect(hp); hp.connect(lp); lp.connect(surgeGain); surgeGain.connect(gain);
+    surfSrc.start(t); stopList.push(surfSrc);
+
+    const deepSrc=ctx.createBufferSource();
+    deepSrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
+    deepSrc.loop=true;
+    const deepLp=ctx.createBiquadFilter(); deepLp.type='lowpass'; deepLp.frequency.value=180;
+    const deepG=ctx.createGain(); deepG.gain.value=0.28;
+    deepSrc.connect(deepLp); deepLp.connect(deepG); deepG.connect(gain);
+    deepSrc.start(t); stopList.push(deepSrc);
+    return {mode, ctx, gain, stopList};
+  }
+
+  if(mode==='forest'){
+    // Orman rüzgarı: ağaç tepesi çift bant esintisi + ince yaprak hışırtısı
+    const breezeSrc=ctx.createBufferSource();
+    breezeSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    breezeSrc.loop=true;
+    const bp1=ctx.createBiquadFilter(); bp1.type='bandpass'; bp1.frequency.value=360; bp1.Q.value=0.85;
+    const bp2=ctx.createBiquadFilter(); bp2.type='bandpass'; bp2.frequency.value=1150; bp2.Q.value=1.1;
+    const g1=ctx.createGain(); g1.gain.value=0.72;
+    const g2=ctx.createGain(); g2.gain.value=0.30;
+    const lfo=ctx.createOscillator(), lfoF=ctx.createGain(), lfoA=ctx.createGain();
+    lfo.frequency.value=isSec?0.082:0.095;
+    lfoF.gain.value=190;
+    lfoA.gain.value=0.14;
+    lfo.connect(lfoF); lfoF.connect(bp2.frequency);
+    lfo.connect(lfoA); lfoA.connect(g2.gain);
+    lfo.start(t); stopList.push(lfo);
+    breezeSrc.connect(bp1); bp1.connect(g1); g1.connect(gain);
+    breezeSrc.connect(bp2); bp2.connect(g2); g2.connect(gain);
+    breezeSrc.start(t); stopList.push(breezeSrc);
+
+    const leafLen=Math.floor(ctx.sampleRate*6);
+    const leafBuf=ctx.createBuffer(2, leafLen, ctx.sampleRate);
+    for(let ch=0;ch<2;ch++){
+      const d=leafBuf.getChannelData(ch);
+      let env=0, decay=0.985;
+      for(let i=0;i<leafLen;i++){
+        if(Math.random()<0.0009){
+          env=0.22+Math.random()*0.38;
+          decay=0.982+Math.random()*0.012;
+        }
+        env*=decay;
+        d[i]=(Math.random()*2-1)*env;
+      }
+    }
+    const leafSrc=ctx.createBufferSource();
+    leafSrc.buffer=leafBuf; leafSrc.loop=true;
+    const leafBp=ctx.createBiquadFilter(); leafBp.type='bandpass'; leafBp.frequency.value=2400; leafBp.Q.value=1.4;
+    const leafG=ctx.createGain(); leafG.gain.value=0.24;
+    leafSrc.connect(leafBp); leafBp.connect(leafG); leafG.connect(gain);
+    leafSrc.start(t); stopList.push(leafSrc);
+    return {mode, ctx, gain, stopList};
+  }
+
+  if(mode==='cafe'){
+    // Kafe / Kütüphane: sıcak oda uğultusu + hafif sayfa/fincan dokuları
+    const roomSrc=ctx.createBufferSource();
+    roomSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    roomSrc.loop=true;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=480; bp.Q.value=0.7;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1350;
+    const murmurG=ctx.createGain(); murmurG.gain.value=0.78;
+    const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
+    lfo.frequency.value=isSec?0.12:0.15; lfoG.gain.value=0.10;
+    lfo.connect(lfoG); lfoG.connect(murmurG.gain);
+    lfo.start(t); stopList.push(lfo);
+    roomSrc.connect(bp); bp.connect(lp); lp.connect(murmurG); murmurG.connect(gain);
+    roomSrc.start(t); stopList.push(roomSrc);
+
+    const tapLen=Math.floor(ctx.sampleRate*6);
+    const tapBuf=ctx.createBuffer(2, tapLen, ctx.sampleRate);
+    for(let ch=0;ch<2;ch++){
+      const d=tapBuf.getChannelData(ch);
+      let env=0, decay=0.96;
+      for(let i=0;i<tapLen;i++){
+        if(Math.random()<0.00055){
+          env=0.3+Math.random()*0.45;
+          decay=0.935+Math.random()*0.03;
+        }
+        env*=decay;
+        d[i]=(Math.random()*2-1)*env;
+      }
+    }
+    const tapSrc=ctx.createBufferSource();
+    tapSrc.buffer=tapBuf; tapSrc.loop=true;
+    const tapBp=ctx.createBiquadFilter(); tapBp.type='bandpass'; tapBp.frequency.value=1650; tapBp.Q.value=1.8;
+    const tapG=ctx.createGain(); tapG.gain.value=0.18;
+    tapSrc.connect(tapBp); tapBp.connect(tapG); tapG.connect(gain);
+    tapSrc.start(t); stopList.push(tapSrc);
+    return {mode, ctx, gain, stopList};
+  }
+
+  if(mode==='alpha' || mode==='gamma'){
+    // Gerçek stereo binaural odak frekansı (10 Hz Alpha veya 40 Hz Gamma) + sıcak taban
+    const baseFreq=mode==='gamma'?(isSec?224:220):(isSec?204:200);
+    const beatHz=mode==='gamma'?40:10;
+    const toneG=ctx.createGain(); toneG.gain.value=mode==='gamma'?0.18:0.22;
+    toneG.connect(gain);
+    if(ctx.createChannelMerger){
+      const merger=ctx.createChannelMerger(2);
+      const oL=ctx.createOscillator(), oR=ctx.createOscillator();
+      oL.type='sine'; oR.type='sine';
+      oL.frequency.value=baseFreq;
+      oR.frequency.value=baseFreq+beatHz;
+      oL.connect(merger, 0, 0);
+      oR.connect(merger, 0, 1);
+      merger.connect(toneG);
+      oL.start(t); oR.start(t);
+      stopList.push(oL, oR);
+    }else{
+      const o=ctx.createOscillator();
+      o.type='sine'; o.frequency.value=baseFreq;
+      o.connect(toneG); o.start(t); stopList.push(o);
+    }
+    const bedSrc=ctx.createBufferSource();
+    bedSrc.buffer=createStereoNoiseBuffer(ctx, mode==='gamma'?'pink':'brown', 6);
+    bedSrc.loop=true;
+    const bedLp=ctx.createBiquadFilter(); bedLp.type='lowpass'; bedLp.frequency.value=mode==='gamma'?420:260;
+    const bedG=ctx.createGain(); bedG.gain.value=mode==='gamma'?0.15:0.18;
+    bedSrc.connect(bedLp); bedLp.connect(bedG); bedG.connect(gain);
+    bedSrc.start(t); stopList.push(bedSrc);
+    return {mode, ctx, gain, stopList};
+  }
+
   // 'brown': Temiz alt-baslı, kadifemsi stereo kahverengi gürültü
   const src=ctx.createBufferSource();
   src.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
@@ -3380,7 +4400,7 @@ function buildAmbientLayer(ctx, mode, vol){
   const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=34;
   const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=440; lp.Q.value=0.5;
   const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-  lfo.frequency.value=0.055; lfoG.gain.value=45;
+  lfo.frequency.value=isSec?0.048:0.055; lfoG.gain.value=45;
   lfo.connect(lfoG); lfoG.connect(lp.frequency);
   lfo.start(t); stopList.push(lfo);
   src.connect(hp); hp.connect(lp); lp.connect(gain);
@@ -3399,7 +4419,7 @@ function syncAmbientSlot(ctx, slot, mode, rawVol){
     return;
   }
   stopAmbientLayer(slot);
-  ambientLayers[slot]=buildAmbientLayer(ctx, mode, v);
+  ambientLayers[slot]=buildAmbientLayer(ctx, mode, v, { secondary: slot==='secondary' });
 }
 function applyAmbient(){
   if(S.cfg.pauseAmbientOnBreak && S.t.mode!=='pomo'){
@@ -3665,8 +4685,10 @@ async function syncToFirestore(uid, force=false){
       log: logPayload,
       cfg: S.cfg,
       tags: S.tags,
+      tagColors: S.tagColors,
       activeTag: S.activeTag,
       tasks: S.tasks,
+      templates: S.templates,
       activeTaskId: S.activeTaskId,
       lastSynced: window.firebaseServerTimestamp()
     };
@@ -3717,6 +4739,7 @@ async function applyRemoteState(data){
         }
       }
       S.log = S.normalizeLog(merged);
+      bumpLogRev();
     }
 
     if(Array.isArray(data.tags) && data.tags.length){
@@ -3731,6 +4754,14 @@ async function applyRemoteState(data){
         if(!cleanRemote.includes('Genel')) cleanRemote.unshift('Genel');
         S.tags=cleanRemote;
       }
+    }
+    if(data.tagColors && typeof data.tagColors === 'object'){
+      const mergedColors = _initialRemoteSync
+        ? { ...data.tagColors, ...S.tagColors }
+        : { ...S.tagColors, ...data.tagColors };
+      S.tagColors = normalizeTagColors(mergedColors, S.tags);
+    }else{
+      S.tagColors = normalizeTagColors(S.tagColors, S.tags);
     }
     if(typeof data.activeTag==='string' && S.tags.includes(data.activeTag)){
       S.activeTag=data.activeTag;
@@ -3757,6 +4788,21 @@ async function applyRemoteState(data){
           : null;
       }else if(S.activeTaskId && !S.tasks.some(t=>t.id===S.activeTaskId && !t.done)){
         S.activeTaskId = null;
+      }
+    }
+    if(Array.isArray(data.templates)){
+      const rTpls=normalizeTemplates(data.templates);
+      if(_initialRemoteSync && S.templates.length){
+        const byId=new Map(rTpls.map(t=>[t.id, t]));
+        S.templates.forEach(t=>{
+          if(!byId.has(t.id)){
+            byId.set(t.id, t);
+            needsPushBack=true;
+          }
+        });
+        S.templates=normalizeTemplates(Array.from(byId.values()));
+      }else{
+        S.templates=rTpls;
       }
     }
 
@@ -4126,6 +5172,7 @@ async function cancelScheduledPush(){
 
 // --- Settings ---
 function openSettings(){
+  hideDayMenu();
   renderSettingsUI();
   $('#dlg').showModal();
 }
@@ -4190,7 +5237,7 @@ function bindSettings(){
   const ambSel2=$('#ambientSelect2'), ambVol2=$('#ambientVol2'), ambMixToggle=$('#ambientMixToggle');
   if(ambSel){
     ambSel.onchange=e=>{
-      S.cfg.ambient=e.target.value||'off';
+      S.cfg.ambient=AMBIENT_MODES.includes(e.target.value)?e.target.value:'off';
       S.save();
       unlockAudio();
       applyAmbient();
@@ -4198,7 +5245,10 @@ function bindSettings(){
   }
   if(ambSel2){
     ambSel2.onchange=e=>{
-      S.cfg.ambient2=e.target.value||'off';
+      S.cfg.ambient2=AMBIENT_MODES.includes(e.target.value)?e.target.value:'off';
+      if(S.cfg.ambient2!=='off' && S.cfg.ambient2===S.cfg.ambient && (S.cfg.ambient2==='alpha'||S.cfg.ambient2==='gamma')){
+        showToast('Katman 2 için farklı bir ses seçmeniz önerilir');
+      }
       S.save();
       unlockAudio();
       applyAmbient();
@@ -4318,12 +5368,111 @@ function bindSettings(){
     };
   }
   
+  const distBtn=$('#distractBtn');
+  if(distBtn){
+    distBtn.onclick=()=>{
+      S.t.distractions=(S.t.distractions||0)+1;
+      S.save();
+      renderDistractBtn();
+      showToast(`Kesinti kaydedildi (${S.t.distractions})`);
+    };
+  }
+
+  const snoozeBtn=$('#alarmSnoozeBtn'), stopAlarmBtn=$('#alarmStopBtn');
+  if(stopAlarmBtn){
+    stopAlarmBtn.onclick=()=>{stopAlarmRepeat();};
+  }
+  if(snoozeBtn){
+    snoozeBtn.onclick=()=>{
+      const prev=_alarmLastPrevMode||'pomo';
+      stopAlarmRepeat();
+      setMode(prev, false);
+      S.t.left=300;
+      S.t.sessionMin=5;
+      start();
+      showToast('5 dakika uzatıldı', 'ok');
+    };
+  }
+
+  const refClose=$('#reflectClose'), refForm=$('#reflectForm');
+  if(refClose){
+    refClose.onclick=()=>{
+      _reflectTarget=null;
+      _reflectRating=0;
+      if($('#reflectNote')) $('#reflectNote').value='';
+      renderSessionReflect();
+    };
+  }
+  if(refForm){
+    refForm.onsubmit=e=>{
+      e.preventDefault();
+      if(!_reflectTarget){ renderSessionReflect(); return; }
+      const note=($('#reflectNote')?.value||'').trim().slice(0,120);
+      editSessionAt(_reflectTarget.key, _reflectTarget.idx, {
+        note,
+        rating: _reflectRating>0 ? _reflectRating : null
+      });
+      _reflectTarget=null;
+      _reflectRating=0;
+      if($('#reflectNote')) $('#reflectNote').value='';
+      S.save();
+      render();
+      showToast('Oturum değerlendirmesi kaydedildi', 'ok');
+    };
+  }
+
+  const tplToggle=$('#tplSaveToggle'), tplForm=$('#tplSaveForm'), tplCancel=$('#tplCancelBtn'), tplInp=$('#tplNameInput');
+  if(tplToggle){
+    tplToggle.onclick=()=>{
+      if(!_tplSaveOpen && !S.tasks.length){
+        showToast('Şablon kaydetmek için önce görev ekleyin', 'err');
+        return;
+      }
+      _tplSaveOpen=!_tplSaveOpen;
+      renderTemplates();
+      if(_tplSaveOpen && tplInp) tplInp.focus();
+    };
+  }
+  if(tplCancel){
+    tplCancel.onclick=()=>{
+      _tplSaveOpen=false;
+      if(tplInp) tplInp.value='';
+      renderTemplates();
+    };
+  }
+  if(tplForm){
+    tplForm.onsubmit=e=>{
+      e.preventDefault();
+      if(!S.tasks.length){
+        showToast('Şablon kaydetmek için önce görev ekleyin', 'err');
+        _tplSaveOpen=false;
+        renderTemplates();
+        return;
+      }
+      const name=(tplInp?.value||'').trim().slice(0,40)||`Rutin ${S.templates.length+1}`;
+      const newTpl={
+        id:'tpl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),
+        name,
+        tasks:S.tasks.slice(0,15).map(t=>({title:t.title,est:Math.max(1,Math.min(12,parseInt(t.est,10)||1))}))
+      };
+      S.templates=normalizeTemplates([newTpl, ...S.templates]);
+      _tplSaveOpen=false;
+      if(tplInp) tplInp.value='';
+      S.save();
+      renderTemplates();
+      showToast(`"${name}" şablonu kaydedildi`, 'ok');
+    };
+  }
+
   const toggles=[
     {id:'autoB',cfg:'autoB'},
     {id:'autoP',cfg:'autoP'},
     {id:'pauseAmbientOnBreak',cfg:'pauseAmbientOnBreak'},
     {id:'ringMode',cfg:'ringMode'},
     {id:'autoNextTask',cfg:'autoNextTask'},
+    {id:'repeatAlarm',cfg:'repeatAlarm'},
+    {id:'last10Pulse',cfg:'last10Pulse'},
+    {id:'boxBreathing',cfg:'boxBreathing'},
     {id:'push',cfg:'push'}
   ];
   
@@ -4384,6 +5533,12 @@ function bindSettings(){
         updateSwitch(t.id, newVal);
         if(t.cfg==='pauseAmbientOnBreak' && newVal && S.t.mode!=='pomo'){
           stopAmbient();
+        }
+        if(t.cfg==='boxBreathing' && newVal){
+          _breathStartedAt=Date.now();
+        }
+        if(t.cfg==='repeatAlarm' && !newVal){
+          stopAlarmRepeat();
         }
         S.save();
         if(t.cfg==='push'){
@@ -4466,7 +5621,7 @@ function bindSettings(){
   const expJson=$('#exportJson');
   if(expJson){
     expJson.onclick=()=>{
-      const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),cfg:S.cfg,log:S.log,tags:S.tags,tasks:S.tasks},null,2)],{type:'application/json'});
+      const blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),cfg:S.cfg,log:S.log,tags:S.tags,tagColors:S.tagColors,tasks:S.tasks,templates:S.templates},null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');
       a.href=url;a.download=`odak-yedek-${todayKey()}.json`;a.click();
@@ -4477,13 +5632,25 @@ function bindSettings(){
   const expCsv=$('#exportCsv');
   if(expCsv){
     expCsv.onclick=()=>{
-      const csvText=buildSessionsCsv(S.log, S.cfg.pomo);
+      const csvText=buildSessionsCsv(S.log, S.cfg.pomo, { extended: true });
       const blob=new Blob(['\uFEFF'+csvText],{type:'text/csv;charset=utf-8'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');
       a.href=url;a.download=`odak-oturumlar-${todayKey()}.csv`;a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       showToast('Detaylı CSV dosyası indirildi', 'ok');
+    };
+  }
+  const expIcs=$('#exportIcs');
+  if(expIcs){
+    expIcs.onclick=()=>{
+      const icsText=buildIcsExport(S.log, S.cfg.pomo);
+      const blob=new Blob([icsText],{type:'text/calendar;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download=`odak-takvim-${todayKey()}.ics`;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      showToast('Takvim (.ics) dosyası indirildi', 'ok');
     };
   }
   const impBtn=$('#importJsonBtn'), impFile=$('#importFile');
@@ -4515,16 +5682,26 @@ function bindSettings(){
             const tags = Array.from({length:len},(_,i)=> (primary.tags?.[i]&&primary.tags[i]!=='Genel') ? primary.tags[i] : (secondary.tags?.[i]||'Genel'));
             const hours = Array.from({length:len},(_,i)=> Number.isInteger(primary.hours?.[i]) ? primary.hours[i] : (Number.isInteger(secondary.hours?.[i])?secondary.hours[i]:null));
             const tasks = Array.from({length:len},(_,i)=> primary.tasks?.[i] || secondary.tasks?.[i] || '');
+            const taskIds = Array.from({length:len},(_,i)=> primary.taskIds?.[i] || secondary.taskIds?.[i] || '');
             const times = Array.from({length:len},(_,i)=> primary.times?.[i] || secondary.times?.[i] || '');
-            mergedLog[k]={...primary, tags, hours, tasks, times};
+            const notes = Array.from({length:len},(_,i)=> primary.notes?.[i] || secondary.notes?.[i] || '');
+            const ratings = Array.from({length:len},(_,i)=> (primary.ratings?.[i]>=1&&primary.ratings?.[i]<=5) ? primary.ratings[i] : (secondary.ratings?.[i]||null));
+            const distractions = Array.from({length:len},(_,i)=> Math.max(Number(primary.distractions?.[i])||0, Number(secondary.distractions?.[i])||0));
+            mergedLog[k]={...primary, tags, hours, tasks, taskIds, times, notes, ratings, distractions};
           }
         }
         S.log=S.normalizeLog(mergedLog);
         S.t.total=S.log[todayKey()]?.n||0;
+        bumpLogRev();
         _lastYearSig='';
         if(data.cfg) S.cfg=sanitizeCfg({...S.cfg,...data.cfg});
         if(Array.isArray(data.tags)){
           data.tags.forEach(t=>{if(typeof t==='string'&&t.trim()&&!S.tags.includes(t.trim().slice(0,20))) S.tags.push(t.trim().slice(0,20));});
+        }
+        if(data.tagColors && typeof data.tagColors==='object'){
+          S.tagColors=normalizeTagColors({...data.tagColors, ...S.tagColors}, S.tags);
+        }else{
+          S.tagColors=normalizeTagColors(S.tagColors, S.tags);
         }
         if(Array.isArray(data.tasks)){
           const byId=new Map(S.tasks.map(t=>[t.id,t]));
@@ -4539,6 +5716,13 @@ function bindSettings(){
             }
           });
           S.tasks=Array.from(byId.values()).slice(0,30);
+        }
+        if(Array.isArray(data.templates)){
+          const byTid=new Map(S.templates.map(x=>[x.id, x]));
+          normalizeTemplates(data.templates).forEach(x=>{
+            if(!byTid.has(x.id)) byTid.set(x.id, x);
+          });
+          S.templates=normalizeTemplates(Array.from(byTid.values()));
         }
         S.save();
         render();
@@ -4592,12 +5776,18 @@ function drawPipCanvas(st=getPipDisplayState()){
   ctx.fillStyle='#ffffff';
   ctx.font='800 68px system-ui, sans-serif';
   ctx.fillText(st.timeText, w/2, 118);
-  ctx.fillStyle='rgba(255,255,255,0.68)';
+  const label=st.taskTitle.slice(0,30);
   ctx.font='500 15px system-ui, sans-serif';
-  ctx.fillText(st.taskTitle.slice(0,32), w/2, 158);
+  const tw=ctx.measureText(label).width;
+  const dotX=Math.max(24, (w-tw)/2 - 10);
+  ctx.fillStyle=getTagColor(S.activeTag);
+  ctx.beginPath();ctx.arc(dotX, 153, 5, 0, Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.72)';
+  ctx.fillText(label, w/2 + 6, 158);
   ctx.fillStyle='rgba(255,255,255,0.18)';
   ctx.fillRect(48, 176, w-96, 5);
-  ctx.fillStyle='#ffffff';
+  const ringCss=getComputedStyle(document.documentElement).getPropertyValue('--ring-color').trim();
+  ctx.fillStyle=ringCss||'#ffffff';
   ctx.fillRect(48, 176, Math.round((w-96)*st.ratio), 5);
 }
 function openMiniFloat(){
@@ -4820,6 +6010,7 @@ $('#reset').onclick=()=>{
   S.t.flowMode=false;
   S.t.flowElapsed=0;
   S.t.flowStartedAt=null;
+  S.t.distractions=0;
   S.t.total=S.log[todayKey()]?.n||0;
   setMode(S.t.mode,false);
 };
@@ -4831,19 +6022,48 @@ $('#skip').onclick=()=>{
       showToast('En az 1 dakika odaklanıldığında kaydedilir');
       return;
     }
+    stopAlarmRepeat();
+    pushSeq++;
+    cancelScheduledPush();
+    clearTimeout(endTimer);endTimer=null;
     const mins=Math.max(1, Math.min(240, Math.round(elapsed/60)));
     const brk=computeFlowBreakMinutes(elapsed);
-    const curr=addSessionToDay(todayKey(), mins, S.activeTag);
+    const nowDate=new Date();
+    const sessionDist=S.t.distractions||0;
+    const curr=addSessionToDay(todayKey(), mins, S.activeTag, nowDate.getHours(), null, true, nowDate, { distractions: sessionDist });
+    S.t.distractions=0;
     S.t.total=curr.n;
     S.t.flowMode=false;
     S.t.flowElapsed=0;
     S.t.flowStartedAt=null;
-    setMode('short',false);
+    S.t.mode='short';
     S.t.left=brk*60;
     S.t.sessionMin=brk;
-    S.save();render();
+    S.t.running=!!S.cfg.autoB;
+    S.t.endAt=S.t.running?(Date.now()+S.t.left*1000):null;
+    S.t.lastCompletedEndAt=null;
+    S.t.lastUpdate=Date.now();
+    _lastTickSec=null;
+    _lastUiSec=null;
+    _breakHintIdx++;
+    _breathStartedAt=Date.now();
+    _reflectTarget={key:todayKey(), idx:curr.sessions.length-1};
+    _reflectRating=0;
+    if($('#reflectNote')) $('#reflectNote').value='';
+    if(S.cfg.pauseAmbientOnBreak) stopAmbient();
+    S.save();
+    render();
     try{beep();}catch{}
-    showToast(`Akış kaydedildi (${mins} dk) · ${brk} dk mola hazır`, 'ok');
+    const flowMsg=`Akış kaydedildi (${mins} dk) · ${brk} dk mola hazır`;
+    showToast(flowMsg, 'ok');
+    if(S.t.running){
+      armEndTimer();
+      acquireWakeLock();
+      scheduleEndPush();
+    }else{
+      releaseWakeLock();
+      if(S.cfg.repeatAlarm) triggerAlarmRepeat(flowMsg, 'pomo');
+    }
     return;
   }
   const next=computeNextModeOnSkip({mode:S.t.mode});
@@ -4870,6 +6090,22 @@ $('#decMin').onclick=()=>{
   render();
 };
 $$('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.m,false));
+const tabsWrap=$('.tabs');
+if(tabsWrap){
+  tabsWrap.addEventListener('keydown', e=>{
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+    const tabs=Array.from($$('.tab[role="tab"]'));
+    const idx=tabs.indexOf(document.activeElement);
+    if(idx<0) return;
+    e.preventDefault();
+    const nextIdx=e.key==='ArrowRight'?(idx+1)%tabs.length:(idx-1+tabs.length)%tabs.length;
+    const nextTab=tabs[nextIdx];
+    if(nextTab){
+      setMode(nextTab.dataset.m, false);
+      nextTab.focus();
+    }
+  });
+}
 
 // Klavye kısayolları: Boşluk = Başlat/Durdur, R = Sıfırla, S = Atla/Bitir, Z = Zen, F = Tam Ekran, 1/2/3 = Mod, [ / ] = -5/+5 dk
 document.addEventListener('keydown',e=>{
@@ -4953,6 +6189,12 @@ window.addEventListener('pagehide',()=>{
   originalSave.call(S);
   flushFirestoreSync();
 });
+document.addEventListener('pointerdown', ()=>{
+  if(audioCtx && audioCtx.state==='suspended' && (hasWantAmbient() || (S.t.running && S.cfg.tickSound && S.cfg.tickSound!=='off'))){
+    unlockAudio();
+    if(hasWantAmbient() && !(S.cfg.pauseAmbientOnBreak && S.t.mode!=='pomo')) applyAmbient();
+  }
+}, {passive:true});
 // Note: requestNotifPerm removed - should be requested on user action, not on page load
 </script>
 </body>

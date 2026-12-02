@@ -262,3 +262,72 @@ test('sanitizeCfg handles tickSound, ringMode, autoNextTask, and ambient2', () =
   assert.equal(cfg.autoNextTask, false);
 });
 
+test('computeTimerRingOffset shrinks clockwise in countdown and grows clockwise in flow mode', () => {
+  const c = 678.584;
+  // Geri sayım: tam dolu (0) -> saat yönünde boşalma (-0.25C -> -0.5C -> -C)
+  assert.equal(Core.computeTimerRingOffset({ ratio: 1, flowMode: false, circumference: c }), 0);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0.75, flowMode: false, circumference: c }), -169.65);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0.5, flowMode: false, circumference: c }), -339.29);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0, flowMode: false, circumference: c }), -678.58);
+
+  // Akış: boş (+C) -> saat yönünde dolma (+0.75C -> +0.5C -> 0)
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0, flowMode: true, circumference: c }), 678.58);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0.25, flowMode: true, circumference: c }), 508.94);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 0.5, flowMode: true, circumference: c }), 339.29);
+  assert.equal(Core.computeTimerRingOffset({ ratio: 1, flowMode: true, circumference: c }), 0);
+});
+
+test('normalizeLog, extended CSV, and buildIcsExport preserve notes, ratings, distractions, and taskIds', () => {
+  const log = Core.normalizeLog({
+    '2026-12-02': {
+      sessions: [25],
+      tags: ['Kod'],
+      tasks: ['API'],
+      taskIds: ['t_1'],
+      times: ['14:30'],
+      notes: ['  Endpoint bitti  '],
+      ratings: [5],
+      distractions: [2]
+    }
+  });
+  assert.deepEqual(log['2026-12-02'].notes, ['Endpoint bitti']);
+  assert.deepEqual(log['2026-12-02'].ratings, [5]);
+  assert.deepEqual(log['2026-12-02'].distractions, [2]);
+  assert.deepEqual(log['2026-12-02'].taskIds, ['t_1']);
+
+  const extCsv = Core.buildSessionsCsv(log, 25, { extended: true });
+  assert.match(extCsv, /not,verim,kesinti/);
+  assert.match(extCsv, /"Endpoint bitti",5,2/);
+
+  const ics = Core.buildIcsExport(log, 25);
+  assert.match(ics, /BEGIN:VCALENDAR/);
+  assert.match(ics, /DTSTART:20261202T140500/);
+  assert.match(ics, /DTEND:20261202T143000/);
+  assert.match(ics, /SUMMARY:🍅 Kod: API/);
+  assert.match(ics, /END:VCALENDAR/);
+});
+
+test('normalizeTagColors, normalizeTemplates, and computeFocusRecords work cleanly', () => {
+  const colors = Core.normalizeTagColors({ Kod: '#1234AB', Bad: 'red' }, ['Genel', 'Kod']);
+  assert.equal(colors.Kod, '#1234ab');
+  assert.match(colors.Genel, /^#[0-9a-f]{6}$/);
+
+  const tpls = Core.normalizeTemplates([
+    { id: 'r1', name: 'Sabah Rutini', tasks: [{ title: 'Okuma', est: 2 }, { title: '' }] },
+    { name: 'Boş', tasks: [] }
+  ]);
+  assert.equal(tpls.length, 1);
+  assert.equal(tpls[0].tasks.length, 1);
+
+  const recs = Core.computeFocusRecords({
+    '2026-11-30': { n: 2, sessions: [25, 25], ratings: [4, 5], distractions: [1, 0] },
+    '2026-12-01': { n: 3, sessions: [25, 25, 30], ratings: [5, 5, 4], distractions: [0, 1, 0] }
+  }, 25, new Date(2026, 11, 2, 12, 0, 0));
+  assert.equal(recs.bestStreak, 2);
+  assert.equal(recs.bestDay.date, '2026-12-01');
+  assert.equal(recs.bestDay.minutes, 80);
+  assert.equal(recs.totalDistractions, 2);
+  assert.equal(recs.avgRating, 4.6);
+  assert.equal(recs.weeklyTrend.length, 8);
+});
+
