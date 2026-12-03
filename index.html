@@ -924,6 +924,7 @@ body.zen-mode .zen-exit{display:inline-flex}
   border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--ink-soft);
   border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;
 }
+.task-pomo.has-progress{color:#ffd89b}
 .task-pomo.goal-hit{color:#8ef5a8}
 .task-edit{
   flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:0;padding:0;
@@ -1194,8 +1195,6 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
 }
 .alarm-btn.main{background:#fff;color:#0d1b3a;border-color:#fff}
 
-.distract-btn{border-color:rgba(255,200,120,.32)}
-
 .reflect-card{
   max-width:460px;margin:12px auto 0;padding:12px;border-radius:18px;
   border:1px solid rgba(255,255,255,.22);background:rgba(16,28,64,.82);
@@ -1300,22 +1299,161 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
 }
 .record-card b{display:block;font-size:14px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .record-card span{display:block;font-size:10.5px;color:var(--ink-dim);margin-top:2px}
-.share-actions{display:flex;flex-wrap:wrap;gap:6px}
+.records-card-wrap{display:flex;flex-direction:column}
+.records-insights{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;
+}
+.insight-mini{
+  padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);
+}
+.insight-mini-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-dim);margin-bottom:5px;
+}
+.insight-mini-head b{font-size:11.5px;color:#fff;font-variant-numeric:tabular-nums}
+.insight-mini-track{
+  width:100%;height:5px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.10);
+}
+.insight-mini-fill{
+  height:100%;border-radius:999px;background:linear-gradient(90deg,#64d2ff,#5ee6a8);transition:width .3s var(--ease);
+}
+.insight-mini-fill.warm{background:linear-gradient(90deg,rgba(255,255,255,.82),var(--accent))}
+.weekday-box{
+  padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);
+  margin-bottom:10px;
+}
+.weekday-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;
+}
+.weekday-head span{font-size:10.5px;font-weight:600;color:var(--ink-dim)}
+.weekday-bars{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end;
+}
+.weekday-col{
+  display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
+}
+.weekday-track{
+  width:100%;max-width:22px;height:42px;border-radius:6px 6px 3px 3px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.weekday-fill{
+  width:100%;border-radius:5px 5px 2px 2px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),var(--ring-color));transition:height .28s var(--ease);
+}
+.weekday-col.peak .weekday-fill{background:linear-gradient(180deg,#ffdf9e,#ff9f1c)}
+.weekday-lbl{font-size:9.5px;font-weight:600;color:var(--ink-dim)}
+.weekday-col.peak .weekday-lbl{color:#ffdf9e;font-weight:700}
+.share-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .share-btn{
   flex:1 1 auto;min-height:32px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
   background:rgba(255,255,255,.10);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
+.trend-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:10px;
+}
+.trend-summary-meta{
+  font-size:11px;font-weight:700;color:var(--ink-dim);font-variant-numeric:tabular-nums;
+}
 .trend-bars{
-  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:end;gap:6px;
-  height:88px;padding-top:10px;
+  position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;gap:5px;
+  padding:8px 6px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);
 }
-.trend-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;min-width:0}
-.trend-val{font-size:10px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.trend-bars::before{
+  content:"";position:absolute;left:8px;right:8px;top:52px;height:1px;
+  border-top:1px dashed rgba(255,255,255,.11);pointer-events:none;
+}
+.trend-col{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-width:0;padding:4px 2px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:inherit;font:inherit;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .14s var(--ease);
+}
+.trend-col:active{transform:scale(.97)}
+.trend-col.selected{
+  background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);
+}
+.trend-col.current:not(.selected){
+  border-color:rgba(255,255,255,.14);
+}
+.trend-val{
+  font-size:10px;font-weight:700;line-height:1.1;color:rgba(255,255,255,.42);
+  font-variant-numeric:tabular-nums;
+}
+.trend-val.has{color:var(--ink-soft)}
+.trend-col.peak .trend-val.has{color:#ffdf9e}
+.trend-track{
+  width:100%;max-width:24px;height:72px;border-radius:7px 7px 4px 4px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:flex-end;overflow:hidden;
+}
 .trend-fill{
-  width:100%;max-width:26px;min-height:4px;border-radius:5px 5px 2px 2px;
-  background:linear-gradient(180deg,#fff,var(--ring-color));opacity:.88;transition:height .3s var(--ease);
+  width:100%;height:0;border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),var(--ring-color));
+  opacity:.88;transition:height .32s var(--ease),background .2s ease;
 }
-.trend-lbl{font-size:9.5px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.trend-col.peak .trend-fill{
+  background:linear-gradient(180deg,#ffdf9e,#ff9f1c);opacity:1;
+}
+.trend-col.current .trend-fill{
+  box-shadow:0 0 10px rgba(255,255,255,.26);
+}
+.trend-day-dots{
+  display:flex;align-items:center;justify-content:center;gap:1.5px;width:100%;max-width:28px;
+}
+.trend-day-dot{
+  flex:1 1 0;height:3px;max-width:3.5px;border-radius:999px;background:rgba(255,255,255,.16);
+}
+.trend-day-dot.on{background:var(--accent)}
+.trend-col.peak .trend-day-dot.on{background:#ffbe6a}
+.trend-lbl{
+  font-size:9.5px;font-weight:600;color:var(--ink-dim);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:-.01em;
+}
+.trend-col.selected .trend-lbl,.trend-col.current .trend-lbl{color:#fff;font-weight:700}
+
+.trend-days-panel{
+  margin-top:9px;padding:8px 9px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.05);
+}
+.trend-days-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;
+  margin-bottom:7px;font-size:11px;color:var(--ink-soft);
+}
+.trend-days-head b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.trend-days-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
+}
+.trend-day-cell{
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;
+  padding:5px 2px;border-radius:10px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+}
+.trend-day-cell.active{
+  border-color:rgba(255,210,140,.34);background:rgba(255,190,110,.12);
+}
+.trend-day-cell.today{
+  border-color:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.trend-day-name{font-size:9.5px;font-weight:700;color:var(--ink-dim);line-height:1.1}
+.trend-day-cell.today .trend-day-name{color:#fff}
+.trend-day-num{font-size:10px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.1}
+.trend-day-bar{
+  width:10px;height:18px;border-radius:4px;background:rgba(255,255,255,.09);
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.trend-day-bar span{
+  width:100%;height:0;border-radius:3px;
+  background:linear-gradient(180deg,#ffdf9e,#ff9f1c);
+}
+.trend-day-val{
+  font-size:9.5px;font-weight:700;color:var(--ink-dim);white-space:nowrap;
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.trend-day-cell.active .trend-day-val{color:#fff}
+.trend-empty-hint{
+  margin-top:7px;font-size:11px;color:var(--ink-dim);text-align:center;
+}
 
 .week-touch-hint{display:none;margin-top:10px;font-size:11.5px;color:var(--ink-dim);text-align:center}
 @media (hover:none){
@@ -1327,10 +1465,208 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
   .tpl-del:hover{background:rgba(255,255,255,.22);color:#fff}
   .reflect-star:hover{border-color:rgba(255,255,255,.55)}
 }
+/* Yeni özellik stilleri & duyarlı düzen */
+.custom-preset-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px}
+.custom-preset-chip{
+  display:inline-flex;align-items:center;border-radius:999px;
+  border:1px solid rgba(255,255,255,.20);background:rgba(255,255,255,.08);overflow:hidden;
+}
+.custom-preset-chip.on{border-color:#fff;background:rgba(255,255,255,.90);color:#0d1b3a}
+.custom-preset-chip .custom-preset-btn{
+  border:0;background:transparent;color:var(--ink-soft);font-size:12px;font-weight:700;
+  min-height:30px;padding:4px 9px;cursor:pointer;display:inline-flex;align-items:center;
+}
+.custom-preset-chip.on .custom-preset-btn{color:#0d1b3a;box-shadow:none}
+.custom-preset-del{
+  border:0;width:22px;height:30px;padding:0;background:rgba(255,255,255,.10);color:var(--ink-dim);
+  font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.custom-preset-chip.on .custom-preset-del{background:rgba(13,27,58,.12);color:#0d1b3a}
+.preset-save-btn{border-style:dashed;color:var(--ink-soft)}
+
+.time[role="button"]{cursor:pointer;border-radius:16px;transition:transform .16s var(--ease),text-shadow .2s}
+.time[role="button"]:active{transform:scale(.98)}
+.prep-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border-radius:50%;background:rgba(8,16,42,.82);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  z-index:4;color:#fff;pointer-events:none;
+}
+.prep-overlay span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.prep-overlay b{font-size:clamp(42px,11vw,58px);font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+
+.quick-time-pop{
+  max-width:340px;margin:0 auto 12px;padding:9px 11px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(14,24,58,.88);
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 28px -18px rgba(0,0,0,.8);
+}
+.quick-time-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.quick-chip{
+  min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.08);color:var(--ink-soft);font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.quick-chip.on{background:#fff;color:#0d1b3a;border-color:#fff}
+.quick-time-form{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.quick-time-input{
+  width:72px;min-height:30px;padding:3px 8px;border-radius:10px;text-align:center;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;
+  font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;outline:none;
+}
+
+.shortcut-list{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.shortcut-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  font-size:13px;color:var(--ink-soft);
+}
+.shortcut-row kbd{
+  display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:3px 8px;
+  border-radius:7px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);
+  color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;
+}
+
+.task-form{flex-wrap:wrap}
+.task-input{min-width:140px}
+.task-meta-sel{
+  min-height:38px;max-width:110px;padding:5px 8px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(16,28,62,.82);color:#fff;
+  font-size:12px;font-weight:600;cursor:pointer;outline:none;
+}
+.task-edit-row{flex-wrap:wrap}
+.task-edit-row .task-meta-sel{min-height:30px;padding:3px 6px;font-size:11.5px;max-width:102px}
+.task-meta-pills{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.task-tag-badge,.task-repeat-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);
+  font-size:10.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;
+}
+.task-repeat-badge{color:#a8e9ff;border-color:rgba(100,210,255,.26);background:rgba(100,210,255,.10)}
+
+.sound-preset-bar{
+  width:100%;display:flex;flex-direction:column;gap:7px;
+  padding-top:8px;margin-top:2px;border-top:1px solid rgba(255,255,255,.12);
+}
+.sound-preset-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sound-preset-chip{
+  display:inline-flex;align-items:center;border-radius:999px;
+  border:1px solid rgba(255,255,255,.20);background:rgba(255,255,255,.08);overflow:hidden;
+}
+.sound-preset-chip.on{border-color:#fff;background:rgba(255,255,255,.88);color:#0d1b3a}
+.sound-preset-apply{
+  border:0;background:transparent;color:inherit;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.sound-preset-del{
+  border:0;background:rgba(255,255,255,.10);color:var(--ink-dim);width:22px;height:24px;
+  font-size:12px;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;
+}
+.sound-preset-chip.on .sound-preset-del{background:rgba(13,27,58,.14);color:#0d1b3a}
+.sound-preset-form{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sound-preset-input{
+  flex:1 1 160px;min-width:0;min-height:30px;padding:4px 10px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;font-size:12px;outline:none;
+}
+.sound-preset-input::placeholder{color:rgba(255,255,255,.52)}
+
+.weekly-goal-row{
+  width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:4px;
+}
+.goal-track.weekly{width:100%;height:7px}
+.goal-track.weekly .goal-fill{background:linear-gradient(90deg,#64d2ff,#5ee6a8)}
+.weekly-goal-meta{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.weekly-goal-text{font-size:12px;font-weight:600;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rest-day-btn{
+  min-height:26px;padding:3px 9px;border-radius:999px;border:1px solid rgba(150,220,255,.28);
+  background:rgba(120,205,255,.10);color:#cdeeff;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.rest-day-btn.on{background:rgba(120,205,255,.28);border-color:#9ce2ff;color:#fff;box-shadow:0 0 12px -4px rgba(120,205,255,.65)}
+
+.daily-timeline{
+  margin-top:8px;padding:8px 9px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);
+}
+.tl-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:10.5px;font-weight:700;color:var(--ink-dim);margin-bottom:6px;
+}
+.tl-track{
+  position:relative;height:14px;border-radius:999px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);
+}
+.tl-block{
+  position:absolute;top:1px;bottom:1px;border-radius:999px;opacity:.92;
+  box-shadow:0 0 0 1px rgba(10,18,44,.45);
+}
+.tl-axis{
+  display:flex;justify-content:space-between;margin-top:4px;
+  font-size:9.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums;
+}
+
+.analytics-filter-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:12px;
+}
+.afilter-btn{
+  display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
+  color:var(--ink-soft);font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.afilter-btn.on{background:#fff;color:#0d1b3a;border-color:#fff}
+.tag-bar-row{
+  width:100%;border:1px solid transparent;background:transparent;color:inherit;font:inherit;
+  text-align:left;cursor:pointer;border-radius:8px;padding:3px 5px;
+  transition:background .15s,border-color .15s;
+}
+.tag-bar-row.on{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+
+.trend-day-cell{
+  font:inherit;color:inherit;cursor:pointer;width:100%;
+  transition:border-color .16s ease,background .16s ease,transform .14s var(--ease);
+}
+.trend-day-cell:active{transform:scale(.97)}
+.trend-day-cell.rest-day{
+  border-color:rgba(130,215,255,.42);background:rgba(120,205,255,.14);
+}
+.trend-day-cell.rest-day .trend-day-val{color:#b8ecff}
+.heatmap-cell.rest-day{
+  outline:1.5px solid #88dcff;outline-offset:-1px;background:rgba(130,215,255,.26);
+}
+
+.export-range-sel{
+  min-height:38px;padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(16,28,62,.85);color:#fff;
+  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.btn-danger{
+  min-height:38px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,120,120,.55);background:rgba(220,55,70,.24);color:#ffd6da;
+  font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.reset-confirm-box{
+  margin-top:8px;padding:10px 12px;border-radius:14px;
+  border:1px solid rgba(255,120,120,.45);background:rgba(120,22,36,.42);
+  display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#ffe6e8;
+}
+.reset-confirm-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+@media (hover:hover){
+  .quick-chip:hover,.afilter-btn:hover,.rest-day-btn:hover,.sound-preset-apply:hover{background:rgba(255,255,255,.20);color:#fff}
+  .afilter-btn.on:hover,.quick-chip.on:hover{background:#fff;color:#0d1b3a}
+  .tag-bar-row:hover{background:rgba(255,255,255,.08)}
+  .trend-day-cell:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
+  .btn-danger:hover{background:rgba(220,55,70,.42);color:#fff}
+}
 @media (max-width:560px){
   .records-grid{grid-template-columns:minmax(0,1fr)}
   .tpl-save-form{flex-wrap:wrap}
   .tpl-name-input{flex:1 0 100%}
+  .trend-bars{gap:3px;padding:7px 4px 5px}
+  .trend-col{padding:4px 1px}
+  .trend-lbl{font-size:8.5px;letter-spacing:-.03em}
+  .task-input{flex:1 0 100%}
+  .task-meta-sel{flex:1 1 95px;max-width:none}
+  .backup-btns{justify-content:flex-start}
 }
 </style>
 </head>
@@ -1343,7 +1679,9 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <button class="hbtn" id="loginBtn">Google ile giriş yap</button>
       <button class="hbtn" id="logoutBtn" style="display:none">Çıkış</button>
     </div>
+    <button class="hbtn hidden" id="installAppBtn" type="button" title="Uygulamayı cihaza yükle">Uygulamayı Kur</button>
     <button class="hbtn" id="zenBtn" type="button" title="Odak / Zen Modu (Z)">Zen</button>
+    <button class="hbtn" id="shortcutHelpBtn" type="button" aria-label="Klavye kısayolları" title="Klavye kısayolları (?)">?</button>
     <button class="hbtn" id="openSet">Ayarlar</button>
   </header>
 
@@ -1357,6 +1695,8 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <button type="button" class="preset-btn" data-preset="25-5-15" title="Klasik 25/5/15 dk">25/5</button>
       <button type="button" class="preset-btn" data-preset="50-10-20" title="Derin odak 50/10/20 dk">50/10</button>
       <button type="button" class="preset-btn" data-preset="90-20-30" title="Blok odak 90/20/30 dk">90/20</button>
+      <span class="custom-preset-wrap" id="customPresetWrap"></span>
+      <button type="button" class="preset-btn preset-save-btn" id="saveCustomPresetBtn" title="Mevcut odak/mola süresini kaydet">+ Kaydet</button>
       <button type="button" class="preset-btn" id="flowBtn" title="Yukarı sayan esnek Akış modu">Akış</button>
       <span class="preset-sep" aria-hidden="true"></span>
       <button type="button" class="preset-btn" id="pipBtn" title="Kayan mini pencere (PiP)">Mini</button>
@@ -1368,7 +1708,16 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
         <circle class="timer-ring-track" cx="120" cy="120" r="108"></circle>
         <circle class="timer-ring-fill" id="timerRingFill" cx="120" cy="120" r="108"></circle>
       </svg>
-      <div class="time" id="time" aria-live="off">25:00</div>
+      <div class="time" id="time" aria-live="off" role="button" tabindex="0" title="Süreyi hızlı düzenlemek için tıkla">25:00</div>
+      <div class="prep-overlay hidden" id="prepOverlay" aria-live="assertive"><span>Hazırlan</span><b id="prepCountNum">3</b></div>
+    </div>
+    <div class="quick-time-pop hidden" id="quickTimePop" role="region" aria-label="Hızlı süre düzenleyici">
+      <div class="quick-time-chips" id="quickTimeChips"></div>
+      <form class="quick-time-form" id="quickTimeForm">
+        <input type="number" class="quick-time-input" id="quickTimeInput" min="1" max="120" value="25" aria-label="Dakika">
+        <button type="submit" class="tpl-btn on">Uygula</button>
+        <button type="button" class="tpl-btn" id="quickTimeCloseBtn" aria-label="Kapat">×</button>
+      </form>
     </div>
     <div class="timer-progress" aria-hidden="true"><div class="timer-progress-fill" id="timerProgress"></div></div>
     <div class="cycle-meta" id="cycleMeta">
@@ -1381,12 +1730,11 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <button class="small" id="skip">Atla</button>
       <button class="small ext" id="add1Min" type="button">-5 dk</button>
       <button class="small ext" id="add5Min" type="button">+5 dk</button>
-      <button class="small ext distract-btn" id="distractBtn" type="button" title="Odak kesintisi kaydet">⚡ Kesinti (0)</button>
     </div>
     <div class="msg-wrap">
       <div class="count-row">
         <button class="small" id="decMin" aria-label="Sayaç azalt">-1</button>
-        <span id="count">#1</span>
+        <span id="count" title="Tamamlanan bugünkü oturum: 0 (0 dk)">#0</span>
         <button class="small" id="incMin" aria-label="Sayaç artır">+1</button>
       </div>
       <div class="msg" id="msg">Odaklanma zamanı!</div>
@@ -1399,6 +1747,7 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
     <div class="alarm-banner hidden" id="alarmBanner" role="alert">
       <span class="alarm-banner-text" id="alarmBannerText">Süre doldu!</span>
       <div class="alarm-banner-actions">
+        <button type="button" class="alarm-btn hidden" id="alarmOvertimeBtn">+1 dk Fazla Odak Ekle</button>
         <button type="button" class="alarm-btn" id="alarmSnoozeBtn">+5 dk Uzat</button>
         <button type="button" class="alarm-btn main" id="alarmStopBtn">Sustur</button>
       </div>
@@ -1418,6 +1767,13 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
     <div class="goal-bar" id="goalBar">
       <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
       <div class="goal-text" id="goalText">Bugün 0/4 🍅</div>
+      <div class="weekly-goal-row">
+        <div class="goal-track weekly"><div class="goal-fill" id="weeklyGoalFill"></div></div>
+        <div class="weekly-goal-meta">
+          <span class="weekly-goal-text" id="weeklyGoalText">Bu hafta 0/20 🍅 (0 dk)</span>
+          <button type="button" class="rest-day-btn" id="restDayBtn" aria-pressed="false" title="Bugünü dinlenme günü işaretleyerek serini koru">❄ Seri Koru</button>
+        </div>
+      </div>
     </div>
     <div class="ambient-row" id="ambientBar">
       <span class="ambient-label">Ortam Sesi</span>
@@ -1454,11 +1810,20 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
         </select>
         <input type="range" class="ambient-vol" id="ambientVol2" min="0" max="1" step="0.05" aria-label="İkinci ortam sesi seviyesi">
       </div>
+      <div class="sound-preset-bar hidden" id="soundPresetBar">
+        <div class="sound-preset-list" id="soundPresetList"></div>
+        <form class="sound-preset-form hidden" id="soundPresetForm">
+          <input type="text" class="sound-preset-input" id="soundPresetName" maxlength="28" placeholder="Ses profili adı (örn. Yağmurlu Kafe)">
+          <button type="submit" class="tpl-btn on" id="saveSoundPresetBtn">Profili Kaydet</button>
+        </form>
+      </div>
     </div>
     <div class="task-box" id="taskBox">
       <form class="task-form" id="taskForm">
         <input type="text" class="task-input" id="taskInput" maxlength="60" placeholder="Odaklanacağın görev...">
         <input type="number" class="task-est-input" id="taskEstInput" min="1" max="12" value="1" aria-label="Tahmini pomodoro sayısı" title="Tahmini pomodoro sayısı">
+        <select class="task-meta-sel" id="taskTagInput" aria-label="Görev etiketi" title="Görev etiketi"><option value="">Etiket yok</option></select>
+        <select class="task-meta-sel" id="taskRepeatInput" aria-label="Tekrarlama" title="Görev tekrarı"><option value="none">Tek</option><option value="daily">Günlük</option><option value="weekly">Haftalık</option></select>
         <button type="submit" class="task-add-btn">Ekle</button>
       </form>
       <div class="task-head hidden" id="taskHead">
@@ -1494,6 +1859,7 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
         <input type="text" class="manual-input" id="manualTask" maxlength="60" placeholder="Görev/not (isteğe bağlı)">
         <button type="submit" class="manual-save-btn">Kaydet</button>
       </form>
+      <div class="daily-timeline hidden" id="todayTimeline" aria-label="Günlük zaman çizelgesi (08:00-23:00)"></div>
       <div class="today-log-list hidden" id="todayLogList"></div>
     </div>
   </main>
@@ -1515,6 +1881,7 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <div class="stat"><b id="sWeekDelta">—</b><span>Bu Hafta Fark</span></div>
     </div>
     <div id="yearView">
+      <div class="analytics-filter-bar" id="analyticsTagFilter" aria-label="İstatistik etiket filtresi"></div>
       <div class="heatmap-wrap" id="yearHeatmap"></div>
       <div class="analytics-grid" id="yearAnalytics"></div>
       <div class="months-grid" id="monthsGrid" role="list" aria-label="Aylar"></div>
@@ -1567,6 +1934,10 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <div class="setting-control"><input type="number" min="1" max="24" id="c_goal"></div>
     </div>
     <div class="setting-row">
+      <span class="setting-label">Haftalık hedef (🍅)</span>
+      <div class="setting-control"><input type="number" min="1" max="100" id="c_weeklyGoal"></div>
+    </div>
+    <div class="setting-row">
       <span class="setting-label">Molaları otomatik başlat</span>
       <div class="setting-control"><label class="switch" id="sw_autoB"><input type="checkbox" id="c_autoB"></label></div>
     </div>
@@ -1612,6 +1983,18 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
       <div class="setting-control"><label class="switch" id="sw_autoNextTask"><input type="checkbox" id="c_autoNextTask"></label></div>
     </div>
     <div class="setting-row">
+      <span class="setting-label">Hedef 🍅 dolunca görevi tamamla</span>
+      <div class="setting-control"><label class="switch" id="sw_autoCompleteTask"><input type="checkbox" id="c_autoCompleteTask"></label></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Başlatmadan önce 3-2-1 hazırlık</span>
+      <div class="setting-control"><label class="switch" id="sw_prepCountdown"><input type="checkbox" id="c_prepCountdown"></label></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Süre bitince fazla odak sayacı</span>
+      <div class="setting-control"><label class="switch" id="sw_overtimeTrack"><input type="checkbox" id="c_overtimeTrack"></label></div>
+    </div>
+    <div class="setting-row">
       <span class="setting-label">Tekrarlayan alarm ve erteleme (+5 dk)</span>
       <div class="setting-control"><label class="switch" id="sw_repeatAlarm"><input type="checkbox" id="c_repeatAlarm"></label></div>
     </div>
@@ -1622,6 +2005,10 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
     <div class="setting-row">
       <span class="setting-label">Molada 4-4-4-4 kutu nefesi rehberi</span>
       <div class="setting-control"><label class="switch" id="sw_boxBreathing"><input type="checkbox" id="c_boxBreathing"></label></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Dokunsal titreşim (mobil)</span>
+      <div class="setting-control"><label class="switch" id="sw_haptic"><input type="checkbox" id="c_haptic"></label></div>
     </div>
     <div class="setting-row">
       <span class="setting-label">Görünüm teması</span>
@@ -1653,6 +2040,12 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
     <div class="setting-row">
       <span class="setting-label">Veri yedekleme</span>
       <div class="setting-control backup-btns">
+        <select id="exportRange" class="export-range-sel" aria-label="Dışa aktarma aralığı">
+          <option value="all">Tüm Veriler</option>
+          <option value="year">Seçili Yıl</option>
+          <option value="7d">Son 7 Gün</option>
+          <option value="30d">Son 30 Gün</option>
+        </select>
         <button class="btn-ghost" id="exportJson" type="button">JSON</button>
         <button class="btn-ghost" id="exportCsv" type="button">CSV</button>
         <button class="btn-ghost" id="exportIcs" type="button">Takvim (.ics)</button>
@@ -1660,11 +2053,41 @@ body.zen-mode .zen-focus-pill{display:inline-flex}
         <input type="file" id="importFile" accept=".json,application/json" class="hidden">
       </div>
     </div>
-    <p class="tt"><b>Kısayollar:</b> Boşluk = Başlat/Durdur, R = Sıfırla, S = Atla/Bitir, Z = Zen, F = Tam Ekran, 1/2/3 = Mod seç, [ / ] = -5/+5 dk.<br>"Kapalıyken bildirim" OneSignal push izni ister (diğer alan adlarında sekme içi tarayıcı bildirimi kullanılır). <b>iPhone:</b> Safari'de Paylaş → "Ana Ekrana Ekle" ile kurun, uygulamayı ana ekrandan açıp burada "İzin Ver"e dokunun (iOS 16.4+). <b>Android:</b> Chrome'da "İzin Ver"e dokunup bildirimlere izin verin.</p>
+    <div class="setting-row">
+      <span class="setting-label">Veri sıfırlama</span>
+      <div class="setting-control">
+        <button class="btn-danger" id="resetAllBtn" type="button">Tüm Verileri Sıfırla</button>
+      </div>
+    </div>
+    <div class="reset-confirm-box hidden" id="resetConfirmBox" role="alertdialog" aria-label="Veri sıfırlama onayı">
+      <span>Tüm oturum geçmişi, görevler, şablonlar ve özel profiller silinecek. Emin misiniz?</span>
+      <div class="reset-confirm-actions">
+        <button type="button" class="btn-ghost" id="resetConfirmNo">Vazgeç</button>
+        <button type="button" class="btn-danger" id="resetConfirmYes">Evet, Sıfırla</button>
+      </div>
+    </div>
+    <p class="tt"><b>Kısayollar:</b> Boşluk = Başlat/Durdur, R = Sıfırla, S = Atla/Bitir, Z = Zen, F = Tam Ekran, 1/2/3 = Mod seç, [ / ] = -5/+5 dk, ? = Kısayollar.<br>"Kapalıyken bildirim" OneSignal push izni ister (diğer alan adlarında sekme içi tarayıcı bildirimi kullanılır). <b>iPhone:</b> Safari'de Paylaş → "Ana Ekrana Ekle" ile kurun, uygulamayı ana ekrandan açıp burada "İzin Ver"e dokunun (iOS 16.4+). <b>Android:</b> Chrome'da "İzin Ver"e dokunup bildirimlere izin verin.</p>
   </div>
 </dialog>
 
-<script src="lib/odak-core.js?v=20261202c"></script>
+<dialog id="shortcutDlg" aria-labelledby="shortcutDlgTitle">
+  <div class="dh"><b id="shortcutDlgTitle">Klavye Kısayolları</b><button id="closeShortcutDlg" aria-label="Kapat">×</button></div>
+  <div class="db">
+    <div class="shortcut-list">
+      <div class="shortcut-row"><kbd>Boşluk</kbd><span>Zamanlayıcıyı başlat / durdur</span></div>
+      <div class="shortcut-row"><kbd>R</kbd><span>Mevcut süreyi sıfırla</span></div>
+      <div class="shortcut-row"><kbd>S</kbd><span>Sonraki moda geç / Akışı kaydet</span></div>
+      <div class="shortcut-row"><kbd>Z</kbd><span>Odak (Zen) modunu aç / kapat</span></div>
+      <div class="shortcut-row"><kbd>F</kbd><span>Tam ekran modunu aç / kapat</span></div>
+      <div class="shortcut-row"><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd><span>Pomodoro / Kısa Mola / Uzun Mola</span></div>
+      <div class="shortcut-row"><kbd>[</kbd> / <kbd>]</kbd><span>Aktif süreden -5 dk / +5 dk</span></div>
+      <div class="shortcut-row"><kbd>?</kbd><span>Bu kısayol rehberini aç</span></div>
+      <div class="shortcut-row"><kbd>Esc</kbd><span>Açık pencereyi veya Zen modunu kapat</span></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="lib/odak-core.js?v=20261203c"></script>
 <script>
 const _core = window.OdakCore || {};
 const {
@@ -1686,6 +2109,30 @@ const normalizeTagColors = typeof _core.normalizeTagColors === 'function'
 const normalizeTemplates = typeof _core.normalizeTemplates === 'function'
   ? _core.normalizeTemplates
   : (list) => Array.isArray(list) ? list : [];
+const rolloverRecurringTasks = typeof _core.rolloverRecurringTasks === 'function'
+  ? _core.rolloverRecurringTasks
+  : (list) => ({ tasks: Array.isArray(list) ? list : [], changed: false });
+const normalizeCustomPresets = typeof _core.normalizeCustomPresets === 'function'
+  ? _core.normalizeCustomPresets
+  : (list) => Array.isArray(list) ? list : [];
+const normalizeSoundPresets = typeof _core.normalizeSoundPresets === 'function'
+  ? _core.normalizeSoundPresets
+  : (list) => Array.isArray(list) ? list : [];
+const normalizeRestDays = typeof _core.normalizeRestDays === 'function'
+  ? _core.normalizeRestDays
+  : (list) => Array.isArray(list) ? list : [];
+const filterLogByTag = typeof _core.filterLogByTag === 'function'
+  ? _core.filterLogByTag
+  : (log) => log || {};
+const filterLogByRange = typeof _core.filterLogByRange === 'function'
+  ? _core.filterLogByRange
+  : (log) => log || {};
+const computeWeeklyGoalProgress = typeof _core.computeWeeklyGoalProgress === 'function'
+  ? _core.computeWeeklyGoalProgress
+  : () => ({ done: 0, minutes: 0, goal: 20, pct: 0, weekStartKey: '', weekEndKey: '' });
+const computeDailyTimeline = typeof _core.computeDailyTimeline === 'function'
+  ? _core.computeDailyTimeline
+  : () => ({ startHour: 8, endHour: 23, blocks: [] });
 const computeFocusRecords = typeof _core.computeFocusRecords === 'function'
   ? _core.computeFocusRecords
   : () => ({ bestDay:null, bestStreak:0, totalPomos:0, totalMinutes:0, avgSessionMin:0, avgRating:0, totalDistractions:0, weeklyTrend:[] });
@@ -1708,6 +2155,16 @@ const computeQueueEstimate = typeof _core.computeQueueEstimate === 'function'
 const computeFlowBreakMinutes = typeof _core.computeFlowBreakMinutes === 'function'
   ? _core.computeFlowBreakMinutes
   : (sec) => Math.max(1, Math.min(30, Math.round(Math.max(1, Math.round((Number(sec) || 0) / 60)) / 5)));
+const resolveActiveTask = typeof _core.resolveActiveTask === 'function'
+  ? _core.resolveActiveTask
+  : (tasks, activeTaskId) => {
+      if (!Array.isArray(tasks) || !tasks.length) return null;
+      if (typeof activeTaskId === 'string' && activeTaskId) {
+        const exact = tasks.find((t) => t && t.id === activeTaskId && !t.done);
+        if (exact) return exact;
+      }
+      return tasks.find((t) => t && !t.done) || null;
+    };
 const computeTimerRingOffset = typeof _core.computeTimerRingOffset === 'function'
   ? _core.computeTimerRingOffset
   : ({ ratio, flowMode, circumference = 678.584 }) => {
@@ -1743,6 +2200,8 @@ let currentYear = new Date().getFullYear();
 let currentView = 'year';
 let selectedWeekStart = null;
 let selectedWeekMeta = null;
+let _selectedTrendWeekIdx = 7;
+let _analyticsTagFilter = 'ALL';
 let _addingTag = false;
 let _editingTag = null;
 let _editingTaskId = null;
@@ -1750,6 +2209,7 @@ let _todayLogOpen = false;
 let _manualFormOpen = false;
 let _mixPanelOpen = false;
 let _tplSaveOpen = false;
+let _quickTimeOpen = false;
 let _editingLogKey = null;
 let _editingLogIdx = null;
 let _reflectTarget = null;
@@ -1757,6 +2217,11 @@ let _reflectRating = 0;
 let _dragTaskId = null;
 let _alarmTimer = null;
 let _alarmLastPrevMode = 'pomo';
+let _overtimeTrackTarget = null;
+let _overtimeTicker = null;
+let _prepCountdownTimer = null;
+let _prepCountdownVal = 0;
+let _deferredInstallPrompt = null;
 let _breathStartedAt = Date.now();
 let _logRev = 0;
 let _lastFavKey = '';
@@ -1793,13 +2258,16 @@ const BREAK_HINTS=[
 // --- Storage ---
 const S={
   cfg:{...DEF},
-  t:{mode:'pomo',left:DEF.pomo*60,running:false,total:0,lastUpdate:0,endAt:null,sessionMin:null,flowMode:false,flowElapsed:0,flowStartedAt:null,distractions:0},
+  t:{mode:'pomo',left:DEF.pomo*60,running:false,total:0,lastUpdate:0,endAt:null,sessionMin:null,flowMode:false,flowElapsed:0,flowStartedAt:null},
   log:{},
   tags:[...DEFAULT_TAGS],
   tagColors:normalizeTagColors({}, DEFAULT_TAGS),
   activeTag:'Genel',
   tasks:[],
   templates:[],
+  customPresets:[],
+  soundPresets:[],
+  restDays:[],
   activeTaskId:null,
   user:null,
   onesignalId:null,
@@ -1823,18 +2291,19 @@ const S={
       else this.activeTag=this.tags[0]||'Genel';
       if(Array.isArray(d.tasks)) this.tasks=this.normalizeTasks(d.tasks);
       if(Array.isArray(d.templates)) this.templates=normalizeTemplates(d.templates);
-      if(typeof d.activeTaskId==='string' && this.tasks.some(t=>t.id===d.activeTaskId && !t.done)){
-        this.activeTaskId=d.activeTaskId;
-      }else{
-        this.activeTaskId=null;
-      }
+      if(Array.isArray(d.customPresets)) this.customPresets=normalizeCustomPresets(d.customPresets);
+      if(Array.isArray(d.soundPresets)) this.soundPresets=normalizeSoundPresets(d.soundPresets);
+      if(Array.isArray(d.restDays)) this.restDays=normalizeRestDays(d.restDays);
+      const rolled=rolloverRecurringTasks(this.tasks, new Date());
+      if(rolled.changed) this.tasks=rolled.tasks;
+      const resolvedActive = resolveActiveTask(this.tasks, typeof d.activeTaskId==='string' ? d.activeTaskId : null);
+      this.activeTaskId = resolvedActive ? resolvedActive.id : null;
       if(d.user) this.user=d.user;
       if(d.onesignalId) this.onesignalId=d.onesignalId;
     }catch(e){console.error('Load error',e)}
     this.t.mode=validMode(this.t.mode);
     this.t.flowMode=!!this.t.flowMode && this.t.mode==='pomo';
     this.t.flowElapsed=Math.max(0,Number(this.t.flowElapsed)||0);
-    this.t.distractions=Math.max(0,parseInt(this.t.distractions,10)||0);
     if(this.t.flowMode && this.t.running){
       this.t.flowStartedAt=Number(this.t.flowStartedAt)||(Date.now()-this.t.flowElapsed*1000);
     }else{
@@ -1861,7 +2330,7 @@ const S={
   save(){
     try{
       localStorage.setItem('pomo_v2',JSON.stringify({
-        cfg:this.cfg,t:this.t,log:this.log,tags:this.tags,tagColors:this.tagColors,activeTag:this.activeTag,tasks:this.tasks,templates:this.templates,activeTaskId:this.activeTaskId,user:this.user,onesignalId:this.onesignalId
+        cfg:this.cfg,t:this.t,log:this.log,tags:this.tags,tagColors:this.tagColors,activeTag:this.activeTag,tasks:this.tasks,templates:this.templates,customPresets:this.customPresets,soundPresets:this.soundPresets,restDays:this.restDays,activeTaskId:this.activeTaskId,user:this.user,onesignalId:this.onesignalId
       }));
     }catch(e){console.warn('Save error',e)}
   }
@@ -1939,6 +2408,30 @@ function renderPresets(){
   $$('.preset-btn[data-preset]').forEach(btn=>{
     btn.classList.toggle('on', !S.t.flowMode && btn.dataset.preset===curKey);
   });
+  const cpWrap=$('#customPresetWrap');
+  if(cpWrap){
+    cpWrap.innerHTML=(S.customPresets||[]).map(cp=>{
+      const key=`${cp.pomo}-${cp.short}-${cp.long}`;
+      const on=!S.t.flowMode && curKey===key;
+      return `<span class="custom-preset-chip${on?' on':''}"><button type="button" class="custom-preset-btn" data-cpreset="${escHtml(cp.id)}" title="${cp.pomo}/${cp.short}/${cp.long} dk uygula">${escHtml(cp.label)}</button><button type="button" class="custom-preset-del" data-del-cpreset="${escHtml(cp.id)}" aria-label="${escHtml(cp.label)} ön ayarını sil">×</button></span>`;
+    }).join('');
+    cpWrap.querySelectorAll('.custom-preset-btn').forEach(btn=>{
+      btn.onclick=()=>{
+        const cp=(S.customPresets||[]).find(x=>x.id===btn.dataset.cpreset);
+        if(!cp) return;
+        applyPresetTuple(cp.pomo, cp.short, cp.long);
+      };
+    });
+    cpWrap.querySelectorAll('.custom-preset-del').forEach(btn=>{
+      btn.onclick=e=>{
+        e.stopPropagation();
+        const id=btn.dataset.delCpreset;
+        S.customPresets=(S.customPresets||[]).filter(x=>x.id!==id);
+        S.save();
+        renderPresets();
+      };
+    });
+  }
   const flowBtn=$('#flowBtn');
   if(flowBtn) flowBtn.classList.toggle('on', !!S.t.flowMode);
   const fsBtn=$('#fsBtn');
@@ -1948,6 +2441,40 @@ function renderPresets(){
     const pipActive=!!((_pipWin && !_pipWin.closed) || (_pipVideo && document.pictureInPictureElement===_pipVideo) || _miniFloatOpen);
     pipBtn.classList.toggle('on', pipActive);
   }
+}
+function renderQuickTimePop(){
+  const pop=$('#quickTimePop'), chips=$('#quickTimeChips'), inp=$('#quickTimeInput');
+  if(!pop) return;
+  const open=!!(_quickTimeOpen && !S.t.running && !S.t.flowMode);
+  pop.classList.toggle('hidden', !open);
+  if(!open) return;
+  const curMin=S.cfg[S.t.mode]||25;
+  const maxM=S.t.mode==='pomo'?120:60;
+  if(inp){
+    inp.max=String(maxM);
+    if(document.activeElement!==inp) inp.value=String(curMin);
+  }
+  if(chips){
+    const presets=S.t.mode==='pomo'?[15,25,35,45,60,90]:(S.t.mode==='short'?[3,5,10,15]:[10,15,20,30]);
+    chips.innerHTML=presets.map(m=>`<button type="button" class="quick-chip${m===curMin?' on':''}" data-qmin="${m}">${m} dk</button>`).join('');
+    chips.querySelectorAll('.quick-chip').forEach(b=>{
+      b.onclick=()=>{
+        applyQuickMinutes(parseInt(b.dataset.qmin,10));
+      };
+    });
+  }
+}
+function applyQuickMinutes(mins){
+  const maxM=S.t.mode==='pomo'?120:60;
+  const v=Math.max(1, Math.min(maxM, parseInt(mins,10)||S.cfg[S.t.mode]||25));
+  S.cfg[S.t.mode]=v;
+  S.t.left=v*60;
+  S.t.sessionMin=v;
+  S.t.lastUpdate=Date.now();
+  _quickTimeOpen=false;
+  S.save();
+  render();
+  showToast(`Süre ${v} dk olarak ayarlandı`, 'ok');
 }
 function renderBreakHint(){
   const el=$('#breakHint');
@@ -2033,9 +2560,41 @@ function updateFavicon(){
     link.href=c.toDataURL('image/png');
   }catch{}
 }
-function computeStreak(){return coreComputeStreak(S.log, new Date());}
+function computeStreak(){return coreComputeStreak(S.log, new Date(), S.restDays);}
+function syncTagFromTask(taskObj){
+  if(taskObj && taskObj.tag && S.tags.includes(taskObj.tag)){
+    S.activeTag=taskObj.tag;
+  }
+}
+let _lastTaskCompletion=null;
+function handleTaskTargetCompletion(taskObj){
+  if(!taskObj) return null;
+  const est=Math.max(1, parseInt(taskObj.est,10)||1);
+  const pomos=Math.max(0, parseInt(taskObj.pomos,10)||0);
+  if(pomos<est) return null;
+  let completed=false, nextTask=null;
+  if(S.cfg.autoCompleteTask && !taskObj.done){
+    taskObj.done=true;
+    completed=true;
+    if(S.activeTaskId===taskObj.id){
+      if(S.cfg.autoNextTask!==false){
+        nextTask=S.tasks.find(x=>!x.done && x.id!==taskObj.id)||null;
+        S.activeTaskId=nextTask?nextTask.id:null;
+        if(nextTask) syncTagFromTask(nextTask);
+      }else{
+        S.activeTaskId=null;
+      }
+    }
+  }
+  return { hit: true, exact: pomos===est, completed, nextTask, title: taskObj.title };
+}
+function ensureActiveTask(){
+  const resolved=resolveActiveTask(S.tasks, S.activeTaskId);
+  S.activeTaskId=resolved ? resolved.id : null;
+  return resolved;
+}
 function getActiveTask(){
-  return S.tasks.find(t=>t.id===S.activeTaskId && !t.done) || null;
+  return ensureActiveTask();
 }
 function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=true, atDate=null, extras={}){
   const curr=S.log[key]||{n:0,sessions:[],tags:[],hours:[],tasks:[],taskIds:[],times:[],notes:[],ratings:[],distractions:[],date:key};
@@ -2082,7 +2641,11 @@ function addSessionToDay(key, minutes, tag, hour=null, taskTitle=null, linkTask=
   curr.date=key;
   delete curr.pomo;
   S.log[key]=curr;
-  if(tObj) tObj.pomos=(tObj.pomos||0)+1;
+  _lastTaskCompletion=null;
+  if(tObj){
+    tObj.pomos=(tObj.pomos||0)+1;
+    _lastTaskCompletion=handleTaskTargetCompletion(tObj);
+  }
   bumpLogRev();
   return curr;
 }
@@ -2392,6 +2955,7 @@ function renderTemplates(){
       }));
       S.tasks=[...created, ...S.tasks].slice(0,30);
       if(!S.activeTaskId && created[0]) S.activeTaskId=created[0].id;
+      ensureActiveTask();
       S.save();
       renderTasks();
       showToast(`"${tpl.name}" şablonu eklendi (${created.length} görev)`, 'ok');
@@ -2410,9 +2974,15 @@ function renderTemplates(){
 function renderTasks(){
   const list=$('#taskList');
   const head=$('#taskHead'), summary=$('#taskSummary'), clearBtn=$('#clearDoneTasks');
+  const formTagSel=$('#taskTagInput');
+  if(formTagSel && document.activeElement!==formTagSel){
+    const prev=formTagSel.value;
+    formTagSel.innerHTML='<option value="">Etiket yok</option>'+S.tags.map(tg=>`<option value="${escHtml(tg)}">${escHtml(tg)}</option>`).join('');
+    formTagSel.value=S.tags.includes(prev)?prev:'';
+  }
   if(!list) return;
   const activeEl=document.activeElement;
-  if(_editingTaskId && activeEl && (activeEl.id==='editTaskInput' || activeEl.id==='editTaskEstInput') && list.contains(activeEl)){
+  if(_editingTaskId && activeEl && (activeEl.id==='editTaskInput' || activeEl.id==='editTaskEstInput' || activeEl.id==='editTaskTagInput' || activeEl.id==='editTaskRepeatInput') && list.contains(activeEl)){
     return;
   }
   if(!S.tasks.length){
@@ -2447,21 +3017,40 @@ function renderTasks(){
     const est=Math.max(1, parseInt(t.est,10)||1);
     const pomos=Math.max(0, parseInt(t.pomos,10)||0);
     const hit=pomos>=est;
+    const hasProgress=!hit && pomos>0;
+    const rep=t.repeat==='daily'?'daily':(t.repeat==='weekly'?'weekly':'none');
+    const tg=t.tag||'';
     if(_editingTaskId===t.id){
+      const tagOpts='<option value="">Etiket yok</option>'+S.tags.map(x=>`<option value="${escHtml(x)}"${tg===x?' selected':''}>${escHtml(x)}</option>`).join('');
       return `<div class="task-item${isActive?' active':''}" data-tid="${escHtml(t.id)}">
         <div class="task-edit-row" id="editTaskRow">
           <input type="text" class="task-edit-input" id="editTaskInput" maxlength="60" value="${escHtml(t.title)}" aria-label="Görev adı">
           <input type="number" class="task-est-input" id="editTaskEstInput" min="1" max="12" value="${est}" aria-label="Tahmini pomodoro">
+          <select class="task-meta-sel" id="editTaskTagInput" aria-label="Görev etiketi">${tagOpts}</select>
+          <select class="task-meta-sel" id="editTaskRepeatInput" aria-label="Görev tekrarı">
+            <option value="none"${rep==='none'?' selected':''}>Tek</option>
+            <option value="daily"${rep==='daily'?' selected':''}>Günlük</option>
+            <option value="weekly"${rep==='weekly'?' selected':''}>Haftalık</option>
+          </select>
           <button type="button" class="task-edit-act" id="saveTaskEditBtn" aria-label="Görevi kaydet">✓</button>
           <button type="button" class="task-edit-act" id="cancelTaskEditBtn" aria-label="Düzenlemeyi iptal et">×</button>
         </div>
       </div>`;
     }
+    const metaBadges=[];
+    if(tg){
+      metaBadges.push(`<span class="task-tag-badge" title="Etiket: ${escHtml(tg)}"><span class="tag-dot" style="background:${getTagColor(tg)}"></span>${escHtml(tg)}</span>`);
+    }
+    if(rep!=='none'){
+      metaBadges.push(`<span class="task-repeat-badge" title="${rep==='daily'?'Her gün yenilenir':'Her hafta yenilenir'}">↻ ${rep==='daily'?'Günlük':'Haftalık'}</span>`);
+    }
+    const metaHtml=metaBadges.length?`<span class="task-meta-pills">${metaBadges.join('')}</span>`:'';
     return `<div class="task-item${isActive?' active':''}${t.done?' done':''}" data-tid="${escHtml(t.id)}" draggable="true">
       <span class="task-drag" title="Sürükleyip sırala" aria-hidden="true">⋮⋮</span>
       <button type="button" class="task-check" data-tact="toggle" aria-label="${escHtml(t.title)} görevini tamamla">${t.done?'✓':''}</button>
       <span class="task-title">${escHtml(t.title)}</span>
-      <span class="task-pomo${hit?' goal-hit':''}">${pomos}/${est} 🍅</span>
+      ${metaHtml}
+      <span class="task-pomo${hit?' goal-hit':(hasProgress?' has-progress':'')}" title="${isActive?'Aktif odak görevi ('+pomos+'/'+est+' pomodoro)':'Tamamlanan / hedeflenen pomodoro'}">${pomos}/${est} 🍅</span>
       <button type="button" class="task-move" data-tact="up" ${idx===0?'disabled':''} aria-label="${escHtml(t.title)} yukarı taşı" title="Yukarı taşı">↑</button>
       <button type="button" class="task-move" data-tact="down" ${idx===S.tasks.length-1?'disabled':''} aria-label="${escHtml(t.title)} aşağı taşı" title="Aşağı taşı">↓</button>
       <button type="button" class="task-edit" data-tact="edit" aria-label="${escHtml(t.title)} görevini düzenle" title="Düzenle">✎</button>
@@ -2471,6 +3060,8 @@ function renderTasks(){
   const editRow=$('#editTaskRow');
   const editInp=$('#editTaskInput');
   const editEst=$('#editTaskEstInput');
+  const editTag=$('#editTaskTagInput');
+  const editRep=$('#editTaskRepeatInput');
   const saveEditBtn=$('#saveTaskEditBtn');
   const cancelEditBtn=$('#cancelTaskEditBtn');
   if(editInp && editRow){
@@ -2488,20 +3079,27 @@ function renderTasks(){
       const val=editInp.value.trim().slice(0,60);
       const estParsed=editEst?parseInt(editEst.value,10):NaN;
       const newEst=Number.isNaN(estParsed)?null:Math.max(1,Math.min(12,estParsed));
+      const newTag=editTag?(editTag.value||'').trim().slice(0,20):'';
+      const newRep=editRep&&['none','daily','weekly'].includes(editRep.value)?editRep.value:'none';
       const item=S.tasks.find(x=>x.id===targetId);
       if(item){
         let changed=false;
         if(val && val!==item.title){item.title=val;changed=true;}
         if(newEst!==null && newEst!==item.est){item.est=newEst;changed=true;}
+        if(newTag!==(item.tag||'')){item.tag=newTag;changed=true;}
+        if(newRep!==(item.repeat||'none')){
+          item.repeat=newRep;
+          item.lastResetKey=newRep!=='none'?(item.lastResetKey||todayKey()):'';
+          changed=true;
+        }
+        if(item.id===S.activeTaskId && !item.done) syncTagFromTask(item);
         if(changed) S.save();
       }
-      renderTasks();
-      renderZenFocusPill();
-      updatePipWindow();
+      render();
     };
     if(saveEditBtn) saveEditBtn.onclick=e=>{e.stopPropagation();commitTaskEdit();};
     if(cancelEditBtn) cancelEditBtn.onclick=e=>{e.stopPropagation();cancelTaskEdit();};
-    [editInp, editEst].forEach(inp=>{
+    [editInp, editEst, editTag, editRep].forEach(inp=>{
       if(!inp) return;
       inp.onkeydown=e=>{
         if(e.key==='Enter'){e.preventDefault();commitTaskEdit();}
@@ -2580,12 +3178,16 @@ function renderTasks(){
             if(S.cfg.autoNextTask!==false){
               const nextOpen=S.tasks.find(x=>!x.done && x.id!==id);
               S.activeTaskId=nextOpen?nextOpen.id:null;
-              if(nextOpen) showToast(`Sıradaki göreve geçildi: ${nextOpen.title}`, 'ok');
+              if(nextOpen){
+                syncTagFromTask(nextOpen);
+                showToast(`Sıradaki göreve geçildi: ${nextOpen.title}`, 'ok');
+              }
             }else{
               S.activeTaskId=null;
             }
           }
           S.save();
+          renderTags();
           renderTasks();
           renderZenFocusPill();
           updatePipWindow();
@@ -2600,8 +3202,13 @@ function renderTasks(){
       }
       if(act==='del'){
         S.tasks=S.tasks.filter(x=>x.id!==id);
-        if(S.activeTaskId===id) S.activeTaskId=null;
+        if(S.activeTaskId===id){
+          S.activeTaskId=null;
+          const next=ensureActiveTask();
+          if(next) syncTagFromTask(next);
+        }
         S.save();
+        renderTags();
         renderTasks();
         renderZenFocusPill();
         updatePipWindow();
@@ -2610,8 +3217,10 @@ function renderTasks(){
       }
       const item=S.tasks.find(x=>x.id===id);
       if(item && !item.done){
-        S.activeTaskId=(S.activeTaskId===id)?null:id;
+        S.activeTaskId=id;
+        syncTagFromTask(item);
         S.save();
+        renderTags();
         renderTasks();
         renderZenFocusPill();
         updatePipWindow();
@@ -2624,7 +3233,7 @@ function renderTasks(){
 
 function renderTodayLog(){
   const box=$('#todayLogBox'), title=$('#todayLogTitle'), list=$('#todayLogList'), toggle=$('#todayLogToggle'), arrow=$('#todayLogArrow');
-  const mForm=$('#manualSessionForm'), mBtn=$('#manualSessionBtn'), mTag=$('#manualTag');
+  const mForm=$('#manualSessionForm'), mBtn=$('#manualSessionBtn'), mTag=$('#manualTag'), tlEl=$('#todayTimeline');
   if(!box || !list) return;
   box.classList.remove('hidden');
   if(mBtn) mBtn.setAttribute('aria-expanded', _manualFormOpen?'true':'false');
@@ -2640,6 +3249,7 @@ function renderTodayLog(){
     if(title) title.textContent='Bugünkü oturumlar (0)';
     if(toggle) toggle.setAttribute('aria-expanded', _todayLogOpen?'true':'false');
     if(arrow) arrow.textContent=_todayLogOpen?'▴':'▾';
+    if(tlEl){tlEl.classList.add('hidden');tlEl.innerHTML='';}
     list.classList.toggle('hidden', !_todayLogOpen);
     list.innerHTML=_todayLogOpen?'<div class="analytics-empty" style="text-align:center;padding:6px 0">Henüz kayıtlı oturum yok</div>':'';
     return;
@@ -2650,8 +3260,23 @@ function renderTodayLog(){
   if(arrow) arrow.textContent=_todayLogOpen?'▴':'▾';
   list.classList.toggle('hidden', !_todayLogOpen);
   if(!_todayLogOpen){
+    if(tlEl){tlEl.classList.add('hidden');tlEl.innerHTML='';}
     list.innerHTML='';
     return;
+  }
+  if(tlEl){
+    const tl=computeDailyTimeline(entry, S.cfg.pomo, 8, 23);
+    const visBlocks=tl.blocks.filter(b=>!b.outOfWindow);
+    const hiddenCount=tl.blocks.length-visBlocks.length;
+    const blocksHtml=visBlocks.map(b=>{
+      const tip=`${b.timeStr} · ${b.mins} dk · ${b.tag}`+(b.task?` · ${b.task}`:'');
+      return `<span class="tl-block" style="left:${b.leftPct}%;width:${b.widthPct}%;background:${getTagColor(b.tag)}" title="${escHtml(tip)}"></span>`;
+    }).join('');
+    const metaRight=hiddenCount>0?`${visBlocks.length} blok (+${hiddenCount} gece)`:`${visBlocks.length} blok`;
+    tlEl.classList.toggle('hidden', tl.blocks.length===0);
+    tlEl.innerHTML=tl.blocks.length
+      ? `<div class="tl-head"><span>Günlük Çizelge (08:00–23:00)</span><span>${metaRight}</span></div><div class="tl-track">${blocksHtml}</div><div class="tl-axis"><span>08</span><span>12</span><span>16</span><span>20</span><span>23</span></div>`
+      : '';
   }
   const items=[];
   for(let i=entry.sessions.length-1;i>=0;i--){
@@ -2714,7 +3339,8 @@ function renderTodayLog(){
 }
 
 function renderGoal(){
-  const todayCount=S.log[todayKey()]?.n||0;
+  const tk=todayKey();
+  const todayCount=S.log[tk]?.n||0;
   const goal=Math.max(1,Number(S.cfg.goal)||4);
   const pct=Math.min(100,Math.round((todayCount/goal)*100));
   const fill=$('#goalFill'), txt=$('#goalText');
@@ -2722,6 +3348,16 @@ function renderGoal(){
   if(txt){
     const streak=computeStreak();
     txt.textContent=`Bugün ${todayCount}/${goal} 🍅`+(streak>0?` · 🔥 ${streak} gün seri`:'');
+  }
+  const wFill=$('#weeklyGoalFill'), wTxt=$('#weeklyGoalText'), restBtn=$('#restDayBtn');
+  const wp=computeWeeklyGoalProgress(S.log, S.cfg.weeklyGoal||20, new Date());
+  if(wFill) wFill.style.width=wp.pct+'%';
+  if(wTxt) wTxt.textContent=`Bu hafta ${wp.done}/${wp.goal} 🍅 (${fmtMin(wp.minutes)})`;
+  if(restBtn){
+    const isRest=(S.restDays||[]).includes(tk);
+    restBtn.classList.toggle('on', isRest);
+    restBtn.setAttribute('aria-pressed', isRest?'true':'false');
+    restBtn.textContent=isRest?'❄ Seri Korundu':'❄ Seri Koru';
   }
 }
 
@@ -2734,6 +3370,46 @@ function renderAmbientUI(){
   if(mixToggle){
     mixToggle.classList.toggle('on', showMix);
     mixToggle.setAttribute('aria-expanded', showMix?'true':'false');
+  }
+  const presetBar=$('#soundPresetBar'), presetList=$('#soundPresetList'), presetForm=$('#soundPresetForm');
+  const savedSounds=Array.isArray(S.soundPresets)?S.soundPresets:[];
+  if(presetBar){
+    presetBar.classList.toggle('hidden', !showMix && savedSounds.length===0);
+  }
+  if(presetForm){
+    presetForm.classList.toggle('hidden', !showMix);
+  }
+  if(presetList){
+    presetList.innerHTML=savedSounds.map(sp=>{
+      const isCur=(S.cfg.ambient||'off')===sp.ambient && Math.abs((Number(S.cfg.ambientVol)||0)-sp.ambientVol)<0.06 && (S.cfg.ambient2||'off')===sp.ambient2 && Math.abs((Number(S.cfg.ambient2Vol)||0)-sp.ambient2Vol)<0.06;
+      const tip=`${sp.ambient||'off'} (${Math.round(sp.ambientVol*100)}%)`+(sp.ambient2&&sp.ambient2!=='off'?` + ${sp.ambient2} (${Math.round(sp.ambient2Vol*100)}%)`:'');
+      return `<span class="sound-preset-chip${isCur?' on':''}"><button type="button" class="sound-preset-apply" data-sp-apply="${escHtml(sp.id)}" title="${escHtml(tip)}">🎧 ${escHtml(sp.name)}</button><button type="button" class="sound-preset-del" data-sp-del="${escHtml(sp.id)}" aria-label="${escHtml(sp.name)} ses profilini sil">×</button></span>`;
+    }).join('');
+    presetList.querySelectorAll('.sound-preset-apply').forEach(pBtn=>{
+      pBtn.onclick=()=>{
+        const sp=(S.soundPresets||[]).find(x=>x.id===pBtn.dataset.spApply);
+        if(!sp) return;
+        S.cfg.ambient=sp.ambient||'off';
+        S.cfg.ambientVol=sp.ambientVol??0.35;
+        S.cfg.ambient2=sp.ambient2||'off';
+        S.cfg.ambient2Vol=sp.ambient2Vol??0.25;
+        if(S.cfg.ambient2 && S.cfg.ambient2!=='off') _mixPanelOpen=true;
+        S.save();
+        unlockAudio();
+        applyAmbient();
+        renderSettingsUI();
+        renderAmbientUI();
+        showToast(`"${sp.name}" ses profili uygulandı`, 'ok');
+      };
+    });
+    presetList.querySelectorAll('.sound-preset-del').forEach(dBtn=>{
+      dBtn.onclick=()=>{
+        const id=dBtn.dataset.spDel;
+        S.soundPresets=normalizeSoundPresets((S.soundPresets||[]).filter(x=>x.id!==id));
+        S.save();
+        renderAmbientUI();
+      };
+    });
   }
   if(btn){
     const v1=Number.isFinite(Number(S.cfg.ambientVol))?Number(S.cfg.ambientVol):0.35;
@@ -2757,14 +3433,6 @@ function renderZenFocusPill(){
   dot.style.background=getTagColor(tg);
   const tObj=getActiveTask();
   txt.textContent=tObj?`${tg} · ${tObj.title}`:tg;
-}
-
-function renderDistractBtn(){
-  const btn=$('#distractBtn');
-  if(!btn) return;
-  const isFocus=S.t.flowMode || S.t.mode==='pomo';
-  btn.classList.toggle('hidden', !isFocus);
-  btn.textContent=`⚡ Kesinti (${S.t.distractions||0})`;
 }
 
 function renderEndingPulse(){
@@ -2842,7 +3510,13 @@ function updateMediaSession(){
 function render(){
   const dispSec=getDisplaySeconds();
   $('#time').textContent=fmt(dispSec);
-  $('#count').textContent='#'+(S.t.total+1);
+  const countEl=$('#count');
+  if(countEl){
+    const tkNow=todayKey();
+    const tMins=(S.log[tkNow]?.sessions||[]).reduce((a,b)=>a+(Number(b)||S.cfg.pomo),0);
+    countEl.textContent='#'+S.t.total;
+    countEl.title=`Tamamlanan bugünkü oturum: ${S.t.total} (${fmtMin(tMins)})`;
+  }
   $('#go').textContent=S.t.running?'DURDUR':'BAŞLAT';
   $('#go').classList.toggle('on',S.t.running);
   if(S.t.flowMode){
@@ -2868,12 +3542,12 @@ function render(){
   if(todayBtn) todayBtn.classList.toggle('hidden', currentYear===new Date().getFullYear());
   updateTitle();
   renderPresets();
+  renderQuickTimePop();
   renderTimerProgress();
   renderEndingPulse();
   renderCycleMeta();
   renderBreakHint();
   renderBoxBreathing();
-  renderDistractBtn();
   renderZenFocusPill();
   renderSessionReflect();
   updateFavicon();
@@ -2919,7 +3593,7 @@ function renderAuth(){
 
 function renderSettingsUI(){
   const active=document.activeElement;
-  ['pomo','short','long','every','goal'].forEach(k=>{
+  ['pomo','short','long','every','goal','weeklyGoal'].forEach(k=>{
     const el=$('#c_'+k);
     if(el && el!==active) el.value=S.cfg[k];
   });
@@ -2942,9 +3616,13 @@ function renderSettingsUI(){
   updateSwitch('pauseAmbientOnBreak', S.cfg.pauseAmbientOnBreak);
   updateSwitch('ringMode', S.cfg.ringMode!==false);
   updateSwitch('autoNextTask', S.cfg.autoNextTask!==false);
+  updateSwitch('autoCompleteTask', !!S.cfg.autoCompleteTask);
+  updateSwitch('prepCountdown', !!S.cfg.prepCountdown);
+  updateSwitch('overtimeTrack', !!S.cfg.overtimeTrack);
   updateSwitch('repeatAlarm', !!S.cfg.repeatAlarm);
   updateSwitch('last10Pulse', S.cfg.last10Pulse!==false);
   updateSwitch('boxBreathing', !!S.cfg.boxBreathing);
+  updateSwitch('haptic', S.cfg.haptic!==false);
   const pushLbl=$('#pushLabel');
   if(pushLbl){
     pushLbl.textContent=osDomainMismatch?'Tarayıcı bildirimi (Sekme açıkken)':'Kapalıyken bildirim (OneSignal)';
@@ -2963,10 +3641,16 @@ function updateSwitch(id, value){
 }
 
 // --- Year View ---
-function dayPomodoroDuration(count, dateObj=null){
+function getAnalyticsLog(){
+  if(_analyticsTagFilter && _analyticsTagFilter!=='ALL' && !S.tags.includes(_analyticsTagFilter)){
+    _analyticsTagFilter='ALL';
+  }
+  return (_analyticsTagFilter && _analyticsTagFilter!=='ALL') ? filterLogByTag(S.log, _analyticsTagFilter) : S.log;
+}
+function dayPomodoroDuration(count, dateObj=null, logObj=S.log){
   if(dateObj){
     const key = localKey(dateObj);
-    const entry = S.log[key];
+    const entry = logObj && logObj[key];
     if(entry){
       if(Array.isArray(entry.sessions)){
         return entry.sessions.reduce((acc, cur) => acc + (Number(cur) || 0), 0);
@@ -2979,7 +3663,27 @@ function dayPomodoroDuration(count, dateObj=null){
   return count * S.cfg.pomo;
 }
 
-function renderYearHeatmap(today){
+function renderAnalyticsTagFilter(){
+  const bar=$('#analyticsTagFilter');
+  if(!bar) return;
+  const chips=[`<button type="button" class="afilter-btn${_analyticsTagFilter==='ALL'?' on':''}" data-af="ALL">Tümü</button>`];
+  S.tags.forEach(tg=>{
+    const on=_analyticsTagFilter===tg;
+    chips.push(`<button type="button" class="afilter-btn${on?' on':''}" data-af="${escHtml(tg)}"><span class="tag-dot" style="background:${getTagColor(tg)}"></span>${escHtml(tg)}</button>`);
+  });
+  bar.innerHTML=chips.join('');
+  bar.querySelectorAll('.afilter-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      const next=btn.dataset.af||'ALL';
+      if(next===_analyticsTagFilter) return;
+      _analyticsTagFilter=next;
+      _lastYearSig='';
+      renderYearView();
+    };
+  });
+}
+
+function renderYearHeatmap(today, aLog=getAnalyticsLog()){
   const wrap=$('#yearHeatmap');
   if(!wrap) return;
   const prevScroll=wrap.querySelector('.heatmap-scroll')?.scrollLeft ?? null;
@@ -2988,6 +3692,7 @@ function renderYearHeatmap(today){
   const yEnd=new Date(currentYear,11,31);
   const startMon=startOfWeek(yStart);
   const todayK=localKey(today);
+  const restSet=new Set(S.restDays||[]);
   let cells='';
   for(let d=new Date(startMon); d<=yEnd || d.getDay()!==1; d=addDays(d,1)){
     if(d<yStart || d>yEnd){
@@ -2995,9 +3700,10 @@ function renderYearHeatmap(today){
       continue;
     }
     const k=localKey(d);
-    const e=S.log[k];
+    const e=aLog[k];
     const cnt=e?.n||0;
-    const mins=cnt?dayPomodoroDuration(cnt,d):0;
+    const mins=cnt?dayPomodoroDuration(cnt,d,aLog):0;
+    const isRest=restSet.has(k);
     let lv=0;
     if(cnt>0){
       if(cnt>=Math.ceil(goal*1.5)) lv=4;
@@ -3005,12 +3711,13 @@ function renderYearHeatmap(today){
       else if(cnt>=Math.max(2,Math.ceil(goal*0.5))) lv=2;
       else lv=1;
     }
-    const label=`${d.getDate()} ${MONTHS[d.getMonth()]} ${DAYSF[d.getDay()]}: ${cnt} 🍅 (${fmtMin(mins)})`;
-    cells+=`<button type="button" class="heatmap-cell${k===todayK?' today':''}" data-lv="${lv}" data-key="${k}" data-month="${d.getMonth()}" title="${label}" aria-label="${label}"></button>`;
+    const label=`${d.getDate()} ${MONTHS[d.getMonth()]} ${DAYSF[d.getDay()]}: ${cnt} 🍅 (${fmtMin(mins)})`+(isRest?' · Tatil (Seri Koruma)':'');
+    cells+=`<button type="button" class="heatmap-cell${k===todayK?' today':''}${isRest?' rest-day':''}" data-lv="${lv}" data-key="${k}" data-month="${d.getMonth()}" title="${label}" aria-label="${label}"></button>`;
   }
+  const filterTagBadge=_analyticsTagFilter&&_analyticsTagFilter!=='ALL'?` · ${escHtml(_analyticsTagFilter)}`:'';
   wrap.innerHTML=`
     <div class="heatmap-head">
-      <span>${currentYear} Aktivite Haritası</span>
+      <span>${currentYear} Aktivite Haritası${filterTagBadge}</span>
       <span class="heatmap-legend">Az <span class="heatmap-cell" data-lv="0"></span><span class="heatmap-cell" data-lv="1"></span><span class="heatmap-cell" data-lv="2"></span><span class="heatmap-cell" data-lv="3"></span><span class="heatmap-cell" data-lv="4"></span> Çok</span>
     </div>
     <div class="heatmap-scroll"><div class="heatmap-grid">${cells}</div></div>
@@ -3051,7 +3758,7 @@ async function copyFocusSummary(){
   const todayE=S.log[tk];
   const tCount=todayE?.n||0;
   const tMin=dayPomodoroDuration(tCount, todayDate());
-  const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date());
+  const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date(), { restDays: S.restDays });
   const streak=computeStreak();
   const txt=[
     `🍅 Odak Raporum (${tk})`,
@@ -3093,7 +3800,7 @@ function downloadSummaryCard(){
     const todayE=S.log[tk];
     const tCount=todayE?.n||0;
     const tMin=dayPomodoroDuration(tCount, todayDate());
-    const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date());
+    const rec=computeFocusRecords(S.log, S.cfg.pomo, new Date(), { restDays: S.restDays });
     const streak=computeStreak();
 
     ctx.fillStyle='#ffffff';
@@ -3139,29 +3846,37 @@ function downloadSummaryCard(){
   }
 }
 
-function renderYearAnalytics(today){
+function renderYearAnalytics(today, aLog=getAnalyticsLog()){
   const el=$('#yearAnalytics');
   if(!el) return;
   const tagCounts={}, tagMins={};
   const hourCounts=Array(24).fill(0);
   const yStart=new Date(currentYear,0,1), yEnd=new Date(currentYear,11,31);
   for(let d=new Date(yStart); d<=yEnd; d=addDays(d,1)){
-    const e=S.log[localKey(d)];
-    if(!e||!e.n) continue;
-    (e.sessions||[]).forEach((min, i)=>{
-      const tg=(e.tags&&e.tags[i])||'Genel';
-      tagCounts[tg]=(tagCounts[tg]||0)+1;
-      tagMins[tg]=(tagMins[tg]||0)+(Number(min)||S.cfg.pomo);
-      const h=Array.isArray(e.hours)?e.hours[i]:null;
-      if(Number.isInteger(h)&&h>=0&&h<=23) hourCounts[h]++;
-    });
+    const k=localKey(d);
+    const e=S.log[k];
+    if(e&&e.n){
+      (e.sessions||[]).forEach((min, i)=>{
+        const tg=(e.tags&&e.tags[i])||'Genel';
+        tagCounts[tg]=(tagCounts[tg]||0)+1;
+        tagMins[tg]=(tagMins[tg]||0)+(Number(min)||S.cfg.pomo);
+      });
+    }
+    const ae=aLog[k];
+    if(ae&&ae.n){
+      (ae.sessions||[]).forEach((_, i)=>{
+        const h=Array.isArray(ae.hours)?ae.hours[i]:null;
+        if(Number.isInteger(h)&&h>=0&&h<=23) hourCounts[h]++;
+      });
+    }
   }
   const tagEntries=Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const maxTag=tagEntries.length?tagEntries[0][1]:1;
   const tagHtml=tagEntries.length
     ? `<div class="tag-bars">${tagEntries.map(([tg,cnt])=>{
         const col=getTagColor(tg);
-        return `<div class="tag-bar-row"><span class="tag-bar-name" title="${escHtml(tg)}"><span class="tag-dot" style="background:${col};margin-right:6px"></span>${escHtml(tg)}</span><div class="tag-bar-track"><div class="tag-bar-fill" style="width:${Math.round((cnt/maxTag)*100)}%;background:linear-gradient(90deg,rgba(255,255,255,.78),${col})"></div></div><span class="tag-bar-val">${cnt} 🍅 · ${fmtMin(tagMins[tg])}</span></div>`;
+        const on=_analyticsTagFilter===tg;
+        return `<button type="button" class="tag-bar-row${on?' on':''}" data-af="${escHtml(tg)}" title="${escHtml(tg)} filtresini aç/kapat"><span class="tag-bar-name"><span class="tag-dot" style="background:${col};margin-right:6px"></span>${escHtml(tg)}</span><div class="tag-bar-track"><div class="tag-bar-fill" style="width:${Math.round((cnt/maxTag)*100)}%;background:linear-gradient(90deg,rgba(255,255,255,.78),${col})"></div></div><span class="tag-bar-val">${cnt} 🍅 · ${fmtMin(tagMins[tg])}</span></button>`;
       }).join('')}</div>`
     : `<div class="analytics-empty">Henüz etiket verisi yok</div>`;
 
@@ -3175,32 +3890,114 @@ function renderYearAnalytics(today){
       }).join('')}</div><div class="hour-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23 · En yoğun: ${String(peakHour).padStart(2,'0')}:00</span></div>`
     : `<div class="analytics-empty">Yeni oturumlar tamamlandıkça verimli saatlerin burada görünür</div>`;
 
-  const rec=computeFocusRecords(S.log, S.cfg.pomo, today);
-  const trendMax=Math.max(1, ...(rec.weeklyTrend||[]).map(w=>w.minutes||0));
-  const hasTrend=(rec.weeklyTrend||[]).some(w=>w.minutes>0);
-  const trendHtml=hasTrend
-    ? `<div class="trend-bars">${rec.weeklyTrend.map(w=>{
-        const pct=w.minutes?Math.max(8,Math.round((w.minutes/trendMax)*100)):6;
-        return `<div class="trend-col" title="${escHtml(w.label)}: ${w.pomos} 🍅 (${fmtMin(w.minutes)})"><span class="trend-val">${w.pomos||''}</span><div class="trend-fill" style="height:${pct}%"></div><span class="trend-lbl">${escHtml(w.label)}</span></div>`;
+  const rec=computeFocusRecords(S.log, S.cfg.pomo, today, { tagFilter: _analyticsTagFilter, restDays: S.restDays });
+  const trendWeeks=Array.isArray(rec.weeklyTrend)?rec.weeklyTrend:[];
+  const trendMax=Math.max(1, ...trendWeeks.map(w=>w.minutes||0));
+  const hasTrend=trendWeeks.some(w=>w.minutes>0);
+  const trendTotalPomos=trendWeeks.reduce((a,w)=>a+(w.pomos||0),0);
+  const trendTotalMins=trendWeeks.reduce((a,w)=>a+(w.minutes||0),0);
+  const activeWeeks=trendWeeks.filter(w=>w.minutes>0).length;
+  const avgWeekMin=activeWeeks?Math.round(trendTotalMins/activeWeeks):0;
+  const selWeekIdx=trendWeeks.length?Math.max(0,Math.min(trendWeeks.length-1,_selectedTrendWeekIdx)):0;
+  const selWeek=trendWeeks[selWeekIdx]||null;
+  const todayStr=localKey(today);
+  const restSet=new Set(S.restDays||[]);
+  const trendMeta=hasTrend
+    ? `${trendTotalPomos} 🍅 · ort. ${fmtMin(avgWeekMin)}/hf`
+    : '8 hafta · günlük takip';
+
+  const colsHtml=trendWeeks.length
+    ? `<div class="trend-bars" role="group" aria-label="Son 8 hafta odak sütunları">${trendWeeks.map((w,idx)=>{
+        const pct=w.minutes>0?Math.max(12,Math.round((w.minutes/trendMax)*100)):0;
+        const isPeak=hasTrend && w.minutes===trendMax && w.minutes>0;
+        const isSel=idx===selWeekIdx;
+        const days=Array.isArray(w.days)?w.days:[];
+        const dotsHtml=days.length
+          ? `<div class="trend-day-dots" aria-hidden="true">${days.map(d=>`<span class="trend-day-dot${d.pomos>0?' on':''}"></span>`).join('')}</div>`
+          : '';
+        const lblText=w.isCurrent?'Bu Hf':w.label;
+        const rangeTxt=w.rangeLabel||w.label;
+        const tip=`${rangeTxt}: ${w.pomos} 🍅 (${fmtMin(w.minutes)}) · ${w.activeDays||0}/7 gün aktif`;
+        return `<button type="button" class="trend-col${isPeak?' peak':''}${w.isCurrent?' current':''}${isSel?' selected':''}" data-widx="${idx}" aria-pressed="${isSel?'true':'false'}" title="${escHtml(tip)}">
+          <span class="trend-val${w.pomos>0?' has':''}">${w.pomos||'0'}</span>
+          <div class="trend-track"><div class="trend-fill" style="height:${pct}%"></div></div>
+          ${dotsHtml}
+          <span class="trend-lbl">${escHtml(lblText)}</span>
+        </button>`;
       }).join('')}</div>`
-    : `<div class="analytics-empty">Haftalık ilerlemen son 8 hafta için burada toplanır</div>`;
+    : '';
+
+  let daysPanelHtml='';
+  if(selWeek && Array.isArray(selWeek.days) && selWeek.days.length){
+    const dayMax=Math.max(1,...selWeek.days.map(d=>d.minutes||0));
+    const weekTitle=selWeek.isCurrent?'Bu Hafta':`${selWeek.rangeLabel||selWeek.label}`;
+    const weekStat=`${selWeek.activeDays||0}/7 gün · ${selWeek.pomos||0} 🍅`+(selWeek.minutes?` (${fmtMin(selWeek.minutes)})`:'');
+    daysPanelHtml=`
+      <div class="trend-days-panel">
+        <div class="trend-days-head">
+          <span>${escHtml(weekTitle)}${selWeek.isCurrent&&selWeek.rangeLabel?` (${escHtml(selWeek.rangeLabel)})`:''}</span>
+          <b>${escHtml(weekStat)}</b>
+        </div>
+        <div class="trend-days-grid">
+          ${selWeek.days.map(d=>{
+            const isToday=d.key===todayStr;
+            const isAct=d.pomos>0;
+            const isRest=restSet.has(d.key);
+            const dPct=d.minutes>0?Math.max(18,Math.round((d.minutes/dayMax)*100)):0;
+            const dTip=`${d.dayNum} ${d.dayName}: ${d.pomos} 🍅 (${fmtMin(d.minutes)})`+(isRest?' · Tatil (Seri Koruma)':' · Düzenlemek için tıklayın');
+            return `<button type="button" class="trend-day-cell${isToday?' today':''}${isAct?' active':''}${isRest?' rest-day':''}" data-daykey="${d.key}" title="${escHtml(dTip)}" aria-label="${escHtml(dTip)}">
+              <span class="trend-day-name">${escHtml(d.dayName)}</span>
+              <span class="trend-day-num">${d.dayNum}</span>
+              <div class="trend-day-bar"><span style="height:${dPct}%"></span></div>
+              <span class="trend-day-val">${d.pomos?`${d.pomos}🍅`:(isRest?'❄':'—')}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+  const trendHtml=`${colsHtml}${daysPanelHtml}${hasTrend?'':'<div class="trend-empty-hint">Oturum tamamladıkça sütunlar ve günlük dağılım burada dolar</div>'}`;
 
   const bestDayText=rec.bestDay?`${rec.bestDay.pomos} 🍅 · ${fmtMin(rec.bestDay.minutes)}`:'—';
   const bestDaySub=rec.bestDay?`En Verimli Gün (${rec.bestDay.date})`:'En Verimli Gün';
   const avgText=rec.avgSessionMin?`${rec.avgSessionMin} dk`+(rec.avgRating?` · ★${rec.avgRating}`:''):'—';
-  const distText=String(rec.totalDistractions||0);
+  const totalText=rec.totalPomos?`${rec.totalPomos} 🍅 · ${fmtMin(rec.totalMinutes)}`:'—';
+  const filterTitleSuffix=_analyticsTagFilter&&_analyticsTagFilter!=='ALL'?` · ${escHtml(_analyticsTagFilter)}`:'';
+  const wpGoal=computeWeeklyGoalProgress(aLog, S.cfg.weeklyGoal||20, today);
+  const wDays=Array.isArray(rec.weekdayProfile)?rec.weekdayProfile:[];
+  const wDayMax=Math.max(1, ...wDays.map(w=>w.minutes||0));
+  const topWText=rec.topWeekday?`En güçlü: ${rec.topWeekday.label} (${rec.topWeekday.pomos} 🍅)`:'Henüz ritim yok';
+  const weekdayBarsHtml=wDays.map(w=>{
+    const pct=w.minutes>0?Math.max(14, Math.round((w.minutes/wDayMax)*100)):0;
+    const isPeak=!!(rec.topWeekday && w.label===rec.topWeekday.label && w.minutes>0);
+    const tip=`${w.label}: ${w.pomos} 🍅 (${fmtMin(w.minutes)})`;
+    return `<div class="weekday-col${isPeak?' peak':''}" title="${escHtml(tip)}"><div class="weekday-track"><div class="weekday-fill" style="height:${pct}%"></div></div><span class="weekday-lbl">${escHtml(w.label)}</span></div>`;
+  }).join('');
 
   el.innerHTML=`
     <div class="analytics-card"><div class="analytics-title">Etiket Dağılımı (${currentYear})</div>${tagHtml}</div>
-    <div class="analytics-card"><div class="analytics-title">En Verimli Saatler</div>${hourHtml}</div>
-    <div class="analytics-card"><div class="analytics-title">Son 8 Hafta Trendi</div>${trendHtml}</div>
-    <div class="analytics-card">
-      <div class="analytics-title">Odak Rekorları & Özet</div>
+    <div class="analytics-card"><div class="analytics-title">En Verimli Saatler${filterTitleSuffix}</div>${hourHtml}</div>
+    <div class="analytics-card trend-card"><div class="trend-head"><div class="analytics-title" style="margin-bottom:0">Son 8 Hafta Trendi${filterTitleSuffix}</div><span class="trend-summary-meta">${escHtml(trendMeta)}</span></div>${trendHtml}</div>
+    <div class="analytics-card records-card-wrap">
+      <div class="analytics-title">Odak Rekorları & Özet${filterTitleSuffix}</div>
       <div class="records-grid">
         <div class="record-card"><b>${bestDayText}</b><span>${bestDaySub}</span></div>
         <div class="record-card"><b>${rec.bestStreak} gün</b><span>En Uzun Seri</span></div>
         <div class="record-card"><b>${avgText}</b><span>Ort. Oturum / Verim</span></div>
-        <div class="record-card"><b>${distText}</b><span>Toplam Kesinti</span></div>
+        <div class="record-card"><b>${totalText}</b><span>Toplam Odak (${rec.activeDaysTotal||0} gün)</span></div>
+      </div>
+      <div class="records-insights">
+        <div class="insight-mini">
+          <div class="insight-mini-head"><span>Son 30 Gün Tutarlılık</span><b>${rec.activeDaysLast30||0}/30 · %${rec.consistencyPct||0}</b></div>
+          <div class="insight-mini-track"><div class="insight-mini-fill warm" style="width:${rec.consistencyPct||0}%"></div></div>
+        </div>
+        <div class="insight-mini">
+          <div class="insight-mini-head"><span>Haftalık Hedef</span><b>${wpGoal.done}/${wpGoal.goal} · %${wpGoal.pct}</b></div>
+          <div class="insight-mini-track"><div class="insight-mini-fill" style="width:${wpGoal.pct}%"></div></div>
+        </div>
+      </div>
+      <div class="weekday-box">
+        <div class="weekday-head"><span>Haftanın Günleri Ritmi</span><span>${escHtml(topWText)}</span></div>
+        <div class="weekday-bars">${weekdayBarsHtml}</div>
       </div>
       <div class="share-actions">
         <button type="button" class="share-btn" id="copySummaryBtn">📋 Özeti Kopyala</button>
@@ -3208,6 +4005,29 @@ function renderYearAnalytics(today){
       </div>
     </div>
   `;
+  el.querySelectorAll('.tag-bar-row[data-af]').forEach(btn=>{
+    btn.onclick=()=>{
+      const tg=btn.dataset.af||'ALL';
+      _analyticsTagFilter=(_analyticsTagFilter===tg)?'ALL':tg;
+      _lastYearSig='';
+      renderYearView();
+    };
+  });
+  el.querySelectorAll('.trend-col[data-widx]').forEach(btn=>{
+    btn.onclick=()=>{
+      const idx=parseInt(btn.dataset.widx,10);
+      if(!Number.isNaN(idx)){
+        _selectedTrendWeekIdx=idx;
+        renderYearAnalytics(new Date(), getAnalyticsLog());
+      }
+    };
+  });
+  el.querySelectorAll('.trend-day-cell[data-daykey]').forEach(btn=>{
+    btn.onclick=e=>{
+      e.stopPropagation();
+      if(btn.dataset.daykey) showDayMenu(btn, btn.dataset.daykey);
+    };
+  });
   const cpBtn=$('#copySummaryBtn'), dlBtn=$('#downloadCardBtn');
   if(cpBtn) cpBtn.onclick=copyFocusSummary;
   if(dlBtn) dlBtn.onclick=downloadSummaryCard;
@@ -3219,8 +4039,8 @@ function renderYearAnalytics(today){
     const prevStart=addDays(thisStart,-7);
     let thisW=0, prevW=0;
     for(let i=0;i<7;i++){
-      thisW+=S.log[localKey(addDays(thisStart,i))]?.n||0;
-      prevW+=S.log[localKey(addDays(prevStart,i))]?.n||0;
+      thisW+=aLog[localKey(addDays(thisStart,i))]?.n||0;
+      prevW+=aLog[localKey(addDays(prevStart,i))]?.n||0;
     }
     if(prevW===0&&thisW===0) deltaEl.textContent='—';
     else if(prevW===0) deltaEl.textContent=`+${thisW} 🍅`;
@@ -3233,9 +4053,12 @@ function renderYearAnalytics(today){
 
 function renderYearView(){
   const grid=$('#monthsGrid');
-  const sig=JSON.stringify([currentYear, todayKey(), S.cfg.goal, S.cfg.pomo, S.cfg.weekMode, _logRev, S.tagColors]);
+  const sig=JSON.stringify([currentYear, todayKey(), S.cfg.goal, S.cfg.weeklyGoal, S.cfg.pomo, S.cfg.weekMode, _logRev, S.tagColors, S.tags, _analyticsTagFilter, S.restDays]);
   if(sig===_lastYearSig && grid && grid.children.length>0) return;
   _lastYearSig=sig;
+
+  renderAnalyticsTagFilter();
+  const aLog=getAnalyticsLog();
 
   $('#yearDisplay').textContent = currentYear;
   const modeBtn=$('#weekModeBtn');
@@ -3246,8 +4069,8 @@ function renderYearView(){
   let yearPomo=0, yearMin=0, yearDays=0;
   const yStart=new Date(currentYear,0,1), yEnd=new Date(currentYear,11,31,23,59,59);
   for(let d=new Date(yStart); d<=yEnd; d=addDays(d,1)){
-    const e=S.log[localKey(d)];
-    if(e?.n>0){yearPomo+=e.n; yearMin+=dayPomodoroDuration(e.n, d); yearDays++;}
+    const e=aLog[localKey(d)];
+    if(e?.n>0){yearPomo+=e.n; yearMin+=dayPomodoroDuration(e.n, d, aLog); yearDays++;}
   }
   $('#sYearPomo').textContent=yearPomo;
   $('#sYearMin').textContent=fmtMin(yearMin);
@@ -3256,8 +4079,8 @@ function renderYearView(){
   if(streakEl) streakEl.textContent=computeStreak()+' gün';
 
   const today=todayDate();
-  renderYearHeatmap(today);
-  renderYearAnalytics(today);
+  renderYearHeatmap(today, aLog);
+  renderYearAnalytics(today, aLog);
   const weekMode=S.cfg.weekMode||'fixed';
   let html='';
 
@@ -3268,8 +4091,8 @@ function renderYearView(){
 
     let mPomo=0, mMin=0;
     for(let d=new Date(mStart); d<=mEnd; d=addDays(d,1)){
-      const e=S.log[localKey(d)];
-      if(e?.n>0){mPomo+=e.n; mMin+=dayPomodoroDuration(e.n, d);}
+      const e=aLog[localKey(d)];
+      if(e?.n>0){mPomo+=e.n; mMin+=dayPomodoroDuration(e.n, d, aLog);}
     }
 
     const weeks=getMonthWeeks(currentYear,m,weekMode);
@@ -3281,7 +4104,7 @@ function renderYearView(){
 
       let wPomo=0;
       for(let d=new Date(wStart); d<=wEnd; d=addDays(d,1)){
-        const e=S.log[localKey(d)];
+        const e=aLog[localKey(d)];
         if(e?.n>0){wPomo+=e.n;}
       }
 
@@ -3435,6 +4258,7 @@ function showDayMenu(bar, key){
   const dateLabel=`${dateObj.getDate()} ${MONTHS[dateObj.getMonth()]} ${DAYSF[dateObj.getDay()]}`;
   const mins=dayPomodoroDuration(entry.n||0, dateObj);
 
+  const isRestDay = (S.restDays || []).includes(key);
   const menu = document.createElement('div');
   menu.className = 'day-menu shown';
   menu.innerHTML = `
@@ -3445,6 +4269,7 @@ function showDayMenu(bar, key){
     <button type="button" data-act="reset">Hepsini Sıfırla</button>
     <button type="button" data-act="inc">+1 Pomodoro</button>
     <button type="button" data-act="dec">-1 Pomodoro</button>
+    <button type="button" data-act="rest">${isRestDay ? '❄ Tatil İşaretini Kaldır' : '❄ Tatil Günü (Seri Koru)'}</button>
     <div class="day-menu-custom">
       <input type="number" min="1" max="240" value="${S.cfg.pomo}" id="dayMenuCustomMin" aria-label="Özel oturum süresi">
       <button type="button" data-act="customAdd">+ Süre Ekle</button>
@@ -3488,6 +4313,12 @@ function showDayMenu(bar, key){
     } else if(act === 'dec'){
       const {curr, prev}=removeLastSessionFromDay(key);
       if(key===todayKey() && curr.n < prev){S.t.total=Math.max(0,S.t.total-1);}
+    } else if(act === 'rest'){
+      const list=Array.isArray(S.restDays)?[...S.restDays]:[];
+      const has=list.includes(key);
+      S.restDays=normalizeRestDays(has?list.filter(x=>x!==key):[...list, key]);
+      bumpLogRev();
+      showToast(has ? 'Tatil günü işareti kaldırıldı' : 'Tatil günü eklendi (seri korunur)', 'ok');
     } else if(act === 'reset'){
       reconcileRemovedDayTasks(key);
       delete S.log[key];
@@ -3587,20 +4418,80 @@ async function releaseWakeLock(){
   wakeLock=null;
 }
 
+function triggerHaptic(pattern=12){
+  if(S.cfg.haptic===false) return;
+  try{if(navigator.vibrate) navigator.vibrate(pattern);}catch{}
+}
+let _tickWorker=null;
+function startTimerWorker(){
+  if(_tickWorker || typeof Worker==='undefined' || typeof Blob==='undefined') return;
+  try{
+    const blob=new Blob(["let id=null;self.onmessage=(e)=>{if(e.data==='start'){if(!id)id=setInterval(()=>self.postMessage('tick'),250);}else if(e.data==='stop'){clearInterval(id);id=null;}};"],{type:'application/javascript'});
+    const url=URL.createObjectURL(blob);
+    _tickWorker=new Worker(url);
+    URL.revokeObjectURL(url);
+    _tickWorker.onmessage=()=>{if(S.t.running) tick();};
+    _tickWorker.onerror=()=>{stopTimerWorker();};
+    _tickWorker.postMessage('start');
+  }catch{
+    _tickWorker=null;
+  }
+}
+function stopTimerWorker(){
+  if(_tickWorker){
+    try{_tickWorker.postMessage('stop');_tickWorker.terminate();}catch{}
+    _tickWorker=null;
+  }
+}
+function cancelPrepCountdown(){
+  if(_prepCountdownTimer){
+    clearInterval(_prepCountdownTimer);
+    _prepCountdownTimer=null;
+  }
+  _prepCountdownVal=0;
+  const ov=$('#prepOverlay');
+  if(ov) ov.classList.add('hidden');
+}
+
 function stopAlarmRepeat(){
   if(_alarmTimer){
     clearInterval(_alarmTimer);
     _alarmTimer=null;
   }
+  if(_overtimeTicker){
+    clearInterval(_overtimeTicker);
+    _overtimeTicker=null;
+  }
+  _overtimeTrackTarget=null;
+  const otBtn=$('#alarmOvertimeBtn');
+  if(otBtn) otBtn.classList.add('hidden');
   const banner=$('#alarmBanner');
   if(banner) banner.classList.add('hidden');
 }
-function triggerAlarmRepeat(msg, prevMode='pomo'){
-  stopAlarmRepeat();
+function updateOvertimeBannerUI(){
+  const otBtn=$('#alarmOvertimeBtn'), txt=$('#alarmBannerText');
+  if(!_overtimeTrackTarget || !otBtn) return;
+  const elapsedSec=Math.max(0, Math.floor((Date.now()-_overtimeTrackTarget.endedAt)/1000));
+  const extraMin=Math.floor(elapsedSec/60)-(_overtimeTrackTarget.addedMin||0);
+  if(txt){
+    txt.textContent=`Odak süresi doldu! (Fazla odak: +${fmt(elapsedSec)})`;
+  }
+  otBtn.classList.remove('hidden');
+  if(extraMin>=1){
+    otBtn.textContent=`+${extraMin} dk Fazla Odak Ekle`;
+    otBtn.disabled=false;
+  }else{
+    otBtn.textContent=`Fazla Odak (+${fmt(elapsedSec)})`;
+    otBtn.disabled=true;
+  }
+}
+function triggerAlarmRepeat(msg, prevMode='pomo', showBanner=true){
+  if(_alarmTimer){ clearInterval(_alarmTimer); _alarmTimer=null; }
   _alarmLastPrevMode=prevMode||'pomo';
   const banner=$('#alarmBanner'), txt=$('#alarmBannerText');
   if(txt) txt.textContent=msg||'Süre doldu!';
-  if(banner) banner.classList.remove('hidden');
+  if(banner && showBanner) banner.classList.remove('hidden');
+  if(!S.cfg.repeatAlarm) return;
   let count=0;
   _alarmTimer=setInterval(()=>{
     count++;
@@ -3615,7 +4506,10 @@ function triggerAlarmRepeat(msg, prevMode='pomo'){
 
 let _lastUiSec=null;
 function setMode(m,reset=true){
+  cancelPrepCountdown();
   stopAlarmRepeat();
+  stopTimerWorker();
+  _quickTimeOpen=false;
   pushSeq++;
   cancelScheduledPush();
   S.t.flowMode=false;
@@ -3645,6 +4539,11 @@ function checkMidnightRollover(){
   if(tk!==_lastSeenDayKey){
     _lastSeenDayKey=tk;
     S.t.total=S.log[tk]?.n||0;
+    const rolled=rolloverRecurringTasks(S.tasks, new Date());
+    if(rolled.changed){
+      S.tasks=rolled.tasks;
+      ensureActiveTask();
+    }
     S.save();
     render();
   }
@@ -3718,7 +4617,7 @@ function tick(){
 function completeCycle(){
   const endedAt=S.t.endAt;
   if(endedAt&&S.t.lastCompletedEndAt===endedAt){ // aynı bitiş iki kez işlenmesin
-    S.t.running=false;S.t.endAt=null;S.save();render();
+    S.t.running=false;S.t.endAt=null;stopTimerWorker();S.save();render();
     return;
   }
   if(endedAt) S.t.lastCompletedEndAt=endedAt;
@@ -3728,17 +4627,16 @@ function completeCycle(){
   const isStale=expiredAgoMs > 2 * 3600 * 1000;
   const prevMode=S.t.mode;
   const isPomo = prevMode==='pomo';
-  const sessionDist=S.t.distractions||0;
   S.t.running=false;
   S.t.endAt=null;
   _lastTickSec=null;
   _lastUiSec=null;
   clearTimeout(endTimer);endTimer=null;
+  stopTimerWorker();
   if(isStale){
     S.t.left=dur(S.t.mode);
     S.t.sessionMin=S.cfg[S.t.mode];
     S.t.total=S.log[todayKey()]?.n||0;
-    S.t.distractions=0;
     S.t.osNotifId=null;
     S.t.lastUpdate=Date.now();
     releaseWakeLock();
@@ -3751,15 +4649,19 @@ function completeCycle(){
   const targetKey=localKey(targetDate);
   let reachedGoal=false;
   let taskTargetHit=null;
+  let completedSessionIdx=null;
   if(isPomo){
-    const currDay=addSessionToDay(targetKey, S.t.sessionMin||S.cfg.pomo, S.activeTag, targetDate.getHours(), null, true, targetDate, { distractions: sessionDist });
-    S.t.distractions=0;
-    const activeT=getActiveTask();
-    if(activeT && activeT.pomos===activeT.est) taskTargetHit=activeT.title;
+    const currDay=addSessionToDay(targetKey, S.t.sessionMin||S.cfg.pomo, S.activeTag, targetDate.getHours(), null, true, targetDate);
+    completedSessionIdx=currDay.sessions.length-1;
+    if(_lastTaskCompletion && _lastTaskCompletion.completed){
+      taskTargetHit=`"${_lastTaskCompletion.title}" otomatik tamamlandı`+(_lastTaskCompletion.nextTask?` · Sıradaki: ${_lastTaskCompletion.nextTask.title}`:'');
+    }else if(_lastTaskCompletion && _lastTaskCompletion.exact){
+      taskTargetHit=`"${_lastTaskCompletion.title}" hedef pomodorosuna ulaştı!`;
+    }
     const tk=todayKey();
     if(targetKey===tk){
       S.t.total=currDay.n;
-      _reflectTarget={key:targetKey, idx:currDay.sessions.length-1};
+      _reflectTarget={key:targetKey, idx:completedSessionIdx};
       _reflectRating=0;
       if($('#reflectNote')) $('#reflectNote').value='';
     }else{
@@ -3800,21 +4702,31 @@ function completeCycle(){
   const card=$('#timerCard');
   if(card){card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');}
   try{beep();}catch(e){console.warn('beep error',e);}
+  triggerHaptic([35, 60, 35]);
   const doneMsg=isPomo?'Odaklanma bitti, mola!':'Mola bitti, odaklan!';
   const toastMsg=reachedGoal
     ?`🎉 Günlük hedefine (${S.cfg.goal} 🍅) ulaştın!`
-    :(taskTargetHit?`✅ "${taskTargetHit}" hedef pomodorosuna ulaştı!`:doneMsg);
+    :(taskTargetHit?`✅ ${taskTargetHit}`:doneMsg);
   showToast(toastMsg, 'ok');
   if(!(hadScheduledPush&&expiredAgoMs>=2500)){
     notify(doneMsg);
   }
   if(autoContinue){
+    startTimerWorker();
     armEndTimer();
     acquireWakeLock();
     scheduleEndPush();
   }else{
     releaseWakeLock();
-    if(S.cfg.repeatAlarm) triggerAlarmRepeat(doneMsg, prevMode);
+    const canOvertime=isPomo && S.cfg.overtimeTrack && completedSessionIdx!==null && !isDelayed;
+    if(S.cfg.repeatAlarm || canOvertime){
+      triggerAlarmRepeat(doneMsg, prevMode, true);
+    }
+    if(canOvertime){
+      _overtimeTrackTarget={ key: targetKey, idx: completedSessionIdx, endedAt: Date.now(), addedMin: 0 };
+      updateOvertimeBannerUI();
+      _overtimeTicker=setInterval(updateOvertimeBannerUI, 1000);
+    }
   }
 }
 function addExtraMinutes(mins){
@@ -3847,8 +4759,30 @@ function addExtraMinutes(mins){
   render();
   showToast(res.message);
 }
-function start(){
+function start(opts={}){
+  cancelPrepCountdown();
   stopAlarmRepeat();
+  _quickTimeOpen=false;
+  if(S.cfg.prepCountdown && !opts.skipPrep && !S.t.flowMode && S.t.mode==='pomo' && S.t.left===dur('pomo')){
+    const ov=$('#prepOverlay'), numEl=$('#prepCountNum');
+    _prepCountdownVal=3;
+    if(numEl) numEl.textContent='3';
+    if(ov) ov.classList.remove('hidden');
+    unlockAudio();
+    playTick('soft');
+    triggerHaptic(10);
+    _prepCountdownTimer=setInterval(()=>{
+      _prepCountdownVal--;
+      if(_prepCountdownVal<=0){
+        cancelPrepCountdown();
+        start({ skipPrep: true });
+        return;
+      }
+      if(numEl) numEl.textContent=String(_prepCountdownVal);
+      playTick('soft');
+    }, 1000);
+    return;
+  }
   if(S.t.flowMode){
     S.t.running=true;
     S.t.flowStartedAt=Date.now()-(S.t.flowElapsed||0)*1000;
@@ -3858,6 +4792,8 @@ function start(){
     _lastUiSec=_lastTickSec;
     unlockAudio();
     if(hasWantAmbient()) applyAmbient();
+    startTimerWorker();
+    triggerHaptic(14);
     S.save();render();
     acquireWakeLock();
     return;
@@ -3874,12 +4810,16 @@ function start(){
   if(!(S.cfg.pauseAmbientOnBreak&&S.t.mode!=='pomo') && hasWantAmbient()){
     applyAmbient();
   }
+  startTimerWorker();
+  triggerHaptic(14);
   S.save();render();
   armEndTimer();
   acquireWakeLock();
   scheduleEndPush(); // sekmeyi kapatınca bile süre sonu push gitsin
 }
 function pause(){
+  cancelPrepCountdown();
+  stopTimerWorker();
   pushSeq++;
   if(S.t.flowMode){
     if(S.t.flowStartedAt){
@@ -3889,6 +4829,7 @@ function pause(){
     S.t.flowStartedAt=null;
     _lastTickSec=null;
     _lastUiSec=null;
+    triggerHaptic(10);
     releaseWakeLock();
     S.save();render();
     return;
@@ -3900,6 +4841,7 @@ function pause(){
   S.t.endAt=null;
   _lastTickSec=null;
   _lastUiSec=null;
+  triggerHaptic(10);
   cancelScheduledPush();
   clearTimeout(endTimer);endTimer=null;
   releaseWakeLock();
@@ -3922,53 +4864,98 @@ function perceptualVol(v){
   const x=Math.max(0, Math.min(1, Number.isFinite(Number(v))?Number(v):0));
   return x*Math.pow(x, 0.35);
 }
+function createSoftClipCurve(){
+  const n=256, curve=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const x=(i*2)/n-1;
+    curve[i]=Math.tanh(x*1.25);
+  }
+  return curve;
+}
+function createRoomImpulse(ctx, seconds=1.15){
+  const len=Math.max(1024, Math.floor(ctx.sampleRate*seconds));
+  const preDelay=Math.floor(ctx.sampleRate*0.014);
+  const ir=ctx.createBuffer(2, len, ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){
+    const d=ir.getChannelData(ch);
+    let lp=0, b0=0, b1=0;
+    for(let i=0;i<len;i++){
+      if(i<preDelay){ d[i]=0; continue; }
+      const prog=(i-preDelay)/(len-preDelay);
+      const env=Math.pow(1-prog, 2.6)*0.78;
+      const w=Math.random()*2-1;
+      b0=0.985*b0+w*0.075;
+      b1=0.92*b1+w*0.24;
+      const warm=(b0+b1)*0.55;
+      lp=lp*0.42+warm*0.58;
+      d[i]=lp*env*(ch===0?1:0.96);
+    }
+  }
+  return ir;
+}
 function getMasterBus(ctx){
   if(ctx.__odakBus) return ctx.__odakBus;
   const master=ctx.createGain();
-  master.gain.value=0.92;
+  master.gain.value=0.94;
+
+  // Sıcak mastering EQ: sert tizleri yumuşatır, alt-orta gövdeyi netleştirir
+  const warmShelf=ctx.createBiquadFilter();
+  warmShelf.type='highshelf';
+  warmShelf.frequency.value=6200;
+  warmShelf.gain.value=-2.0;
+
   const comp=ctx.createDynamicsCompressor();
-  comp.threshold.value=-10;
-  comp.knee.value=14;
-  comp.ratio.value=5;
-  comp.attack.value=0.004;
-  comp.release.value=0.14;
-  master.connect(comp);
+  comp.threshold.value=-11;
+  comp.knee.value=16;
+  comp.ratio.value=4.5;
+  comp.attack.value=0.005;
+  comp.release.value=0.16;
+
+  master.connect(warmShelf);
+  warmShelf.connect(comp);
   comp.connect(ctx.destination);
 
-  // Hafif stereo uzaysal yankı (alarm ve çanlar için doğal derinlik)
+  // Doğal stereo oda yankısı (Convolver IR + yedek gecikme hattı)
   const wetIn=ctx.createGain();
   wetIn.gain.value=1;
-  const dL=ctx.createDelay(0.4); dL.delayTime.value=0.078;
-  const dR=ctx.createDelay(0.4); dR.delayTime.value=0.123;
-  const fbL=ctx.createGain(); fbL.gain.value=0.22;
-  const fbR=ctx.createGain(); fbR.gain.value=0.20;
-  const lpL=ctx.createBiquadFilter(); lpL.type='lowpass'; lpL.frequency.value=2200;
-  const lpR=ctx.createBiquadFilter(); lpR.type='lowpass'; lpR.frequency.value=1950;
-  const wetOut=ctx.createGain(); wetOut.gain.value=0.22;
-  wetIn.connect(dL); wetIn.connect(dR);
-  dL.connect(lpL); lpL.connect(fbL); fbL.connect(dR);
-  dR.connect(lpR); lpR.connect(fbR); fbR.connect(dL);
-  if(ctx.createStereoPanner){
-    const pL=ctx.createStereoPanner(); pL.pan.value=-0.45;
-    const pR=ctx.createStereoPanner(); pR.pan.value=0.45;
-    lpL.connect(pL); pL.connect(wetOut);
-    lpR.connect(pR); pR.connect(wetOut);
+  const wetOut=ctx.createGain();
+  wetOut.gain.value=0.26;
+  if(typeof ctx.createConvolver==='function'){
+    const conv=ctx.createConvolver();
+    conv.buffer=createRoomImpulse(ctx, 1.15);
+    const wetHp=ctx.createBiquadFilter();
+    wetHp.type='highpass'; wetHp.frequency.value=140;
+    const wetLp=ctx.createBiquadFilter();
+    wetLp.type='lowpass'; wetLp.frequency.value=3200;
+    wetIn.connect(wetHp);
+    wetHp.connect(conv);
+    conv.connect(wetLp);
+    wetLp.connect(wetOut);
   }else{
+    const dL=ctx.createDelay(0.4); dL.delayTime.value=0.078;
+    const dR=ctx.createDelay(0.4); dR.delayTime.value=0.123;
+    const fbL=ctx.createGain(); fbL.gain.value=0.22;
+    const fbR=ctx.createGain(); fbR.gain.value=0.20;
+    const lpL=ctx.createBiquadFilter(); lpL.type='lowpass'; lpL.frequency.value=2200;
+    const lpR=ctx.createBiquadFilter(); lpR.type='lowpass'; lpR.frequency.value=1950;
+    wetIn.connect(dL); wetIn.connect(dR);
+    dL.connect(lpL); lpL.connect(fbL); fbL.connect(dR);
+    dR.connect(lpR); lpR.connect(fbR); fbR.connect(dL);
     lpL.connect(wetOut);
     lpR.connect(wetOut);
   }
   wetOut.connect(master);
 
   // Tik-tak vurumu için önbelleğe alınmış kısa gürültü darbesi
-  const clickLen=Math.max(256, Math.floor(ctx.sampleRate*0.03));
+  const clickLen=Math.max(256, Math.floor(ctx.sampleRate*0.032));
   const clickBuf=ctx.createBuffer(1, clickLen, ctx.sampleRate);
   const cd=clickBuf.getChannelData(0);
   for(let i=0;i<clickLen;i++){
-    const env=Math.exp(-i/(clickLen*0.22));
+    const env=Math.exp(-i/(clickLen*0.20));
     cd[i]=(Math.random()*2-1)*env;
   }
 
-  ctx.__odakBus={master, comp, wetIn, clickBuf};
+  ctx.__odakBus={master, comp, wetIn, clickBuf, warmCurve:createSoftClipCurve()};
   return ctx.__odakBus;
 }
 function playTick(style){
@@ -3980,53 +4967,71 @@ function playTick(style){
     const t=ctx.currentTime;
     const isTick=(_tickPhase++ & 1)===0;
     const mv=perceptualVol(S.cfg.vol);
+    const out=ctx.createGain();
+    out.gain.value=1;
+    if(ctx.createStereoPanner){
+      const pan=ctx.createStereoPanner();
+      pan.pan.value=isTick?-0.10:0.10;
+      out.connect(pan); pan.connect(bus.master);
+    }else{
+      out.connect(bus.master);
+    }
     if(style==='mech'){
-      // Mekanik saat eşapmanı: yüksek frekanslı tıklama + gövde rezonansı (tik / tak ayrımı)
+      // İsviçre mekanik eşapman: çift mikro darbe (tik + kasa rezonansı)
       const nSrc=ctx.createBufferSource();
       nSrc.buffer=bus.clickBuf;
       const nFilt=ctx.createBiquadFilter();
       nFilt.type='bandpass';
-      nFilt.frequency.setValueAtTime(isTick?2450:1920, t);
-      nFilt.Q.value=2.4;
+      nFilt.frequency.setValueAtTime(isTick?2650:2080, t);
+      nFilt.Q.value=2.8;
       const nGain=ctx.createGain();
-      const nPeak=Math.max(0.002, Math.min(0.18, mv*0.16));
+      const nPeak=Math.max(0.002, Math.min(0.16, mv*0.14));
       nGain.gain.setValueAtTime(0.0005, t);
-      nGain.gain.linearRampToValueAtTime(nPeak, t+0.0015);
-      nGain.gain.exponentialRampToValueAtTime(0.0005, t+0.017);
-      nSrc.connect(nFilt); nFilt.connect(nGain); nGain.connect(bus.master);
-      nSrc.start(t); nSrc.stop(t+0.022);
+      nGain.gain.linearRampToValueAtTime(nPeak, t+0.0012);
+      nGain.gain.exponentialRampToValueAtTime(0.0005, t+0.015);
+      nSrc.connect(nFilt); nFilt.connect(nGain); nGain.connect(out);
+      nSrc.start(t); nSrc.stop(t+0.02);
+
+      // Hafif eşapman ikinci mikro sekme
+      const nSrc2=ctx.createBufferSource();
+      nSrc2.buffer=bus.clickBuf;
+      const nGain2=ctx.createGain();
+      nGain2.gain.setValueAtTime(0.0005, t+0.007);
+      nGain2.gain.linearRampToValueAtTime(nPeak*0.36, t+0.0085);
+      nGain2.gain.exponentialRampToValueAtTime(0.0005, t+0.019);
+      nSrc2.connect(nFilt); nSrc2.start(t+0.007); nSrc2.stop(t+0.022);
 
       const body=ctx.createOscillator(), bGain=ctx.createGain();
       body.type='triangle';
-      body.frequency.setValueAtTime(isTick?960:790, t);
-      body.frequency.exponentialRampToValueAtTime(isTick?340:280, t+0.018);
+      body.frequency.setValueAtTime(isTick?920:760, t);
+      body.frequency.exponentialRampToValueAtTime(isTick?310:255, t+0.019);
       bGain.gain.setValueAtTime(0.0005, t);
-      bGain.gain.linearRampToValueAtTime(nPeak*0.55, t+0.002);
-      bGain.gain.exponentialRampToValueAtTime(0.0005, t+0.02);
-      body.connect(bGain); bGain.connect(bus.master);
-      body.start(t); body.stop(t+0.024);
+      bGain.gain.linearRampToValueAtTime(nPeak*0.52, t+0.0018);
+      bGain.gain.exponentialRampToValueAtTime(0.0005, t+0.022);
+      body.connect(bGain); bGain.connect(out);
+      body.start(t); body.stop(t+0.026);
     }else{
-      // Yumuşak ahşap metronom darbesi (tik / tak hafif ton farkı)
+      // Sıcak ahşap marimba metronomu (tik / tak doğal ton farkı)
       const o=ctx.createOscillator(), g=ctx.createGain();
-      const peak=Math.max(0.002, Math.min(0.11, mv*0.075));
+      const peak=Math.max(0.002, Math.min(0.10, mv*0.07));
       o.type='sine';
-      o.frequency.setValueAtTime(isTick?560:485, t);
-      o.frequency.exponentialRampToValueAtTime(isTick?330:290, t+0.024);
+      o.frequency.setValueAtTime(isTick?480:415, t);
+      o.frequency.exponentialRampToValueAtTime(isTick?240:210, t+0.026);
       g.gain.setValueAtTime(0.0005, t);
-      g.gain.linearRampToValueAtTime(peak, t+0.003);
-      g.gain.exponentialRampToValueAtTime(0.0005, t+0.028);
-      o.connect(g); g.connect(bus.master);
-      o.start(t); o.stop(t+0.032);
+      g.gain.linearRampToValueAtTime(peak, t+0.0025);
+      g.gain.exponentialRampToValueAtTime(0.0005, t+0.030);
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t+0.034);
 
       const air=ctx.createBufferSource();
       air.buffer=bus.clickBuf;
-      const af=ctx.createBiquadFilter(); af.type='bandpass'; af.frequency.value=1250; af.Q.value=1.2;
+      const af=ctx.createBiquadFilter(); af.type='bandpass'; af.frequency.value=1080; af.Q.value=1.5;
       const ag=ctx.createGain();
       ag.gain.setValueAtTime(0.0005, t);
-      ag.gain.linearRampToValueAtTime(peak*0.24, t+0.0015);
-      ag.gain.exponentialRampToValueAtTime(0.0005, t+0.009);
-      air.connect(af); af.connect(ag); ag.connect(bus.master);
-      air.start(t); air.stop(t+0.012);
+      ag.gain.linearRampToValueAtTime(peak*0.26, t+0.0015);
+      ag.gain.exponentialRampToValueAtTime(0.0005, t+0.011);
+      air.connect(af); af.connect(ag); ag.connect(out);
+      air.start(t); air.stop(t+0.015);
     }
   }catch{}
 }
@@ -4040,7 +5045,7 @@ function hasWantAmbient(){
 }
 function ambientLayerGain(rawVol){
   const v=Math.max(0,Math.min(1,Number.isFinite(Number(rawVol))?Number(rawVol):0.3));
-  return perceptualVol(v)*0.34;
+  return perceptualVol(v)*0.36;
 }
 function stopAmbientLayer(slot){
   const node=ambientLayers[slot];
@@ -4048,13 +5053,22 @@ function stopAmbientLayer(slot){
     ambientLayers[slot]=null;
     try{
       const t=node.ctx?.currentTime||0;
-      node.gain?.gain?.cancelScheduledValues?.(t);
-      node.gain?.gain?.setTargetAtTime?.(0.0001, t, 0.045);
+      const gParam=node.gain?.gain;
+      if(gParam){
+        gParam.cancelScheduledValues?.(t);
+        const curVal=Math.max(0.0001, Number(gParam.value)||0.0001);
+        gParam.setValueAtTime?.(curVal, t);
+        if(typeof gParam.linearRampToValueAtTime==='function'){
+          gParam.linearRampToValueAtTime(0.0001, t+0.28);
+        }else{
+          gParam.setTargetAtTime?.(0.0001, t, 0.055);
+        }
+      }
     }catch{}
     setTimeout(()=>{
       (node.stopList||[]).forEach(s=>{try{s.stop();}catch{}});
       try{node.gain?.disconnect?.();}catch{}
-    }, 240);
+    }, 320);
   }
   ambientNodes=ambientLayers.primary || ambientLayers.secondary || null;
 }
@@ -4063,9 +5077,9 @@ function stopAmbient(){
   stopAmbientLayer('secondary');
   renderAmbientUI();
 }
-function createStereoNoiseBuffer(ctx, kind, seconds=6){
+function createStereoNoiseBuffer(ctx, kind, seconds=10){
   const bufSize=Math.floor(ctx.sampleRate*seconds);
-  const fadeLen=Math.min(4096, Math.floor(bufSize*0.05));
+  const fadeLen=Math.min(6144, Math.floor(bufSize*0.05));
   const buf=ctx.createBuffer(2, bufSize, ctx.sampleRate);
   for(let ch=0;ch<2;ch++){
     const data=buf.getChannelData(ch);
@@ -4074,8 +5088,8 @@ function createStereoNoiseBuffer(ctx, kind, seconds=6){
     for(let i=0;i<raw.length;i++){
       const w=Math.random()*2-1;
       if(kind==='brown'){
-        last=(last+0.02*w)/1.02;
-        raw[i]=Math.max(-1, Math.min(1, last*3.2));
+        last=(last+0.018*w)/1.018;
+        raw[i]=Math.max(-1, Math.min(1, last*3.3));
       }else if(kind==='pink'){
         b0=0.99886*b0 + w*0.0555179;
         b1=0.99332*b1 + w*0.0750759;
@@ -4091,7 +5105,7 @@ function createStereoNoiseBuffer(ctx, kind, seconds=6){
         b1=0.96300*b1 + w*0.2965164;
         b2=0.57000*b2 + w*1.0526913;
         const pink=(b0+b1+b2+w*0.1848)*0.16;
-        raw[i]=Math.max(-1, Math.min(1, pink*0.68 + w*0.18));
+        raw[i]=Math.max(-1, Math.min(1, pink*0.72 + w*0.16));
       }else{
         raw[i]=w*0.35;
       }
@@ -4114,25 +5128,25 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
   const targetGain=ambientLayerGain(vol);
   const gain=ctx.createGain();
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.linearRampToValueAtTime(targetGain, t+0.38);
+  gain.gain.linearRampToValueAtTime(targetGain, t+0.42);
   gain.connect(bus.master);
   const stopList=[];
 
   if(mode==='hum'){
-    // Sıcak stereo analog pad + ince hava tabanı
+    // Sıcak stereo analog pad + hafif unison chorus + kadifemsi hava tabanı
     const lp=ctx.createBiquadFilter();
-    lp.type='lowpass'; lp.frequency.value=235; lp.Q.value=0.6;
+    lp.type='lowpass'; lp.frequency.value=260; lp.Q.value=0.55;
     lp.connect(gain);
 
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=isSec?0.058:0.065; lfoG.gain.value=38;
+    lfo.frequency.value=isSec?0.052:0.062; lfoG.gain.value=48;
     lfo.connect(lfoG); lfoG.connect(lp.frequency);
     lfo.start(t); stopList.push(lfo);
 
-    const voices=[[55,'sine',0.28,0],[110,'sine',0.32,-0.25],[110.32,'sine',0.30,0.25],[164.81,'triangle',0.16,0.1]];
+    const voices=[[55,'sine',0.26,0],[110,'sine',0.30,-0.28],[110.34,'sine',0.28,0.28],[164.81,'triangle',0.14,-0.12],[220.45,'sine',0.10,0.16]];
     voices.forEach(([freq, type, amp, panVal])=>{
       const o=ctx.createOscillator(), og=ctx.createGain();
-      o.type=type; o.frequency.value=isSec?freq*1.003:freq; og.gain.value=amp;
+      o.type=type; o.frequency.value=isSec?freq*1.0025:freq; og.gain.value=amp;
       o.connect(og);
       if(ctx.createStereoPanner){
         const p=ctx.createStereoPanner(); p.pan.value=panVal;
@@ -4144,87 +5158,113 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
     });
 
     const airSrc=ctx.createBufferSource();
-    airSrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
+    airSrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 10);
     airSrc.loop=true;
-    const airGain=ctx.createGain(); airGain.gain.value=0.08;
+    const airGain=ctx.createGain(); airGain.gain.value=0.09;
     airSrc.connect(airGain); airGain.connect(lp);
     airSrc.start(t); stopList.push(airSrc);
     return {mode, ctx, gain, stopList};
   }
 
   if(mode==='rain'){
-    // Stereo pembe yağmur örtüsü + hafif rüzgar dalgası + ince damla dokusu
+    // Çok katmanlı stereo yağmur: yumuşak saçak yağmuru + rezonanslı su damlaları + uzak atmosfer
     const src=ctx.createBufferSource();
-    src.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    src.buffer=createStereoNoiseBuffer(ctx, 'pink', 10);
     src.loop=true;
-    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=230;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400; lp.Q.value=0.5;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=190;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2600; lp.Q.value=0.45;
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=isSec?0.068:0.075; lfoG.gain.value=380;
+    lfo.frequency.value=isSec?0.064:0.072; lfoG.gain.value=420;
     lfo.connect(lfoG); lfoG.connect(lp.frequency);
     lfo.start(t); stopList.push(lfo);
     src.connect(hp); hp.connect(lp); lp.connect(gain);
     src.start(t); stopList.push(src);
 
-    const dropLen=Math.floor(ctx.sampleRate*6);
+    // Hafif uzak gökyüzü alt tonu (doğal yağmur derinliği)
+    const skySrc=ctx.createBufferSource();
+    skySrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 10);
+    skySrc.loop=true;
+    const skyLp=ctx.createBiquadFilter(); skyLp.type='lowpass'; skyLp.frequency.value=155;
+    const skyG=ctx.createGain(); skyG.gain.value=0.22;
+    skySrc.connect(skyLp); skyLp.connect(skyG); skyG.connect(gain);
+    skySrc.start(t); stopList.push(skySrc);
+
+    // İnce stereo damla tanecikleri + taze yaprak/cam damlası dokusu
+    const dropLen=Math.floor(ctx.sampleRate*10);
     const dropBuf=ctx.createBuffer(2, dropLen, ctx.sampleRate);
     for(let ch=0;ch<2;ch++){
       const d=dropBuf.getChannelData(ch);
-      let env=0, decay=0.97;
+      let env=0, decay=0.97, toneEnv=0, tonePhase=0, toneInc=0;
       for(let i=0;i<dropLen;i++){
-        if(Math.random()<0.0022){
-          env=0.35+Math.random()*0.55;
-          decay=0.955+Math.random()*0.025;
+        if(Math.random()<0.0020){
+          env=0.32+Math.random()*0.52;
+          decay=0.955+Math.random()*0.028;
+        }
+        if(Math.random()<0.00038){
+          toneEnv=0.14+Math.random()*0.18;
+          tonePhase=0;
+          const baseF=720+Math.random()*980;
+          toneInc=(2*Math.PI*baseF)/ctx.sampleRate;
         }
         env*=decay;
-        d[i]=(Math.random()*2-1)*env;
+        toneEnv*=0.992;
+        tonePhase+=toneInc;
+        toneInc*=1.00025;
+        d[i]=((Math.random()*2-1)*env) + (Math.sin(tonePhase)*toneEnv);
       }
     }
     const dropSrc=ctx.createBufferSource();
     dropSrc.buffer=dropBuf; dropSrc.loop=true;
     const dropFilt=ctx.createBiquadFilter();
-    dropFilt.type='bandpass'; dropFilt.frequency.value=1850; dropFilt.Q.value=1.05;
-    const dropGain=ctx.createGain(); dropGain.gain.value=0.34;
+    dropFilt.type='bandpass'; dropFilt.frequency.value=1750; dropFilt.Q.value=0.95;
+    const dropGain=ctx.createGain(); dropGain.gain.value=0.32;
     dropSrc.connect(dropFilt); dropFilt.connect(dropGain); dropGain.connect(gain);
     dropSrc.start(t); stopList.push(dropSrc);
     return {mode, ctx, gain, stopList};
   }
 
   if(mode==='fireplace'){
-    // Sıcak şömine uğultusu + organik alev titreşimi + çift bantlı ahşap çıtırtısı
+    // Sıcak şömine köz uğultusu + tüp doygunluğu + stereo odun çıtırtısı
     const src=ctx.createBufferSource();
-    src.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
+    src.buffer=createStereoNoiseBuffer(ctx, 'brown', 10);
     src.loop=true;
-    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=38;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=215; lp.Q.value=0.6;
-    const flickerGain=ctx.createGain(); flickerGain.gain.value=0.95;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=42;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=235; lp.Q.value=0.65;
+    const shaper=ctx.createWaveShaper();
+    shaper.curve=bus.warmCurve;
+    const flickerGain=ctx.createGain(); flickerGain.gain.value=0.92;
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=isSec?0.14:0.16; lfoG.gain.value=0.08;
+    lfo.frequency.value=isSec?0.13:0.16; lfoG.gain.value=0.09;
     lfo.connect(lfoG); lfoG.connect(flickerGain.gain);
     lfo.start(t); stopList.push(lfo);
-    src.connect(hp); hp.connect(lp); lp.connect(flickerGain); flickerGain.connect(gain);
+    src.connect(hp); hp.connect(lp); lp.connect(shaper); shaper.connect(flickerGain); flickerGain.connect(gain);
     src.start(t); stopList.push(src);
 
-    const crackLen=Math.floor(ctx.sampleRate*6);
+    const crackLen=Math.floor(ctx.sampleRate*10);
     const crackBuf=ctx.createBuffer(2, crackLen, ctx.sampleRate);
     for(let ch=0;ch<2;ch++){
       const cData=crackBuf.getChannelData(ch);
-      let env=0, decay=0.97;
+      let env=0, decay=0.97, popEnv=0, popFreq=0;
       for(let i=0;i<crackLen;i++){
-        if(Math.random()<0.0014){
-          env=0.45+Math.random()*0.55;
+        if(Math.random()<0.0013){
+          env=0.42+Math.random()*0.55;
           decay=0.945+Math.random()*0.04;
         }
+        if(Math.random()<0.00028){
+          popEnv=0.35+Math.random()*0.4;
+          popFreq=(Math.random()*2-1);
+        }
         env*=decay;
-        cData[i]=(Math.random()*2-1)*env;
+        popEnv*=0.89;
+        cData[i]=(Math.random()*2-1)*env + popFreq*popEnv*0.65;
       }
     }
     const src2=ctx.createBufferSource();
     src2.buffer=crackBuf; src2.loop=true;
-    const woodFilt=ctx.createBiquadFilter(); woodFilt.type='bandpass'; woodFilt.frequency.value=1150; woodFilt.Q.value=1.0;
-    const sparkFilt=ctx.createBiquadFilter(); sparkFilt.type='bandpass'; sparkFilt.frequency.value=3050; sparkFilt.Q.value=1.6;
+    const woodFilt=ctx.createBiquadFilter(); woodFilt.type='bandpass'; woodFilt.frequency.value=1080; woodFilt.Q.value=1.05;
+    const sparkFilt=ctx.createBiquadFilter(); sparkFilt.type='bandpass'; sparkFilt.frequency.value=2900; sparkFilt.Q.value=1.5;
     const woodGain=ctx.createGain(); woodGain.gain.value=0.38;
-    const sparkGain=ctx.createGain(); sparkGain.gain.value=0.22;
+    const sparkGain=ctx.createGain(); sparkGain.gain.value=0.20;
     src2.connect(woodFilt); woodFilt.connect(woodGain); woodGain.connect(gain);
     src2.connect(sparkFilt); sparkFilt.connect(sparkGain); sparkGain.connect(gain);
     src2.start(t); stopList.push(src2);
@@ -4232,66 +5272,76 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
   }
 
   if(mode==='white'){
-    // Kulak yormayan dengeli stüdyo odak beyaz/pembe gürültüsü
+    // Kulak yormayan dengeli stüdyo odak pembe/beyaz gürültüsü
     const src=ctx.createBufferSource();
-    src.buffer=createStereoNoiseBuffer(ctx, 'softwhite', 6);
+    src.buffer=createStereoNoiseBuffer(ctx, 'softwhite', 10);
     src.loop=true;
-    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=90;
-    const dip=ctx.createBiquadFilter(); dip.type='peaking'; dip.frequency.value=2900; dip.Q.value=0.9; dip.gain.value=-3;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3800;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=85;
+    const dip=ctx.createBiquadFilter(); dip.type='peaking'; dip.frequency.value=2850; dip.Q.value=0.9; dip.gain.value=-3.5;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3900;
     src.connect(hp); hp.connect(dip); dip.connect(lp); lp.connect(gain);
     src.start(t); stopList.push(src);
     return {mode, ctx, gain, stopList};
   }
 
   if(mode==='ocean'){
-    // Deniz dalgası: ritmik sahil dalgası sörfü + derin okyanus tabanı
+    // Deniz dalgası: stereo sörf salınımı + kıyı köpüğü + derin okyanus tabanı
     const surfSrc=ctx.createBufferSource();
-    surfSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    surfSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 10);
     surfSrc.loop=true;
-    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=65;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=0.55;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=60;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=560; lp.Q.value=0.52;
     const surgeGain=ctx.createGain(); surgeGain.gain.value=0.68;
 
     const lfo1=ctx.createOscillator(), lfo1F=ctx.createGain(), lfo1A=ctx.createGain();
-    lfo1.frequency.value=isSec?0.098:0.11;
-    lfo1F.gain.value=360;
-    lfo1A.gain.value=0.24;
+    lfo1.frequency.value=isSec?0.095:0.108;
+    lfo1F.gain.value=380;
+    lfo1A.gain.value=0.25;
     lfo1.connect(lfo1F); lfo1F.connect(lp.frequency);
     lfo1.connect(lfo1A); lfo1A.connect(surgeGain.gain);
     lfo1.start(t); stopList.push(lfo1);
 
     const lfo2=ctx.createOscillator(), lfo2F=ctx.createGain();
-    lfo2.frequency.value=isSec?0.039:0.043;
-    lfo2F.gain.value=120;
+    lfo2.frequency.value=isSec?0.037:0.042;
+    lfo2F.gain.value=135;
     lfo2.connect(lfo2F); lfo2F.connect(lp.frequency);
     lfo2.start(t); stopList.push(lfo2);
 
-    surfSrc.connect(hp); hp.connect(lp); lp.connect(surgeGain); surgeGain.connect(gain);
+    surfSrc.connect(hp); hp.connect(lp); lp.connect(surgeGain);
+    if(ctx.createStereoPanner){
+      const pan=ctx.createStereoPanner();
+      const panLfo=ctx.createOscillator(), panG=ctx.createGain();
+      panLfo.frequency.value=0.055; panG.gain.value=0.22;
+      panLfo.connect(panG); panG.connect(pan.pan);
+      panLfo.start(t); stopList.push(panLfo);
+      surgeGain.connect(pan); pan.connect(gain);
+    }else{
+      surgeGain.connect(gain);
+    }
     surfSrc.start(t); stopList.push(surfSrc);
 
     const deepSrc=ctx.createBufferSource();
-    deepSrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
+    deepSrc.buffer=createStereoNoiseBuffer(ctx, 'brown', 10);
     deepSrc.loop=true;
-    const deepLp=ctx.createBiquadFilter(); deepLp.type='lowpass'; deepLp.frequency.value=180;
-    const deepG=ctx.createGain(); deepG.gain.value=0.28;
+    const deepLp=ctx.createBiquadFilter(); deepLp.type='lowpass'; deepLp.frequency.value=185;
+    const deepG=ctx.createGain(); deepG.gain.value=0.30;
     deepSrc.connect(deepLp); deepLp.connect(deepG); deepG.connect(gain);
     deepSrc.start(t); stopList.push(deepSrc);
     return {mode, ctx, gain, stopList};
   }
 
   if(mode==='forest'){
-    // Orman rüzgarı: ağaç tepesi çift bant esintisi + ince yaprak hışırtısı
+    // Orman rüzgarı: stereo tepe esintisi + doğal yaprak hışırtısı + uzak meltem
     const breezeSrc=ctx.createBufferSource();
-    breezeSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    breezeSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 10);
     breezeSrc.loop=true;
-    const bp1=ctx.createBiquadFilter(); bp1.type='bandpass'; bp1.frequency.value=360; bp1.Q.value=0.85;
-    const bp2=ctx.createBiquadFilter(); bp2.type='bandpass'; bp2.frequency.value=1150; bp2.Q.value=1.1;
+    const bp1=ctx.createBiquadFilter(); bp1.type='bandpass'; bp1.frequency.value=340; bp1.Q.value=0.8;
+    const bp2=ctx.createBiquadFilter(); bp2.type='bandpass'; bp2.frequency.value=1120; bp2.Q.value=1.05;
     const g1=ctx.createGain(); g1.gain.value=0.72;
-    const g2=ctx.createGain(); g2.gain.value=0.30;
+    const g2=ctx.createGain(); g2.gain.value=0.28;
     const lfo=ctx.createOscillator(), lfoF=ctx.createGain(), lfoA=ctx.createGain();
-    lfo.frequency.value=isSec?0.082:0.095;
-    lfoF.gain.value=190;
+    lfo.frequency.value=isSec?0.08:0.092;
+    lfoF.gain.value=210;
     lfoA.gain.value=0.14;
     lfo.connect(lfoF); lfoF.connect(bp2.frequency);
     lfo.connect(lfoA); lfoA.connect(g2.gain);
@@ -4300,15 +5350,15 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
     breezeSrc.connect(bp2); bp2.connect(g2); g2.connect(gain);
     breezeSrc.start(t); stopList.push(breezeSrc);
 
-    const leafLen=Math.floor(ctx.sampleRate*6);
+    const leafLen=Math.floor(ctx.sampleRate*10);
     const leafBuf=ctx.createBuffer(2, leafLen, ctx.sampleRate);
     for(let ch=0;ch<2;ch++){
       const d=leafBuf.getChannelData(ch);
       let env=0, decay=0.985;
       for(let i=0;i<leafLen;i++){
-        if(Math.random()<0.0009){
-          env=0.22+Math.random()*0.38;
-          decay=0.982+Math.random()*0.012;
+        if(Math.random()<0.00085){
+          env=0.24+Math.random()*0.36;
+          decay=0.984+Math.random()*0.011;
         }
         env*=decay;
         d[i]=(Math.random()*2-1)*env;
@@ -4316,7 +5366,7 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
     }
     const leafSrc=ctx.createBufferSource();
     leafSrc.buffer=leafBuf; leafSrc.loop=true;
-    const leafBp=ctx.createBiquadFilter(); leafBp.type='bandpass'; leafBp.frequency.value=2400; leafBp.Q.value=1.4;
+    const leafBp=ctx.createBiquadFilter(); leafBp.type='bandpass'; leafBp.frequency.value=2250; leafBp.Q.value=1.35;
     const leafG=ctx.createGain(); leafG.gain.value=0.24;
     leafSrc.connect(leafBp); leafBp.connect(leafG); leafG.connect(gain);
     leafSrc.start(t); stopList.push(leafSrc);
@@ -4324,48 +5374,55 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
   }
 
   if(mode==='cafe'){
-    // Kafe / Kütüphane: sıcak oda uğultusu + hafif sayfa/fincan dokuları
+    // Kafe / Kütüphane: sıcak oda akustiği + yumuşak sayfa/fincan dokuları
     const roomSrc=ctx.createBufferSource();
-    roomSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 6);
+    roomSrc.buffer=createStereoNoiseBuffer(ctx, 'pink', 10);
     roomSrc.loop=true;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=480; bp.Q.value=0.7;
-    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1350;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=460; bp.Q.value=0.65;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1380;
     const murmurG=ctx.createGain(); murmurG.gain.value=0.78;
     const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-    lfo.frequency.value=isSec?0.12:0.15; lfoG.gain.value=0.10;
+    lfo.frequency.value=isSec?0.11:0.14; lfoG.gain.value=0.10;
     lfo.connect(lfoG); lfoG.connect(murmurG.gain);
     lfo.start(t); stopList.push(lfo);
     roomSrc.connect(bp); bp.connect(lp); lp.connect(murmurG); murmurG.connect(gain);
     roomSrc.start(t); stopList.push(roomSrc);
 
-    const tapLen=Math.floor(ctx.sampleRate*6);
+    const tapLen=Math.floor(ctx.sampleRate*10);
     const tapBuf=ctx.createBuffer(2, tapLen, ctx.sampleRate);
     for(let ch=0;ch<2;ch++){
       const d=tapBuf.getChannelData(ch);
-      let env=0, decay=0.96;
+      let env=0, decay=0.96, clinkEnv=0, clinkPhase=0, clinkInc=0;
       for(let i=0;i<tapLen;i++){
-        if(Math.random()<0.00055){
-          env=0.3+Math.random()*0.45;
-          decay=0.935+Math.random()*0.03;
+        if(Math.random()<0.00050){
+          env=0.28+Math.random()*0.42;
+          decay=0.94+Math.random()*0.025;
+        }
+        if(Math.random()<0.00009){
+          clinkEnv=0.12+Math.random()*0.10;
+          clinkPhase=0;
+          clinkInc=(2*Math.PI*(2100+Math.random()*700))/ctx.sampleRate;
         }
         env*=decay;
-        d[i]=(Math.random()*2-1)*env;
+        clinkEnv*=0.996;
+        clinkPhase+=clinkInc;
+        d[i]=((Math.random()*2-1)*env) + (Math.sin(clinkPhase)*clinkEnv);
       }
     }
     const tapSrc=ctx.createBufferSource();
     tapSrc.buffer=tapBuf; tapSrc.loop=true;
-    const tapBp=ctx.createBiquadFilter(); tapBp.type='bandpass'; tapBp.frequency.value=1650; tapBp.Q.value=1.8;
-    const tapG=ctx.createGain(); tapG.gain.value=0.18;
+    const tapBp=ctx.createBiquadFilter(); tapBp.type='bandpass'; tapBp.frequency.value=1680; tapBp.Q.value=1.5;
+    const tapG=ctx.createGain(); tapG.gain.value=0.17;
     tapSrc.connect(tapBp); tapBp.connect(tapG); tapG.connect(gain);
     tapSrc.start(t); stopList.push(tapSrc);
     return {mode, ctx, gain, stopList};
   }
 
   if(mode==='alpha' || mode==='gamma'){
-    // Gerçek stereo binaural odak frekansı (10 Hz Alpha veya 40 Hz Gamma) + sıcak taban
+    // Gerçek stereo binaural odak frekansı (10 Hz Alpha veya 40 Hz Gamma) + sıcak alt armonik taban
     const baseFreq=mode==='gamma'?(isSec?224:220):(isSec?204:200);
     const beatHz=mode==='gamma'?40:10;
-    const toneG=ctx.createGain(); toneG.gain.value=mode==='gamma'?0.18:0.22;
+    const toneG=ctx.createGain(); toneG.gain.value=mode==='gamma'?0.16:0.20;
     toneG.connect(gain);
     if(ctx.createChannelMerger){
       const merger=ctx.createChannelMerger(2);
@@ -4384,10 +5441,10 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
       o.connect(toneG); o.start(t); stopList.push(o);
     }
     const bedSrc=ctx.createBufferSource();
-    bedSrc.buffer=createStereoNoiseBuffer(ctx, mode==='gamma'?'pink':'brown', 6);
+    bedSrc.buffer=createStereoNoiseBuffer(ctx, mode==='gamma'?'pink':'brown', 10);
     bedSrc.loop=true;
-    const bedLp=ctx.createBiquadFilter(); bedLp.type='lowpass'; bedLp.frequency.value=mode==='gamma'?420:260;
-    const bedG=ctx.createGain(); bedG.gain.value=mode==='gamma'?0.15:0.18;
+    const bedLp=ctx.createBiquadFilter(); bedLp.type='lowpass'; bedLp.frequency.value=mode==='gamma'?400:250;
+    const bedG=ctx.createGain(); bedG.gain.value=mode==='gamma'?0.16:0.20;
     bedSrc.connect(bedLp); bedLp.connect(bedG); bedG.connect(gain);
     bedSrc.start(t); stopList.push(bedSrc);
     return {mode, ctx, gain, stopList};
@@ -4395,15 +5452,16 @@ function buildAmbientLayer(ctx, mode, vol, opts={}){
 
   // 'brown': Temiz alt-baslı, kadifemsi stereo kahverengi gürültü
   const src=ctx.createBufferSource();
-  src.buffer=createStereoNoiseBuffer(ctx, 'brown', 6);
+  src.buffer=createStereoNoiseBuffer(ctx, 'brown', 10);
   src.loop=true;
   const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=34;
-  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=440; lp.Q.value=0.5;
+  const warmth=ctx.createBiquadFilter(); warmth.type='peaking'; warmth.frequency.value=115; warmth.Q.value=0.8; warmth.gain.value=1.8;
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=450; lp.Q.value=0.5;
   const lfo=ctx.createOscillator(), lfoG=ctx.createGain();
-  lfo.frequency.value=isSec?0.048:0.055; lfoG.gain.value=45;
+  lfo.frequency.value=isSec?0.048:0.055; lfoG.gain.value=50;
   lfo.connect(lfoG); lfoG.connect(lp.frequency);
   lfo.start(t); stopList.push(lfo);
-  src.connect(hp); hp.connect(lp); lp.connect(gain);
+  src.connect(hp); hp.connect(warmth); warmth.connect(lp); lp.connect(gain);
   src.start(t); stopList.push(src);
   return {mode, ctx, gain, stopList};
 }
@@ -4444,7 +5502,9 @@ function scheduleRichVoice(ctx, bus, freq, startOffset, duration, opts={}){
     attack=0.012,
     cutoffStart=3600,
     cutoffEnd=1100,
-    wetSend=0.22,
+    wetSend=0.24,
+    pan=0,
+    detuneCents=0,
     partials=[[1, 1, 1]]
   }=opts;
   const mv=perceptualVol(S.cfg.vol);
@@ -4453,7 +5513,7 @@ function scheduleRichVoice(ctx, bus, freq, startOffset, duration, opts={}){
   const voiceGain=ctx.createGain();
   const filt=ctx.createBiquadFilter();
   filt.type='lowpass';
-  filt.Q.value=0.7;
+  filt.Q.value=0.65;
   filt.frequency.setValueAtTime(cutoffStart, t);
   filt.frequency.exponentialRampToValueAtTime(Math.max(180, cutoffEnd), t+duration);
 
@@ -4463,7 +5523,14 @@ function scheduleRichVoice(ctx, bus, freq, startOffset, duration, opts={}){
   voiceGain.gain.exponentialRampToValueAtTime(0.0005, t+duration);
 
   filt.connect(voiceGain);
-  voiceGain.connect(bus.master);
+  if(pan && ctx.createStereoPanner){
+    const pNode=ctx.createStereoPanner();
+    pNode.pan.value=Math.max(-0.85, Math.min(0.85, pan));
+    voiceGain.connect(pNode);
+    pNode.connect(bus.master);
+  }else{
+    voiceGain.connect(bus.master);
+  }
   if(wetSend>0){
     const send=ctx.createGain();
     send.gain.value=wetSend;
@@ -4476,6 +5543,7 @@ function scheduleRichVoice(ctx, bus, freq, startOffset, duration, opts={}){
     const pg=ctx.createGain();
     o.type=type;
     o.frequency.setValueAtTime(freq*ratio, t);
+    if(detuneCents) o.detune.setValueAtTime(detuneCents, t);
     const pDur=Math.max(0.05, duration*decayScale);
     pg.gain.setValueAtTime(amp, t);
     if(decayScale<0.99){
@@ -4484,7 +5552,7 @@ function scheduleRichVoice(ctx, bus, freq, startOffset, duration, opts={}){
     o.connect(pg);
     pg.connect(filt);
     o.start(t);
-    o.stop(t+duration+0.04);
+    o.stop(t+duration+0.05);
   }
 }
 function playTone(ctx, freq, startOffset, duration, type='sine', gainFactor=1){
@@ -4504,32 +5572,33 @@ function beep(){
       const bus=getMasterBus(ctx);
       const sound=S.cfg.sound||'bell';
       if(sound==='classic'){
-        // Sıcak çift vuruşlu klasik masa çanı
-        const p=[[1,1,1],[2,0.18,0.62],[3.02,0.06,0.34]];
-        scheduleRichVoice(ctx, bus, 880, 0, 0.42, {type:'sine',gainFactor:0.62,attack:0.008,cutoffStart:3800,cutoffEnd:1200,wetSend:0.18,partials:p});
-        scheduleRichVoice(ctx, bus, 880, 0.22, 0.62, {type:'sine',gainFactor:0.56,attack:0.008,cutoffStart:3600,cutoffEnd:1000,wetSend:0.22,partials:p});
+        // Sıcak çift vuruşlu akustik pirinç masa çanı
+        const p=[[1,1,1],[2,0.20,0.60],[3.02,0.07,0.34],[4.05,0.03,0.18]];
+        scheduleRichVoice(ctx, bus, 880, 0, 0.48, {type:'sine',gainFactor:0.58,attack:0.007,cutoffStart:4000,cutoffEnd:1200,wetSend:0.22,pan:-0.12,partials:p});
+        scheduleRichVoice(ctx, bus, 880, 0.22, 0.72, {type:'sine',gainFactor:0.54,attack:0.007,cutoffStart:3800,cutoffEnd:950,wetSend:0.26,pan:0.12,detuneCents:2.5,partials:p});
       }else if(sound==='chime'){
-        // Sıcak elektrik piyano / kalimba akor arpeji (C5 - E5 - G5 - D6)
-        const p=[[1,1,1],[2,0.22,0.65],[3,0.07,0.38]];
-        const notes=[523.25, 659.25, 783.99, 1174.66];
-        notes.forEach((f, idx)=>{
-          scheduleRichVoice(ctx, bus, f, idx*0.12, idx===3?0.92:0.54, {
-            type:'triangle', gainFactor:idx===3?0.62:0.52, attack:0.01,
-            cutoffStart:3200, cutoffEnd:950, wetSend:0.26, partials:p
+        // Sıcak elektrik piyano / kalimba majör9 arpeji (C5 - E5 - G5 - B5 - D6)
+        const p=[[1,1,1],[2,0.24,0.65],[3,0.08,0.36]];
+        const notes=[[523.25,-0.25],[659.25,-0.10],[783.99,0.05],[987.77,0.18],[1174.66,0.28]];
+        notes.forEach(([f, pan], idx)=>{
+          scheduleRichVoice(ctx, bus, f, idx*0.105, idx===4?1.05:0.58, {
+            type:'triangle', gainFactor:idx===4?0.58:0.48, attack:0.011,
+            cutoffStart:3300, cutoffEnd:920, wetSend:0.28, pan, detuneCents:idx%2?2:-2, partials:p
           });
         });
       }else if(sound==='digital'){
-        // Modern, yumuşak filtreli stüdyo dijital uyarı (çift cümle)
-        const p=[[1,0.85,1],[2,0.24,0.7]];
-        scheduleRichVoice(ctx, bus, 987.77, 0.00, 0.14, {type:'triangle',gainFactor:0.50,attack:0.006,cutoffStart:2500,cutoffEnd:1300,wetSend:0.12,partials:p});
-        scheduleRichVoice(ctx, bus, 1318.51, 0.13, 0.20, {type:'triangle',gainFactor:0.52,attack:0.006,cutoffStart:2600,cutoffEnd:1300,wetSend:0.15,partials:p});
-        scheduleRichVoice(ctx, bus, 987.77, 0.36, 0.14, {type:'triangle',gainFactor:0.46,attack:0.006,cutoffStart:2400,cutoffEnd:1200,wetSend:0.12,partials:p});
-        scheduleRichVoice(ctx, bus, 1318.51, 0.49, 0.34, {type:'triangle',gainFactor:0.54,attack:0.006,cutoffStart:2700,cutoffEnd:1100,wetSend:0.18,partials:p});
+        // Yumuşak marimba-synth modern stüdyo çift cümlesi
+        const p=[[1,0.9,1],[2,0.22,0.65],[3,0.05,0.35]];
+        scheduleRichVoice(ctx, bus, 987.77, 0.00, 0.16, {type:'triangle',gainFactor:0.48,attack:0.006,cutoffStart:2600,cutoffEnd:1250,wetSend:0.16,pan:-0.14,partials:p});
+        scheduleRichVoice(ctx, bus, 1318.51, 0.13, 0.24, {type:'triangle',gainFactor:0.50,attack:0.006,cutoffStart:2800,cutoffEnd:1250,wetSend:0.18,pan:0.14,partials:p});
+        scheduleRichVoice(ctx, bus, 987.77, 0.36, 0.16, {type:'triangle',gainFactor:0.44,attack:0.006,cutoffStart:2500,cutoffEnd:1200,wetSend:0.16,pan:-0.14,partials:p});
+        scheduleRichVoice(ctx, bus, 1318.51, 0.49, 0.42, {type:'triangle',gainFactor:0.52,attack:0.006,cutoffStart:2900,cutoffEnd:1050,wetSend:0.22,pan:0.14,partials:p});
       }else{
-        // Yumuşak Çan: harmoni bakımından zengin, huzurlu meditasyon çanı (D5 -> A5)
-        const p=[[0.5,0.16,1],[1,1,1],[2,0.26,0.72],[2.756,0.10,0.42]];
-        scheduleRichVoice(ctx, bus, 587.33, 0.00, 0.95, {type:'sine',gainFactor:0.62,attack:0.014,cutoffStart:3400,cutoffEnd:900,wetSend:0.30,partials:p});
-        scheduleRichVoice(ctx, bus, 880.00, 0.22, 1.25, {type:'sine',gainFactor:0.55,attack:0.014,cutoffStart:3600,cutoffEnd:850,wetSend:0.32,partials:p});
+        // Yumuşak Çan: harmoni bakımından zengin, stereo ışıltılı meditasyon çanı (D5 -> A5 -> D6)
+        const p=[[0.5,0.18,1],[1,1,1],[2,0.28,0.72],[2.756,0.11,0.44]];
+        scheduleRichVoice(ctx, bus, 587.33, 0.00, 1.05, {type:'sine',gainFactor:0.58,attack:0.015,cutoffStart:3400,cutoffEnd:880,wetSend:0.32,pan:-0.16,partials:p});
+        scheduleRichVoice(ctx, bus, 880.00, 0.20, 1.25, {type:'sine',gainFactor:0.52,attack:0.015,cutoffStart:3600,cutoffEnd:820,wetSend:0.34,pan:0.16,detuneCents:2,partials:p});
+        scheduleRichVoice(ctx, bus, 1174.66, 0.42, 1.35, {type:'sine',gainFactor:0.34,attack:0.020,cutoffStart:3200,cutoffEnd:780,wetSend:0.36,pan:0,detuneCents:-2,partials:[[1,1,1],[2,0.15,0.55]]});
       }
     };
     if(ctx.state==='suspended'){
@@ -4689,6 +5758,9 @@ async function syncToFirestore(uid, force=false){
       activeTag: S.activeTag,
       tasks: S.tasks,
       templates: S.templates,
+      customPresets: S.customPresets,
+      soundPresets: S.soundPresets,
+      restDays: S.restDays,
       activeTaskId: S.activeTaskId,
       lastSynced: window.firebaseServerTimestamp()
     };
@@ -4782,13 +5854,13 @@ async function applyRemoteState(data){
       }else{
         S.tasks=rTasks;
       }
-      if('activeTaskId' in data){
-        S.activeTaskId = (typeof data.activeTaskId==='string' && S.tasks.some(t=>t.id===data.activeTaskId && !t.done))
-          ? data.activeTaskId
-          : null;
-      }else if(S.activeTaskId && !S.tasks.some(t=>t.id===S.activeTaskId && !t.done)){
-        S.activeTaskId = null;
-      }
+      const rolledRemote = rolloverRecurringTasks(S.tasks, new Date());
+      if(rolledRemote.changed) S.tasks = rolledRemote.tasks;
+      const preferredActive = ('activeTaskId' in data && typeof data.activeTaskId==='string')
+        ? data.activeTaskId
+        : S.activeTaskId;
+      const resolvedActive = resolveActiveTask(S.tasks, preferredActive);
+      S.activeTaskId = resolvedActive ? resolvedActive.id : null;
     }
     if(Array.isArray(data.templates)){
       const rTpls=normalizeTemplates(data.templates);
@@ -4804,6 +5876,37 @@ async function applyRemoteState(data){
       }else{
         S.templates=rTpls;
       }
+    }
+    if(Array.isArray(data.customPresets)){
+      const rCp=normalizeCustomPresets(data.customPresets);
+      if(_initialRemoteSync && S.customPresets.length){
+        const byId=new Map(rCp.map(x=>[x.id, x]));
+        S.customPresets.forEach(x=>{ if(!byId.has(x.id)){ byId.set(x.id, x); needsPushBack=true; } });
+        S.customPresets=normalizeCustomPresets(Array.from(byId.values()));
+      }else{
+        S.customPresets=rCp;
+      }
+    }
+    if(Array.isArray(data.soundPresets)){
+      const rSp=normalizeSoundPresets(data.soundPresets);
+      if(_initialRemoteSync && S.soundPresets.length){
+        const byId=new Map(rSp.map(x=>[x.id, x]));
+        S.soundPresets.forEach(x=>{ if(!byId.has(x.id)){ byId.set(x.id, x); needsPushBack=true; } });
+        S.soundPresets=normalizeSoundPresets(Array.from(byId.values()));
+      }else{
+        S.soundPresets=rSp;
+      }
+    }
+    if(Array.isArray(data.restDays)){
+      const rRest=normalizeRestDays(data.restDays);
+      if(_initialRemoteSync && S.restDays.length){
+        const mergedRest=normalizeRestDays([...rRest, ...S.restDays]);
+        if(mergedRest.length>rRest.length) needsPushBack=true;
+        S.restDays=mergedRest;
+      }else{
+        S.restDays=rRest;
+      }
+      bumpLogRev();
     }
 
     _initialRemoteSync = false;
@@ -5171,15 +6274,40 @@ async function cancelScheduledPush(){
 }
 
 // --- Settings ---
+let _dlgReturnFocus=null;
 function openSettings(){
   hideDayMenu();
+  _dlgReturnFocus=document.activeElement;
+  $('#resetConfirmBox')?.classList.add('hidden');
   renderSettingsUI();
-  $('#dlg').showModal();
+  const dlg=$('#dlg');
+  dlg.showModal();
+  requestAnimationFrame(()=>($('#closeSet')||dlg)?.focus?.());
 }
 function closeSettings(){$('#dlg').close();}
+function openShortcuts(){
+  hideDayMenu();
+  _dlgReturnFocus=document.activeElement;
+  const sd=$('#shortcutDlg');
+  if(!sd) return;
+  sd.showModal();
+  requestAnimationFrame(()=>($('#closeShortcutDlg')||sd)?.focus?.());
+}
+function closeShortcuts(){$('#shortcutDlg')?.close();}
+['#dlg', '#shortcutDlg'].forEach(sel=>{
+  const d=$(sel);
+  if(d){
+    d.addEventListener('close', ()=>{
+      if(_dlgReturnFocus && typeof _dlgReturnFocus.focus==='function'){
+        _dlgReturnFocus.focus();
+      }
+      _dlgReturnFocus=null;
+    });
+  }
+});
 
 function bindSettings(){
-  ['pomo','short','long','every','goal'].forEach(k=>{
+  ['pomo','short','long','every','goal','weeklyGoal'].forEach(k=>{
     const el=$('#c_'+k);
     if(el){
       el.onchange=e=>{
@@ -5187,7 +6315,7 @@ function bindSettings(){
         const parsed=parseInt(e.target.value,10);
         let v=Number.isNaN(parsed)?DEF[k]:parsed;
         const min=k==='every'?2:1;
-        const max=k==='every'?12:(k==='goal'?24:(k==='pomo'?120:60));
+        const max=k==='every'?12:(k==='weeklyGoal'?100:(k==='goal'?24:(k==='pomo'?120:60)));
         v=Math.max(min,Math.min(max,v));
         S.cfg[k]=v;
         e.target.value=v;
@@ -5283,8 +6411,33 @@ function bindSettings(){
       applyAmbient();
     };
   }
+  const soundPresetForm=$('#soundPresetForm'), soundPresetName=$('#soundPresetName');
+  if(soundPresetForm){
+    soundPresetForm.onsubmit=e=>{
+      e.preventDefault();
+      if(!hasWantAmbient()){
+        showToast('Önce en az bir ortam sesi seçin', 'err');
+        return;
+      }
+      const rawName=(soundPresetName?.value||'').trim().slice(0,28);
+      const name=rawName||`Karışım ${(S.soundPresets||[]).length+1}`;
+      const np={
+        id:'sp_'+Date.now().toString(36),
+        name,
+        ambient:S.cfg.ambient||'off',
+        ambientVol:Number.isFinite(Number(S.cfg.ambientVol))?Number(S.cfg.ambientVol):0.35,
+        ambient2:S.cfg.ambient2||'off',
+        ambient2Vol:Number.isFinite(Number(S.cfg.ambient2Vol))?Number(S.cfg.ambient2Vol):0.25
+      };
+      S.soundPresets=normalizeSoundPresets([np, ...(S.soundPresets||[])]);
+      if(soundPresetName) soundPresetName.value='';
+      S.save();
+      renderAmbientUI();
+      showToast(`"${name}" ses profili kaydedildi`, 'ok');
+    };
+  }
 
-  const taskForm=$('#taskForm'), taskInp=$('#taskInput'), taskEst=$('#taskEstInput');
+  const taskForm=$('#taskForm'), taskInp=$('#taskInput'), taskEst=$('#taskEstInput'), taskTagSel=$('#taskTagInput'), taskRepSel=$('#taskRepeatInput');
   if(taskForm&&taskInp){
     taskForm.onsubmit=e=>{
       e.preventDefault();
@@ -5292,14 +6445,28 @@ function bindSettings(){
       if(!title) return;
       const estRaw=taskEst?parseInt(taskEst.value,10):1;
       const est=Number.isNaN(estRaw)?1:Math.max(1,Math.min(12,estRaw));
-      const nt={id:'t_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title,done:false,pomos:0,est};
+      const tag=taskTagSel?(taskTagSel.value||'').trim().slice(0,20):'';
+      const repeat=taskRepSel&&['none','daily','weekly'].includes(taskRepSel.value)?taskRepSel.value:'none';
+      const nt={
+        id:'t_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+        title,
+        done:false,
+        pomos:0,
+        est,
+        tag,
+        repeat,
+        lastResetKey:repeat!=='none'?todayKey():''
+      };
       S.tasks.unshift(nt);
       if(S.tasks.length>30) S.tasks=S.tasks.slice(0,30);
       S.activeTaskId=nt.id;
+      syncTagFromTask(nt);
       taskInp.value='';
       if(taskEst) taskEst.value='1';
+      if(taskTagSel) taskTagSel.value='';
+      if(taskRepSel) taskRepSel.value='none';
       S.save();
-      renderTasks();
+      render();
     };
   }
 
@@ -5308,7 +6475,7 @@ function bindSettings(){
     clearDoneBtn.onclick=()=>{
       const prevLen=S.tasks.length;
       S.tasks=S.tasks.filter(t=>!t.done);
-      if(S.activeTaskId&&!S.tasks.some(t=>t.id===S.activeTaskId)) S.activeTaskId=null;
+      ensureActiveTask();
       if(S.tasks.length<prevLen){
         S.save();
         renderTasks();
@@ -5353,10 +6520,16 @@ function bindSettings(){
         atDate.setHours(hh, mn, 0, 0);
       }
       const tk=todayKey();
-      const curr=addSessionToDay(tk, mins, tag, hour, taskNote, false, atDate);
-      if(taskNote){
-        const tMatch=S.tasks.find(x=>!x.done && x.title.toLowerCase()===taskNote.toLowerCase());
-        if(tMatch) tMatch.pomos=(tMatch.pomos||0)+1;
+      const tMatch=taskNote?S.tasks.find(x=>!x.done && x.title.toLowerCase()===taskNote.toLowerCase()):null;
+      const curr=taskNote
+        ? addSessionToDay(tk, mins, tag, hour, taskNote, false, atDate, tMatch?{taskId:tMatch.id}:{})
+        : addSessionToDay(tk, mins, tag, hour, null, true, atDate);
+      if(tMatch){
+        tMatch.pomos=(tMatch.pomos||0)+1;
+        const tHit=handleTaskTargetCompletion(tMatch);
+        if(tHit && tHit.completed){
+          showToast(tHit.nextTask ? `✅ "${tHit.title}" tamamlandı → ${tHit.nextTask.title}` : `✅ "${tHit.title}" hedefi tamamlandı!`, 'ok');
+        }
       }
       S.t.total=curr.n;
       if($('#manualTask')) $('#manualTask').value='';
@@ -5368,19 +6541,28 @@ function bindSettings(){
     };
   }
   
-  const distBtn=$('#distractBtn');
-  if(distBtn){
-    distBtn.onclick=()=>{
-      S.t.distractions=(S.t.distractions||0)+1;
-      S.save();
-      renderDistractBtn();
-      showToast(`Kesinti kaydedildi (${S.t.distractions})`);
-    };
-  }
-
-  const snoozeBtn=$('#alarmSnoozeBtn'), stopAlarmBtn=$('#alarmStopBtn');
+  const snoozeBtn=$('#alarmSnoozeBtn'), stopAlarmBtn=$('#alarmStopBtn'), overtimeBtn=$('#alarmOvertimeBtn');
   if(stopAlarmBtn){
     stopAlarmBtn.onclick=()=>{stopAlarmRepeat();};
+  }
+  if(overtimeBtn){
+    overtimeBtn.onclick=()=>{
+      if(!_overtimeTrackTarget) return;
+      const elapsedSec=Math.max(0, Math.floor((Date.now()-_overtimeTrackTarget.endedAt)/1000));
+      const extraMin=Math.floor(elapsedSec/60)-(_overtimeTrackTarget.addedMin||0);
+      if(extraMin<1) return;
+      const entry=S.log[_overtimeTrackTarget.key];
+      if(entry && Array.isArray(entry.sessions) && entry.sessions[_overtimeTrackTarget.idx]!==undefined){
+        const curVal=Number(entry.sessions[_overtimeTrackTarget.idx])||S.cfg.pomo;
+        entry.sessions[_overtimeTrackTarget.idx]=Math.min(240, curVal+extraMin);
+        _overtimeTrackTarget.addedMin=(_overtimeTrackTarget.addedMin||0)+extraMin;
+        bumpLogRev();
+        S.save();
+        render();
+        showToast(`Son oturuma +${extraMin} dk fazla odak eklendi`, 'ok');
+      }
+      stopAlarmRepeat();
+    };
   }
   if(snoozeBtn){
     snoozeBtn.onclick=()=>{
@@ -5389,7 +6571,7 @@ function bindSettings(){
       setMode(prev, false);
       S.t.left=300;
       S.t.sessionMin=5;
-      start();
+      start({ skipPrep: true });
       showToast('5 dakika uzatıldı', 'ok');
     };
   }
@@ -5470,9 +6652,13 @@ function bindSettings(){
     {id:'pauseAmbientOnBreak',cfg:'pauseAmbientOnBreak'},
     {id:'ringMode',cfg:'ringMode'},
     {id:'autoNextTask',cfg:'autoNextTask'},
+    {id:'autoCompleteTask',cfg:'autoCompleteTask'},
+    {id:'prepCountdown',cfg:'prepCountdown'},
+    {id:'overtimeTrack',cfg:'overtimeTrack'},
     {id:'repeatAlarm',cfg:'repeatAlarm'},
     {id:'last10Pulse',cfg:'last10Pulse'},
     {id:'boxBreathing',cfg:'boxBreathing'},
+    {id:'haptic',cfg:'haptic'},
     {id:'push',cfg:'push'}
   ];
   
@@ -5618,10 +6804,34 @@ function bindSettings(){
     };
   }
 
+  const restBtn=$('#restDayBtn');
+  if(restBtn){
+    restBtn.onclick=()=>{
+      const tk=todayKey();
+      const list=Array.isArray(S.restDays)?[...S.restDays]:[];
+      const has=list.includes(tk);
+      S.restDays=normalizeRestDays(has?list.filter(x=>x!==tk):[...list, tk]);
+      bumpLogRev();
+      S.save();
+      render();
+      showToast(has ? 'Bugünün tatil işareti kaldırıldı' : 'Bugün tatil / seri koruma günü işaretlendi', 'ok');
+    };
+  }
+
+  const getExportRangeOpts=()=>{
+    const r=$('#exportRange')?.value||'all';
+    if(r==='year') return { year: currentYear };
+    if(r==='7d') return { startKey: localKey(addDays(todayDate(), -6)), endKey: todayKey() };
+    if(r==='30d') return { startKey: localKey(addDays(todayDate(), -29)), endKey: todayKey() };
+    return {};
+  };
+
   const expJson=$('#exportJson');
   if(expJson){
     expJson.onclick=()=>{
-      const blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),cfg:S.cfg,log:S.log,tags:S.tags,tagColors:S.tagColors,tasks:S.tasks,templates:S.templates},null,2)],{type:'application/json'});
+      const rangeOpts=getExportRangeOpts();
+      const filteredLog=filterLogByRange(S.log, rangeOpts);
+      const blob=new Blob([JSON.stringify({version:4,exportedAt:new Date().toISOString(),cfg:S.cfg,log:filteredLog,tags:S.tags,tagColors:S.tagColors,tasks:S.tasks,templates:S.templates,customPresets:S.customPresets,soundPresets:S.soundPresets,restDays:S.restDays},null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');
       a.href=url;a.download=`odak-yedek-${todayKey()}.json`;a.click();
@@ -5632,7 +6842,8 @@ function bindSettings(){
   const expCsv=$('#exportCsv');
   if(expCsv){
     expCsv.onclick=()=>{
-      const csvText=buildSessionsCsv(S.log, S.cfg.pomo, { extended: true });
+      const rangeOpts=getExportRangeOpts();
+      const csvText=buildSessionsCsv(S.log, S.cfg.pomo, { extended: true, ...rangeOpts });
       const blob=new Blob(['\uFEFF'+csvText],{type:'text/csv;charset=utf-8'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');
@@ -5644,13 +6855,56 @@ function bindSettings(){
   const expIcs=$('#exportIcs');
   if(expIcs){
     expIcs.onclick=()=>{
-      const icsText=buildIcsExport(S.log, S.cfg.pomo);
+      const rangeOpts=getExportRangeOpts();
+      const icsText=buildIcsExport(S.log, S.cfg.pomo, rangeOpts);
       const blob=new Blob([icsText],{type:'text/calendar;charset=utf-8'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');
       a.href=url;a.download=`odak-takvim-${todayKey()}.ics`;a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
       showToast('Takvim (.ics) dosyası indirildi', 'ok');
+    };
+  }
+  const resetAllBtn=$('#resetAllBtn'), resetConfirmBox=$('#resetConfirmBox'), resetConfirmNo=$('#resetConfirmNo'), resetConfirmYes=$('#resetConfirmYes');
+  if(resetAllBtn && resetConfirmBox){
+    resetAllBtn.onclick=()=>{
+      resetConfirmBox.classList.remove('hidden');
+      resetConfirmNo?.focus?.();
+    };
+  }
+  if(resetConfirmNo && resetConfirmBox){
+    resetConfirmNo.onclick=()=>resetConfirmBox.classList.add('hidden');
+  }
+  if(resetConfirmYes && resetConfirmBox){
+    resetConfirmYes.onclick=()=>{
+      if(S.t.running) pause();
+      stopAlarmRepeat();
+      S.log={};
+      S.tasks=[];
+      S.templates=[];
+      S.customPresets=[];
+      S.soundPresets=[];
+      S.restDays=[];
+      S.activeTaskId=null;
+      S.activeTag=S.tags[0]||'Genel';
+      S.t.total=0;
+      S.t.flowMode=false;
+      S.t.flowElapsed=0;
+      S.t.flowStartedAt=null;
+      S.t.mode='pomo';
+      S.t.left=dur('pomo');
+      S.t.sessionMin=S.cfg.pomo;
+      _analyticsTagFilter='ALL';
+      _reflectTarget=null;
+      _overtimeTrackTarget=null;
+      resetConfirmBox.classList.add('hidden');
+      bumpLogRev();
+      _lastYearSig='';
+      S.save();
+      if(S.user?.uid && !_applyingRemote) syncToFirestore(S.user.uid, true).catch(()=>{});
+      render();
+      closeSettings();
+      showToast('Tüm odak verileri sıfırlandı', 'ok');
     };
   }
   const impBtn=$('#importJsonBtn'), impFile=$('#importFile');
@@ -5715,7 +6969,8 @@ function bindSettings(){
               ex.done=ex.done||t.done;
             }
           });
-          S.tasks=Array.from(byId.values()).slice(0,30);
+          S.tasks=rolloverRecurringTasks(Array.from(byId.values()).slice(0,30), new Date()).tasks;
+          ensureActiveTask();
         }
         if(Array.isArray(data.templates)){
           const byTid=new Map(S.templates.map(x=>[x.id, x]));
@@ -5723,6 +6978,19 @@ function bindSettings(){
             if(!byTid.has(x.id)) byTid.set(x.id, x);
           });
           S.templates=normalizeTemplates(Array.from(byTid.values()));
+        }
+        if(Array.isArray(data.customPresets)){
+          const byCid=new Map((S.customPresets||[]).map(x=>[x.id, x]));
+          normalizeCustomPresets(data.customPresets).forEach(x=>{ if(!byCid.has(x.id)) byCid.set(x.id, x); });
+          S.customPresets=normalizeCustomPresets(Array.from(byCid.values()));
+        }
+        if(Array.isArray(data.soundPresets)){
+          const bySid=new Map((S.soundPresets||[]).map(x=>[x.id, x]));
+          normalizeSoundPresets(data.soundPresets).forEach(x=>{ if(!bySid.has(x.id)) bySid.set(x.id, x); });
+          S.soundPresets=normalizeSoundPresets(Array.from(bySid.values()));
+        }
+        if(Array.isArray(data.restDays)){
+          S.restDays=normalizeRestDays([...(S.restDays||[]), ...data.restDays]);
         }
         S.save();
         render();
@@ -5958,29 +7226,83 @@ $('#miniFloatSkip').onclick=()=>$('#skip').click();
   window.addEventListener('pointercancel',()=>{dragging=false;});
 })();
 
+function applyPresetTuple(p, s, l){
+  S.cfg.pomo=p;S.cfg.short=s;S.cfg.long=l;
+  if(S.t.running && !S.t.flowMode){
+    S.save();render();
+    showToast(`Ön ayar kaydedildi (${p}/${s}/${l} dk); mevcut sayaç korundu`);
+    return;
+  }
+  S.t.flowMode=false;
+  S.t.flowElapsed=0;
+  S.t.flowStartedAt=null;
+  S.t.total=S.log[todayKey()]?.n||0;
+  setMode('pomo', false);
+  showToast(`${p}/${s}/${l} dk ön ayarı uygulandı`, 'ok');
+}
+
 $('#openSet').onclick=openSettings;
 $('#closeSet').onclick=closeSettings;
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeSettings();});
+$('#shortcutHelpBtn').onclick=openShortcuts;
+$('#closeShortcutDlg').onclick=closeShortcuts;
+$('#shortcutDlg').addEventListener('click',e=>{if(e.target.id==='shortcutDlg')closeShortcuts();});
 $('#zenBtn').onclick=()=>toggleZenMode(true);
 $('#zenExit').onclick=()=>toggleZenMode(false);
 $('#pipBtn').onclick=toggleMiniPip;
 $('#fsBtn').onclick=toggleFullscreen;
 
+const timeDisplayEl=$('#time');
+if(timeDisplayEl){
+  const toggleQuick=()=>{
+    if(S.t.running || S.t.flowMode) return;
+    _quickTimeOpen=!_quickTimeOpen;
+    renderQuickTimePop();
+    if(_quickTimeOpen) $('#quickTimeInput')?.focus();
+  };
+  timeDisplayEl.onclick=toggleQuick;
+  timeDisplayEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleQuick();}};
+}
+$('#quickTimeCloseBtn')?.addEventListener('click',()=>{_quickTimeOpen=false;renderQuickTimePop();});
+$('#quickTimeForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const val=parseInt($('#quickTimeInput')?.value,10);
+  if(!Number.isNaN(val)) applyQuickMinutes(val);
+});
+
+const saveCustomPresetBtn=$('#saveCustomPresetBtn');
+if(saveCustomPresetBtn){
+  saveCustomPresetBtn.onclick=()=>{
+    const label=`${S.cfg.pomo}/${S.cfg.short}`;
+    const builtIn=['25-5-15','50-10-20','90-20-30'];
+    const curKey=`${S.cfg.pomo}-${S.cfg.short}-${S.cfg.long}`;
+    if(builtIn.includes(curKey)){
+      showToast('Bu süre zaten standart ön ayarlarda mevcut');
+      return;
+    }
+    const exists=(S.customPresets||[]).some(p=>`${p.pomo}-${p.short}-${p.long}`===curKey);
+    if(exists){
+      showToast(`${label} ön ayarı zaten kayıtlı`);
+      return;
+    }
+    const np={
+      id:'cp_'+Date.now().toString(36),
+      label,
+      pomo:S.cfg.pomo,
+      short:S.cfg.short,
+      long:S.cfg.long
+    };
+    S.customPresets=normalizeCustomPresets([np, ...(S.customPresets||[])]);
+    S.save();
+    renderPresets();
+    showToast(`${label}/${S.cfg.long} özel ön ayarı kaydedildi`, 'ok');
+  };
+}
+
 $$('.preset-btn[data-preset]').forEach(btn=>{
   btn.onclick=()=>{
     const [p,s,l]=btn.dataset.preset.split('-').map(Number);
-    S.cfg.pomo=p;S.cfg.short=s;S.cfg.long=l;
-    if(S.t.running && !S.t.flowMode){
-      S.save();render();
-      showToast(`Ön ayar kaydedildi (${p}/${s}/${l} dk); mevcut sayaç korundu`);
-      return;
-    }
-    S.t.flowMode=false;
-    S.t.flowElapsed=0;
-    S.t.flowStartedAt=null;
-    S.t.total=S.log[todayKey()]?.n||0;
-    setMode('pomo', false);
-    showToast(`${p}/${s}/${l} dk ön ayarı uygulandı`, 'ok');
+    applyPresetTuple(p, s, l);
   };
 });
 
@@ -6005,12 +7327,18 @@ $('#flowBtn').onclick=()=>{
 };
 
 // --- Main button bindings ---
-$('#go').onclick=()=>{S.t.running?pause():start();};
+$('#go').onclick=()=>{
+  if(_prepCountdownTimer){
+    cancelPrepCountdown();
+    showToast('Hazırlık geri sayımı iptal edildi');
+    return;
+  }
+  S.t.running?pause():start();
+};
 $('#reset').onclick=()=>{
   S.t.flowMode=false;
   S.t.flowElapsed=0;
   S.t.flowStartedAt=null;
-  S.t.distractions=0;
   S.t.total=S.log[todayKey()]?.n||0;
   setMode(S.t.mode,false);
 };
@@ -6026,12 +7354,11 @@ $('#skip').onclick=()=>{
     pushSeq++;
     cancelScheduledPush();
     clearTimeout(endTimer);endTimer=null;
+    stopTimerWorker();
     const mins=Math.max(1, Math.min(240, Math.round(elapsed/60)));
     const brk=computeFlowBreakMinutes(elapsed);
     const nowDate=new Date();
-    const sessionDist=S.t.distractions||0;
-    const curr=addSessionToDay(todayKey(), mins, S.activeTag, nowDate.getHours(), null, true, nowDate, { distractions: sessionDist });
-    S.t.distractions=0;
+    const curr=addSessionToDay(todayKey(), mins, S.activeTag, nowDate.getHours(), null, true, nowDate);
     S.t.total=curr.n;
     S.t.flowMode=false;
     S.t.flowElapsed=0;
@@ -6054,9 +7381,11 @@ $('#skip').onclick=()=>{
     S.save();
     render();
     try{beep();}catch{}
+    triggerHaptic([35, 60, 35]);
     const flowMsg=`Akış kaydedildi (${mins} dk) · ${brk} dk mola hazır`;
     showToast(flowMsg, 'ok');
     if(S.t.running){
+      startTimerWorker();
       armEndTimer();
       acquireWakeLock();
       scheduleEndPush();
@@ -6072,18 +7401,24 @@ $('#skip').onclick=()=>{
 $('#add1Min').onclick=()=>addExtraMinutes(-5);
 $('#add5Min').onclick=()=>addExtraMinutes(5);
 $('#incMin').onclick=()=>{
-  if(S.t.running) return;
   const curr=addSessionToDay(todayKey(), S.cfg.pomo, S.activeTag);
-  S.t.total++;
+  S.t.total=curr.n;
+  triggerHaptic(10);
   S.save();
   render();
-  const goal=Math.max(1,Number(S.cfg.goal)||4);
-  if(curr.n===goal) showToast(`🎉 Günlük hedefine (${goal} 🍅) ulaştın!`, 'ok');
+  if(_lastTaskCompletion && _lastTaskCompletion.completed){
+    showToast(_lastTaskCompletion.nextTask ? `✅ "${_lastTaskCompletion.title}" tamamlandı → ${_lastTaskCompletion.nextTask.title}` : `✅ "${_lastTaskCompletion.title}" hedefi tamamlandı!`, 'ok');
+  }else{
+    const goal=Math.max(1,Number(S.cfg.goal)||4);
+    if(curr.n===goal) showToast(`🎉 Günlük hedefine (${goal} 🍅) ulaştın!`, 'ok');
+  }
 };
 $('#decMin').onclick=()=>{
-  if(S.t.running) return;
   const {curr, prev}=removeLastSessionFromDay(todayKey());
   if(curr.n < prev){
+    S.t.total=curr.n;
+    triggerHaptic(10);
+  }else{
     S.t.total=Math.max(0, S.t.total-1);
   }
   S.save();
@@ -6107,10 +7442,15 @@ if(tabsWrap){
   });
 }
 
-// Klavye kısayolları: Boşluk = Başlat/Durdur, R = Sıfırla, S = Atla/Bitir, Z = Zen, F = Tam Ekran, 1/2/3 = Mod, [ / ] = -5/+5 dk
+// Klavye kısayolları: Boşluk = Başlat/Durdur, R = Sıfırla, S = Atla/Bitir, Z = Zen, F = Tam Ekran, 1/2/3 = Mod, [ / ] = -5/+5 dk, ? = Kısayollar
 document.addEventListener('keydown',e=>{
-  const dlg=$('#dlg');
-  if(dlg&&dlg.open) return;
+  const dlg=$('#dlg'), sdlg=$('#shortcutDlg');
+  if((dlg&&dlg.open) || (sdlg&&sdlg.open)) return;
+  if(e.key==='Escape'&&_quickTimeOpen){
+    _quickTimeOpen=false;
+    renderQuickTimePop();
+    return;
+  }
   if(e.key==='Escape'&&document.body.classList.contains('zen-mode')){
     toggleZenMode(false);
     return;
@@ -6118,8 +7458,11 @@ document.addEventListener('keydown',e=>{
   const tag=e.target?.tagName;
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target?.isContentEditable) return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
-  if(e.code==='Space'){
-    if(tag==='BUTTON') return;
+  if(e.key==='?'){
+    e.preventDefault();
+    openShortcuts();
+  }else if(e.code==='Space'){
+    if(tag==='BUTTON' || e.target?.id==='time') return;
     e.preventDefault();
     $('#go').click();
   }else if(e.key==='r'||e.key==='R'){
@@ -6161,6 +7504,33 @@ function waitForFirebase(){
   }
 }
 
+function updateInstallAppUI(){
+  const btn=$('#installAppBtn');
+  if(!btn) return;
+  btn.classList.toggle('hidden', !_deferredInstallPrompt || isStandaloneApp());
+}
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  _deferredInstallPrompt=e;
+  updateInstallAppUI();
+});
+window.addEventListener('appinstalled', ()=>{
+  _deferredInstallPrompt=null;
+  updateInstallAppUI();
+  showToast('Odak uygulaması cihaza kuruldu', 'ok');
+});
+$('#installAppBtn')?.addEventListener('click', async ()=>{
+  if(!_deferredInstallPrompt) return;
+  try{
+    _deferredInstallPrompt.prompt();
+    const res=await _deferredInstallPrompt.userChoice;
+    if(res && res.outcome==='accepted'){
+      _deferredInstallPrompt=null;
+    }
+  }catch{}
+  updateInstallAppUI();
+});
+
 waitForFirebase();
 initOneSignal().finally(()=>{
   if(!osReady && 'serviceWorker' in navigator){
@@ -6168,8 +7538,9 @@ initOneSignal().finally(()=>{
   }
 });
 bindSettings();
+updateInstallAppUI();
 render();
-if(S.t.running) tick();
+if(S.t.running){startTimerWorker();tick();}
 setInterval(tick,200);
 
 // Telefon kilidi/sekme arka plana atılınca interval durur; geri dönünce kalan süreyi hesapla

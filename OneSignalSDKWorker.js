@@ -1,6 +1,6 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "odak-shell-v6";
+const CACHE_NAME = "odak-shell-v8";
 const BASE_PATH = new URL("./", self.location).pathname;
 const INDEX_PATH = new URL("./index.html", self.location).pathname;
 const CORE_PATH = new URL("./lib/odak-core.js", self.location).pathname;

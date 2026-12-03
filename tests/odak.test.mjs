@@ -326,8 +326,194 @@ test('normalizeTagColors, normalizeTemplates, and computeFocusRecords work clean
   assert.equal(recs.bestStreak, 2);
   assert.equal(recs.bestDay.date, '2026-12-01');
   assert.equal(recs.bestDay.minutes, 80);
+  assert.equal(recs.totalPomos, 5);
+  assert.equal(recs.totalMinutes, 130);
   assert.equal(recs.totalDistractions, 2);
   assert.equal(recs.avgRating, 4.6);
   assert.equal(recs.weeklyTrend.length, 8);
+  const curWeek = recs.weeklyTrend[7];
+  assert.equal(curWeek.isCurrent, true);
+  assert.equal(curWeek.activeDays, 2);
+  assert.equal(curWeek.rangeLabel, '30 Kas-6 Ara');
+  assert.equal(curWeek.days.length, 7);
+  assert.equal(curWeek.days[0].key, '2026-11-30');
+  assert.equal(curWeek.days[0].pomos, 2);
+  assert.equal(curWeek.days[1].minutes, 80);
+  assert.equal(recs.weeklyTrend[6].isCurrent, false);
 });
 
+test('resolveActiveTask keeps open active task and falls back to first open task when unset or done', () => {
+  const tasks = [
+    { id: 't1', title: 'Biten', done: true, pomos: 1, est: 1 },
+    { id: 't2', title: 'İlk açık', done: false, pomos: 0, est: 2 },
+    { id: 't3', title: 'Seçili açık', done: false, pomos: 1, est: 3 }
+  ];
+  assert.equal(Core.resolveActiveTask(tasks, 't3')?.id, 't3');
+  assert.equal(Core.resolveActiveTask(tasks, null)?.id, 't2');
+  assert.equal(Core.resolveActiveTask(tasks, 't1')?.id, 't2');
+  assert.equal(Core.resolveActiveTask(tasks, 'missing')?.id, 't2');
+  assert.equal(Core.resolveActiveTask([{ id: 't1', title: 'Biten', done: true }], 't1'), null);
+  assert.equal(Core.resolveActiveTask([], null), null);
+});
+
+test('sanitizeCfg handles weeklyGoal, autoCompleteTask, prepCountdown, overtimeTrack, and haptic', () => {
+  const cfg = Core.sanitizeCfg({
+    weeklyGoal: 250,
+    autoCompleteTask: true,
+    prepCountdown: 1,
+    overtimeTrack: true,
+    haptic: false
+  });
+  assert.equal(cfg.weeklyGoal, 100);
+  assert.equal(cfg.autoCompleteTask, true);
+  assert.equal(cfg.prepCountdown, true);
+  assert.equal(cfg.overtimeTrack, true);
+  assert.equal(cfg.haptic, false);
+
+  const def = Core.sanitizeCfg({});
+  assert.equal(def.weeklyGoal, 20);
+  assert.equal(def.haptic, true);
+  assert.equal(def.autoCompleteTask, false);
+});
+
+test('normalizeTasks preserves tag/repeat/lastResetKey and rolloverRecurringTasks resets daily & weekly tasks', () => {
+  const tasks = Core.normalizeTasks([
+    { id: 'd1', title: 'Günlük Okuma', done: true, pomos: 2, est: 2, tag: 'Okuma', repeat: 'daily', lastResetKey: '2026-12-01' },
+    { id: 'w1', title: 'Haftalık Özet', done: true, pomos: 3, est: 3, tag: 'İş', repeat: 'weekly', lastResetKey: '2026-11-27' },
+    { id: 'w2', title: 'Bu Haftaki', done: true, pomos: 1, est: 1, tag: 'Kod', repeat: 'weekly', lastResetKey: '2026-12-01' },
+    { id: 'n1', title: 'Tek Sefer', done: true, pomos: 1, est: 1, repeat: 'invalid' }
+  ]);
+  assert.equal(tasks[0].tag, 'Okuma');
+  assert.equal(tasks[0].repeat, 'daily');
+  assert.equal(tasks[3].repeat, 'none');
+
+  // 2026-12-02 is Wednesday (same ISO week as 2026-12-01 Tuesday, different from 2026-11-27 Friday)
+  const rolled = Core.rolloverRecurringTasks(tasks, new Date(2026, 11, 2, 10, 0, 0));
+  assert.equal(rolled.changed, true);
+  assert.equal(rolled.tasks[0].done, false);
+  assert.equal(rolled.tasks[0].pomos, 0);
+  assert.equal(rolled.tasks[0].lastResetKey, '2026-12-02');
+  assert.equal(rolled.tasks[1].done, false);
+  assert.equal(rolled.tasks[1].pomos, 0);
+  assert.equal(rolled.tasks[2].done, true); // same ISO week
+  assert.equal(rolled.tasks[3].done, true); // non-recurring
+});
+
+test('computeQueueEstimate treats open tasks that already met est as 0 remaining pomodoros', () => {
+  const est = Core.computeQueueEstimate({
+    tasks: [
+      { id: '1', title: 'Hedef Doldu', done: false, pomos: 2, est: 2 },
+      { id: '2', title: 'Aştı', done: false, pomos: 4, est: 2 }
+    ],
+    cfg: { pomo: 25, short: 5, long: 15, every: 4 },
+    currentMode: 'pomo',
+    currentLeftSec: 25 * 60
+  });
+  assert.equal(est.openCount, 2);
+  assert.equal(est.remainingPomos, 0);
+  assert.equal(est.totalMinutes, 0);
+  assert.equal(est.etaStr, '');
+});
+
+test('computeStreak and computeFocusRecords preserve streak across restDays without inflating empty streaks', () => {
+  const ref = new Date(2026, 11, 3, 12, 0, 0);
+  const log = {
+    '2026-11-30': { n: 2, sessions: [25, 25] },
+    '2026-12-01': { n: 1, sessions: [25] },
+    '2026-12-03': { n: 2, sessions: [25, 25] }
+  };
+  assert.equal(Core.computeStreak(log, ref, []), 1);
+  assert.equal(Core.computeStreak(log, ref, ['2026-12-02']), 3);
+  assert.equal(Core.computeStreak({}, ref, ['2026-12-02', '2026-12-03']), 0);
+
+  const rec = Core.computeFocusRecords(log, 25, ref, { restDays: ['2026-12-02'] });
+  assert.equal(rec.bestStreak, 3);
+});
+
+test('filterLogByTag, computeWeeklyGoalProgress, and computeDailyTimeline calculate accurately', () => {
+  const log = {
+    '2026-12-01': {
+      n: 2,
+      sessions: [25, 50],
+      tags: ['Kod', 'Okuma'],
+      tasks: ['PR', 'Kitap'],
+      times: ['09:30', '14:50'],
+      hours: [9, 14]
+    },
+    '2026-12-02': {
+      n: 1,
+      sessions: [25],
+      tags: ['Kod'],
+      tasks: ['Test'],
+      times: ['18:25'],
+      hours: [18]
+    }
+  };
+  const kodLog = Core.filterLogByTag(log, 'Kod');
+  assert.equal(kodLog['2026-12-01'].n, 1);
+  assert.deepEqual(Array.from(kodLog['2026-12-01'].sessions), [25]);
+  assert.equal(kodLog['2026-12-02'].n, 1);
+
+  const wp = Core.computeWeeklyGoalProgress(log, 10, new Date(2026, 11, 2, 12, 0, 0));
+  assert.equal(wp.done, 3);
+  assert.equal(wp.minutes, 100);
+  assert.equal(wp.goal, 10);
+  assert.equal(wp.pct, 30);
+
+  const tl = Core.computeDailyTimeline(log['2026-12-01'], 25, 8, 23);
+  assert.equal(tl.blocks.length, 2);
+  assert.equal(tl.blocks[0].tag, 'Kod');
+  assert.equal(tl.blocks[0].outOfWindow, false);
+  assert.ok(tl.blocks[0].leftPct > 0 && tl.blocks[0].widthPct > 0);
+});
+
+test('normalizeCustomPresets, normalizeSoundPresets, normalizeRestDays, and range exports work cleanly', () => {
+  const cp = Core.normalizeCustomPresets([{ pomo: 45, short: 10, long: 20 }]);
+  assert.equal(cp.length, 1);
+  assert.equal(cp[0].label, '45/10');
+
+  const sp = Core.normalizeSoundPresets([
+    { name: 'Yağmurlu Kafe', ambient: 'rain', ambientVol: 0.5, ambient2: 'cafe', ambient2Vol: 0.3 },
+    { name: 'Boş', ambient: 'off', ambient2: 'off' }
+  ]);
+  assert.equal(sp.length, 1);
+  assert.equal(sp[0].name, 'Yağmurlu Kafe');
+
+  const rd = Core.normalizeRestDays(['2026-12-03', '2026-12-01', 'bad', '2026-12-03']);
+  assert.deepEqual(Array.from(rd), ['2026-12-01', '2026-12-03']);
+
+  const rangeLog = {
+    '2025-12-31': { n: 1, sessions: [25], tags: ['Genel'], times: ['20:00'] },
+    '2026-11-20': { n: 1, sessions: [25], tags: ['Kod'], times: ['10:00'] },
+    '2026-12-02': { n: 1, sessions: [30], tags: ['Ders'], times: ['15:00'] }
+  };
+  const csvRange = Core.buildSessionsCsv(rangeLog, 25, { startKey: '2026-12-01', endKey: '2026-12-31' });
+  assert.equal(csvRange.split('\n').length, 2);
+  assert.match(csvRange, /2026-12-02,1,"15:00",30,"Ders"/);
+
+  const icsYear = Core.buildIcsExport(rangeLog, 25, { year: 2026 });
+  assert.doesNotMatch(icsYear, /20251231/);
+  assert.match(icsYear, /20261120/);
+  assert.match(icsYear, /20261202/);
+});
+
+test('computeFocusRecords computes weekdayProfile, topWeekday, and 30-day consistency accurately', () => {
+  const ref = new Date(2026, 11, 3, 12, 0, 0); // Perşembe
+  const log = {
+    '2026-12-01': { n: 2, sessions: [25, 25], tags: ['Kod', 'Kod'] }, // Salı (50 dk)
+    '2026-12-02': { n: 3, sessions: [25, 25, 30], tags: ['Ders', 'Ders', 'Ders'] }, // Çarşamba (80 dk)
+    '2026-12-03': { n: 1, sessions: [20], tags: ['Okuma'] } // Perşembe (20 dk)
+  };
+  const rec = Core.computeFocusRecords(log, 25, ref, { restDays: ['2026-11-30'] });
+  assert.equal(rec.activeDaysTotal, 3);
+  assert.equal(rec.activeDaysLast30, 4); // 3 aktif gün + 1 restDay (30 gün içinde)
+  assert.equal(rec.consistencyPct, Math.round((4 / 30) * 100));
+  assert.equal(rec.topWeekday.label, 'Çar');
+  assert.equal(rec.topWeekday.pomos, 3);
+  assert.equal(rec.topWeekday.minutes, 80);
+  assert.equal(rec.weekdayProfile.length, 7);
+  assert.equal(rec.weekdayProfile[1].label, 'Sal');
+  assert.equal(rec.weekdayProfile[1].minutes, 50);
+  assert.equal(rec.weekdayProfile[2].label, 'Çar');
+  assert.equal(rec.weekdayProfile[2].minutes, 80);
+});
